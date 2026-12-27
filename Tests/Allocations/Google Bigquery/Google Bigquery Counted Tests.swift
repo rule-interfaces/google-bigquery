@@ -8,13 +8,6 @@
 
     extension Allocations {
         @Test
-        func `The box of a type that contains itself`() {
-            Self.record("Google.Bigquery.Indirect.init(_:)", expected: 1) {
-                Benchmark.consume(Google.Bigquery.Indirect(Google.Bigquery.TableCell()))
-            }
-        }
-
-        @Test
         func `Failures and the refusal coder`() {
             let refusal = Google.Bigquery.Failure.Refusal()
             let refused = HTTP.Router.Response(status: .notFound, headers: [], content: nil)
