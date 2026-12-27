@@ -1,0 +1,16 @@
+{
+  "namespace": "Google.Bigquery",
+  "module": "Google Bigquery",
+  "spelling": {"verb": ":"},
+  "steps": {
+    "/projects/{projectId}": "project",
+    "/projects/{projectId}/datasets/{datasetId}": "dataset",
+    "/projects/{projectId}/datasets/{datasetId}/models/{modelId}": "model",
+    "/projects/{projectId}/datasets/{datasetId}/routines/{routineId}": "routine",
+    "/projects/{projectId}/datasets/{datasetId}/tables/{tableId}": "table",
+    "/projects/{projectId}/datasets/{datasetId}/tables/{tableId}/rowAccessPolicies/{policyId}": "policy",
+    "/projects/{projectId}/jobs/{jobId}": "job",
+    "/projects/{projectId}/jobs/{jobId}/delete": "metadata",
+    "/projects/{projectId}/queries/{jobId}": "queryResults"
+  }
+}
