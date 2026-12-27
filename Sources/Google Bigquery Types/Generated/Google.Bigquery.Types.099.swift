@@ -4,19 +4,18 @@ public import JSON_Macros
 
 extension Google.Bigquery {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct HivePartitioningOptions: Hashable, Sendable, JSON.Coded {
-        public var fields: [String]?
-        public var mode: String?
-        @Named("requirePartitionFilter")
-        public var requirePartitionFilter: Bool?
-        @Named("sourceUriPrefix")
-        public var sourceUriPrefix: String?
+    public struct DataSplitResult: Hashable, Sendable, JSON.Coded {
+        @Named("evaluationTable")
+        public var evaluationTable: Google.Bigquery.TableReference?
+        @Named("testTable")
+        public var testTable: Google.Bigquery.TableReference?
+        @Named("trainingTable")
+        public var trainingTable: Google.Bigquery.TableReference?
 
-        public init(fields: [String]? = nil, mode: String? = nil, requirePartitionFilter: Bool? = nil, sourceUriPrefix: String? = nil) {
-            self.fields = fields
-            self.mode = mode
-            self.requirePartitionFilter = requirePartitionFilter
-            self.sourceUriPrefix = sourceUriPrefix
+        public init(evaluationTable: Google.Bigquery.TableReference? = nil, testTable: Google.Bigquery.TableReference? = nil, trainingTable: Google.Bigquery.TableReference? = nil) {
+            self.evaluationTable = evaluationTable
+            self.testTable = testTable
+            self.trainingTable = trainingTable
         }
     }
 }

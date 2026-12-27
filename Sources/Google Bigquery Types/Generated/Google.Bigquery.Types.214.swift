@@ -5,14 +5,21 @@ public import JSON_Macros
 
 extension Google.Bigquery {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GenAiFunctionErrorStats: Hashable, Sendable, JSON.Coded {
-        public var errors: [String]?
-        @Named("numFailedRows")
-        public var numFailedRows: Coder::Coder.Text<Int64>?
+    public struct HighCardinalityJoin: Hashable, Sendable, JSON.Coded {
+        @Named("leftRows")
+        public var leftRows: Coder::Coder.Text<Int64>?
+        @Named("outputRows")
+        public var outputRows: Coder::Coder.Text<Int64>?
+        @Named("rightRows")
+        public var rightRows: Coder::Coder.Text<Int64>?
+        @Named("stepIndex")
+        public var stepIndex: Int32?
 
-        public init(errors: [String]? = nil, numFailedRows: Coder::Coder.Text<Int64>? = nil) {
-            self.errors = errors
-            self.numFailedRows = numFailedRows
+        public init(leftRows: Coder::Coder.Text<Int64>? = nil, outputRows: Coder::Coder.Text<Int64>? = nil, rightRows: Coder::Coder.Text<Int64>? = nil, stepIndex: Int32? = nil) {
+            self.leftRows = leftRows
+            self.outputRows = outputRows
+            self.rightRows = rightRows
+            self.stepIndex = stepIndex
         }
     }
 }

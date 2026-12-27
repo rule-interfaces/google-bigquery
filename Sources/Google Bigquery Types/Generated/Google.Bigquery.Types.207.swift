@@ -4,18 +4,16 @@ public import JSON_Macros
 
 extension Google.Bigquery {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct StoredColumnsUsage: Hashable, Sendable, JSON.Coded {
-        @Named("baseTable")
-        public var baseTable: Google.Bigquery.TableReference?
-        @Named("isQueryAccelerated")
-        public var isQueryAccelerated: Bool?
-        @Named("storedColumnsUnusedReasons")
-        public var storedColumnsUnusedReasons: [Google.Bigquery.StoredColumnsUnusedReason]?
+    public struct GeneratedExpressionInfo: Hashable, Sendable, JSON.Coded {
+        public var asynchronous: Bool?
+        @Named("generationExpression")
+        public var generationExpression: String?
+        public var stored: Bool?
 
-        public init(baseTable: Google.Bigquery.TableReference? = nil, isQueryAccelerated: Bool? = nil, storedColumnsUnusedReasons: [Google.Bigquery.StoredColumnsUnusedReason]? = nil) {
-            self.baseTable = baseTable
-            self.isQueryAccelerated = isQueryAccelerated
-            self.storedColumnsUnusedReasons = storedColumnsUnusedReasons
+        public init(asynchronous: Bool? = nil, generationExpression: String? = nil, stored: Bool? = nil) {
+            self.asynchronous = asynchronous
+            self.generationExpression = generationExpression
+            self.stored = stored
         }
     }
 }

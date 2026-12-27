@@ -3,13 +3,11 @@ public import JSON_Macros
 
 extension Google.Bigquery {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ForeignViewDefinition: Hashable, Sendable, JSON.Coded {
-        public var dialect: String?
-        public var query: String?
+    public struct TableRow: Hashable, Sendable, JSON.Coded {
+        public var f: [Google.Bigquery.TableCell]?
 
-        public init(dialect: String? = nil, query: String? = nil) {
-            self.dialect = dialect
-            self.query = query
+        public init(f: [Google.Bigquery.TableCell]? = nil) {
+            self.f = f
         }
     }
 }

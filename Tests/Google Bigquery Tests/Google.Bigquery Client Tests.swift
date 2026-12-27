@@ -105,5 +105,36 @@
             #expect(requests.last?.headers[.contentType].map(\.text) == ["application/octet-stream"])
             #expect(requests.last?.content == data)
         }
+
+        @Test
+        func `a load job is one request with its configuration and its data`() async throws {
+            // SAFETY: a Mutex, not an actor: it guards only short appends and reads of this record, none across an await; no atomic holds a collection.
+            let asked = Mutex<[HTTP.Router.Request]>([])
+            let client = try Self.client(origin: nil, answering: #"{"id":"p:US.job_1"}"#) { request in
+                asked.withLock { $0.append(request) }
+            }
+            let bigquery = Google.Bigquery.Path(Google.Bigquery.API(over: client))
+            let data = [Byte](utf8: "a,1\nb,2\n")
+
+            let job = try await bigquery.project("p").jobs.upload.multipart(
+                .init(
+                    root: .init(configuration: .init(load: .init(destinationTable: .init(datasetId: "d", projectId: "p", tableId: "t"), sourceFormat: "CSV"))),
+                    media: .init(content: data)
+                )
+            )
+
+            #expect(job.id == "p:US.job_1")
+            let request = try #require(asked.withLock { $0.first })
+            #expect(asked.withLock { $0.count } == 1)
+            #expect(request.method == .post)
+            #expect(request.target.reference == "https://bigquery.googleapis.com/upload/bigquery/v2/projects/p/jobs?uploadType=multipart")
+            #expect(request.headers[.contentType].map(\.text) == ["multipart/related; boundary=related-boundary"])
+            #expect(
+                String(decoding: (request.content ?? []).map(\.bitPattern), as: UTF8.self)
+                    == "--related-boundary\r\nContent-Type: application/json\r\n\r\n"
+                    + #"{"configuration":{"load":{"destinationTable":{"datasetId":"d","projectId":"p","tableId":"t"},"sourceFormat":"CSV"}}}"#
+                    + "\r\n--related-boundary\r\nContent-Type: application/octet-stream\r\n\r\na,1\nb,2\n\r\n--related-boundary--\r\n"
+            )
+        }
     }
 #endif

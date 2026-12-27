@@ -1080,6 +1080,91 @@
       },
       "x-place": "/projects/{projectId}/jobs/upload"
     },
+    "/upload/bigquery/v2/projects/{projectId}/jobs?uploadType=multipart": {
+      "post": {
+        "description": "Starts a new asynchronous job. This API has two different kinds of endpoint URIs, as this method supports a variety of use cases. * The *Metadata* URI is used for most interactions, as it accepts the job configuration directly. * The *Upload* URI is ONLY for the case when you're sending both a load job configuration and a data stream together. In this case, the Upload URI accepts the job configuration and the data as two distinct multipart MIME parts. # IAM Permissions Requires the `bigquery.jobs.create` permission on the project resource. Additional permissions are required depending on the job type: - **Load, Export, and Copy jobs**: Generally require data-level permissions such as `bigquery.tables.export` or access to external storage. - **Query jobs**: Permissions are dependent on the SQL statement. Complex queries (DDL, DCL) may require additional permissions to create reservations, modify IAM policies, or update project settings.",
+        "operationId": "multipart",
+        "parameters": [
+          {
+            "name": "projectId",
+            "in": "path",
+            "description": "Project ID of project that will be billed for the job.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/related": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "metadata": {
+                    "$ref": "#/components/schemas/Job"
+                  },
+                  "media": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                },
+                "required": [
+                  "metadata",
+                  "media"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Job"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "https://www.googleapis.com/auth/bigquery"
+            ]
+          },
+          {
+            "oauth2": [
+              "https://www.googleapis.com/auth/cloud-platform"
+            ]
+          },
+          {
+            "oauth2": [
+              "https://www.googleapis.com/auth/devstorage.full_control"
+            ]
+          },
+          {
+            "oauth2": [
+              "https://www.googleapis.com/auth/devstorage.read_only"
+            ]
+          },
+          {
+            "oauth2": [
+              "https://www.googleapis.com/auth/devstorage.read_write"
+            ]
+          }
+        ],
+        "servers": [
+          {
+            "url": "https://bigquery.googleapis.com/"
+          }
+        ]
+      },
+      "x-place": "/projects/{projectId}/jobs/upload"
+    },
     "/resumable/upload/bigquery/v2/projects/{projectId}/jobs": {
       "post": {
         "description": "Starts a new asynchronous job. This API has two different kinds of endpoint URIs, as this method supports a variety of use cases. * The *Metadata* URI is used for most interactions, as it accepts the job configuration directly. * The *Upload* URI is ONLY for the case when you're sending both a load job configuration and a data stream together. In this case, the Upload URI accepts the job configuration and the data as two distinct multipart MIME parts. # IAM Permissions Requires the `bigquery.jobs.create` permission on the project resource. Additional permissions are required depending on the job type: - **Load, Export, and Copy jobs**: Generally require data-level permissions such as `bigquery.tables.export` or access to external storage. - **Query jobs**: Permissions are dependent on the SQL statement. Complex queries (DDL, DCL) may require additional permissions to create reservations, modify IAM policies, or update project settings.",

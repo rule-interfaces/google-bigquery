@@ -4,12 +4,14 @@ public import JSON_Macros
 
 extension Google.Bigquery {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct MaterializedViewStatistics: Hashable, Sendable, JSON.Coded {
-        @Named("materializedView")
-        public var materializedView: [Google.Bigquery.MaterializedView]?
+    public struct Explanation: Hashable, Sendable, JSON.Coded {
+        public var attribution: Double?
+        @Named("featureName")
+        public var featureName: String?
 
-        public init(materializedView: [Google.Bigquery.MaterializedView]? = nil) {
-            self.materializedView = materializedView
+        public init(attribution: Double? = nil, featureName: String? = nil) {
+            self.attribution = attribution
+            self.featureName = featureName
         }
     }
 }

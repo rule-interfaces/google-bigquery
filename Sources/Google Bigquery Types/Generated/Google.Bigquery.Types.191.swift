@@ -1,41 +1,38 @@
+public import Coder
 import Coder_Macros
-public import IETF_RFC_4648
 public import JSON
-import JSON_IETF_RFC_4648
 public import JSON_Macros
 
 extension Google.Bigquery {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BigtableColumn: Hashable, Sendable, JSON.Coded {
-        public var encoding: String?
-        @Named("fieldName")
-        public var fieldName: String?
-        @Named("onlyReadLatest")
-        public var onlyReadLatest: Bool?
-        @Named("protoConfig")
-        public var protoConfig: Google.Bigquery.BigtableProtoConfig?
-        @Named("qualifierEncoded")
-        public var qualifierEncoded: IETF.RFC.`4648`.Base64.Bytes?
-        @Named("qualifierString")
-        public var qualifierString: String?
-        public var type: String?
+    public struct StagePerformanceStandaloneInsight: Hashable, Sendable, JSON.Coded {
+        @Named("biEngineReasons")
+        public var biEngineReasons: [Google.Bigquery.BiEngineReason]?
+        @Named("highCardinalityJoins")
+        public var highCardinalityJoins: [Google.Bigquery.HighCardinalityJoin]?
+        @Named("insufficientShuffleQuota")
+        public var insufficientShuffleQuota: Bool?
+        @Named("partitionSkew")
+        public var partitionSkew: Google.Bigquery.PartitionSkew?
+        @Named("slotContention")
+        public var slotContention: Bool?
+        @Named("stageId")
+        public var stageId: Coder::Coder.Text<Int64>?
 
         public init(
-            encoding: String? = nil,
-            fieldName: String? = nil,
-            onlyReadLatest: Bool? = nil,
-            protoConfig: Google.Bigquery.BigtableProtoConfig? = nil,
-            qualifierEncoded: IETF.RFC.`4648`.Base64.Bytes? = nil,
-            qualifierString: String? = nil,
-            type: String? = nil
+            biEngineReasons: [Google.Bigquery.BiEngineReason]? = nil,
+            highCardinalityJoins: [Google.Bigquery.HighCardinalityJoin]? = nil,
+            insufficientShuffleQuota: Bool? = nil,
+            partitionSkew: Google.Bigquery.PartitionSkew? = nil,
+            slotContention: Bool? = nil,
+            stageId: Coder::Coder.Text<Int64>? = nil
         ) {
-            self.encoding = encoding
-            self.fieldName = fieldName
-            self.onlyReadLatest = onlyReadLatest
-            self.protoConfig = protoConfig
-            self.qualifierEncoded = qualifierEncoded
-            self.qualifierString = qualifierString
-            self.type = type
+            self.biEngineReasons = biEngineReasons
+            self.highCardinalityJoins = highCardinalityJoins
+            self.insufficientShuffleQuota = insufficientShuffleQuota
+            self.partitionSkew = partitionSkew
+            self.slotContention = slotContention
+            self.stageId = stageId
         }
     }
 }

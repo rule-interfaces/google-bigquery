@@ -1,111 +1,140 @@
 public import Coder
 public import Google_Bigquery_Types
-public import Google_Protocol_Buffers
 
 extension Google.Bigquery.Path.Project.Dataset {
-    public struct Routine: Sendable {
+    public struct Tables: Sendable {
         package let contract: GoogleBigqueryContracts.API
         package let projectId: String
         package let datasetId: String
-        package let routineId: String
     }
 }
 
 extension Google.Bigquery.Path.Project.Dataset {
-    public func routine(_ routineId: String) -> Google.Bigquery.Path.Project.Dataset.Routine { .init(contract: contract, projectId: projectId, datasetId: datasetId, routineId: routineId) }
+    public var tables: Google.Bigquery.Path.Project.Dataset.Tables { .init(contract: contract, projectId: projectId, datasetId: datasetId) }
 }
 
-extension Google.Bigquery.Path.Project.Dataset.Routine {
-    public func get(readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) async throws(Google.Bigquery.Failure) -> Google.Bigquery.Routine {
-        try await self.contract.projects.datasets.routines.get(
+extension Google.Bigquery.Path.Project.Dataset.Tables {
+    public func list(maxResults: UInt32? = nil, pageToken: String? = nil) async throws(Google.Bigquery.Failure) -> Google.Bigquery.TableList {
+        try await self.contract.projects.datasets.tables.list(
             projectId: self.projectId,
             datasetId: self.datasetId,
-            routineId: self.routineId,
-            GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.GetQuery(readMask: readMask)
+            GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request.ListQuery(maxResults: maxResults, pageToken: pageToken)
         )
     }
 
-    public func replace(
-        arguments: [Google.Bigquery.Argument]? = nil,
-        buildStatus: Google.Bigquery.RoutineBuildStatus? = nil,
+    public func create(
+        biglakeConfiguration: Google.Bigquery.BigLakeConfiguration? = nil,
+        cloneDefinition: Google.Bigquery.CloneDefinition? = nil,
+        clustering: Google.Bigquery.Clustering? = nil,
         creationTime: Coder::Coder.Text<Int64>? = nil,
-        dataGovernanceType: GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.Replace.DataGovernanceType? = nil,
-        definitionBody: String? = nil,
+        defaultCollation: String? = nil,
+        defaultRoundingMode: GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request.Create.DefaultRoundingMode? = nil,
         description: String? = nil,
-        determinismLevel: GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.Replace.DeterminismLevel? = nil,
+        encryptionConfiguration: Google.Bigquery.EncryptionConfiguration? = nil,
         etag: String? = nil,
-        externalRuntimeOptions: Google.Bigquery.ExternalRuntimeOptions? = nil,
-        importedLibraries: [String]? = nil,
-        language: GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.Replace.Language? = nil,
-        lastModifiedTime: Coder::Coder.Text<Int64>? = nil,
-        pythonOptions: Google.Bigquery.PythonOptions? = nil,
-        remoteFunctionOptions: Google.Bigquery.RemoteFunctionOptions? = nil,
-        returnTableType: Google.Bigquery.StandardSqlTableType? = nil,
-        returnType: Google.Bigquery.StandardSqlDataType? = nil,
-        routineReference: Google.Bigquery.RoutineReference? = nil,
-        routineType: GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.Replace.RoutineType? = nil,
-        securityMode: GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.Replace.SecurityMode? = nil,
-        sparkOptions: Google.Bigquery.SparkOptions? = nil,
-        strictMode: Bool? = nil
-    ) async throws(Google.Bigquery.Failure) -> Google.Bigquery.Routine {
-        try await self.contract.projects.datasets.routines.replace(
+        expirationTime: Coder::Coder.Text<Int64>? = nil,
+        externalCatalogTableOptions: Google.Bigquery.ExternalCatalogTableOptions? = nil,
+        externalDataConfiguration: Google.Bigquery.ExternalDataConfiguration? = nil,
+        friendlyName: String? = nil,
+        id: String? = nil,
+        kind: String? = nil,
+        labels: [String: String]? = nil,
+        lastModifiedTime: Coder::Coder.Text<UInt64>? = nil,
+        location: String? = nil,
+        managedTableType: GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request.Create.ManagedTableType? = nil,
+        materializedView: Google.Bigquery.MaterializedViewDefinition? = nil,
+        materializedViewStatus: Google.Bigquery.MaterializedViewStatus? = nil,
+        maxStaleness: String? = nil,
+        model: Google.Bigquery.ModelDefinition? = nil,
+        numActiveLogicalBytes: Coder::Coder.Text<Int64>? = nil,
+        numActivePhysicalBytes: Coder::Coder.Text<Int64>? = nil,
+        numBytes: Coder::Coder.Text<Int64>? = nil,
+        numCurrentPhysicalBytes: Coder::Coder.Text<Int64>? = nil,
+        numLongTermBytes: Coder::Coder.Text<Int64>? = nil,
+        numLongTermLogicalBytes: Coder::Coder.Text<Int64>? = nil,
+        numLongTermPhysicalBytes: Coder::Coder.Text<Int64>? = nil,
+        numPartitions: Coder::Coder.Text<Int64>? = nil,
+        numPhysicalBytes: Coder::Coder.Text<Int64>? = nil,
+        numRows: Coder::Coder.Text<UInt64>? = nil,
+        numTimeTravelPhysicalBytes: Coder::Coder.Text<Int64>? = nil,
+        numTotalLogicalBytes: Coder::Coder.Text<Int64>? = nil,
+        numTotalPhysicalBytes: Coder::Coder.Text<Int64>? = nil,
+        partitionDefinition: Google.Bigquery.PartitioningDefinition? = nil,
+        policyMember: Google.Bigquery.ResourcePolicyMember? = nil,
+        rangePartitioning: Google.Bigquery.RangePartitioning? = nil,
+        replicas: [Google.Bigquery.TableReference]? = nil,
+        requirePartitionFilter: Bool? = nil,
+        resourceTags: [String: String]? = nil,
+        restrictions: Google.Bigquery.RestrictionConfig? = nil,
+        schema: Google.Bigquery.TableSchema? = nil,
+        selfLink: String? = nil,
+        snapshotDefinition: Google.Bigquery.SnapshotDefinition? = nil,
+        streamingBuffer: Google.Bigquery.Streamingbuffer? = nil,
+        tableConstraints: Google.Bigquery.TableConstraints? = nil,
+        tableReference: Google.Bigquery.TableReference? = nil,
+        tableReplicationInfo: Google.Bigquery.TableReplicationInfo? = nil,
+        timePartitioning: Google.Bigquery.TimePartitioning? = nil,
+        type: String? = nil,
+        view: Google.Bigquery.ViewDefinition? = nil
+    ) async throws(Google.Bigquery.Failure) -> Google.Bigquery.Table {
+        try await self.contract.projects.datasets.tables.create(
             projectId: self.projectId,
             datasetId: self.datasetId,
-            routineId: self.routineId,
-            GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.Replace(
-                arguments: arguments,
-                buildStatus: buildStatus,
+            GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request.Create(
+                biglakeConfiguration: biglakeConfiguration,
+                cloneDefinition: cloneDefinition,
+                clustering: clustering,
                 creationTime: creationTime,
-                dataGovernanceType: dataGovernanceType,
-                definitionBody: definitionBody,
+                defaultCollation: defaultCollation,
+                defaultRoundingMode: defaultRoundingMode,
                 description: description,
-                determinismLevel: determinismLevel,
+                encryptionConfiguration: encryptionConfiguration,
                 etag: etag,
-                externalRuntimeOptions: externalRuntimeOptions,
-                importedLibraries: importedLibraries,
-                language: language,
+                expirationTime: expirationTime,
+                externalCatalogTableOptions: externalCatalogTableOptions,
+                externalDataConfiguration: externalDataConfiguration,
+                friendlyName: friendlyName,
+                id: id,
+                kind: kind,
+                labels: labels,
                 lastModifiedTime: lastModifiedTime,
-                pythonOptions: pythonOptions,
-                remoteFunctionOptions: remoteFunctionOptions,
-                returnTableType: returnTableType,
-                returnType: returnType,
-                routineReference: routineReference,
-                routineType: routineType,
-                securityMode: securityMode,
-                sparkOptions: sparkOptions,
-                strictMode: strictMode
+                location: location,
+                managedTableType: managedTableType,
+                materializedView: materializedView,
+                materializedViewStatus: materializedViewStatus,
+                maxStaleness: maxStaleness,
+                model: model,
+                numActiveLogicalBytes: numActiveLogicalBytes,
+                numActivePhysicalBytes: numActivePhysicalBytes,
+                numBytes: numBytes,
+                numCurrentPhysicalBytes: numCurrentPhysicalBytes,
+                numLongTermBytes: numLongTermBytes,
+                numLongTermLogicalBytes: numLongTermLogicalBytes,
+                numLongTermPhysicalBytes: numLongTermPhysicalBytes,
+                numPartitions: numPartitions,
+                numPhysicalBytes: numPhysicalBytes,
+                numRows: numRows,
+                numTimeTravelPhysicalBytes: numTimeTravelPhysicalBytes,
+                numTotalLogicalBytes: numTotalLogicalBytes,
+                numTotalPhysicalBytes: numTotalPhysicalBytes,
+                partitionDefinition: partitionDefinition,
+                policyMember: policyMember,
+                rangePartitioning: rangePartitioning,
+                replicas: replicas,
+                requirePartitionFilter: requirePartitionFilter,
+                resourceTags: resourceTags,
+                restrictions: restrictions,
+                schema: schema,
+                selfLink: selfLink,
+                snapshotDefinition: snapshotDefinition,
+                streamingBuffer: streamingBuffer,
+                tableConstraints: tableConstraints,
+                tableReference: tableReference,
+                tableReplicationInfo: tableReplicationInfo,
+                timePartitioning: timePartitioning,
+                type: type,
+                view: view
             )
-        )
-    }
-
-    public func delete() async throws(Google.Bigquery.Failure) {
-        try await self.contract.projects.datasets.routines.delete(projectId: self.projectId, datasetId: self.datasetId, routineId: self.routineId)
-    }
-
-    public func getIamPolicy(options: Google.Bigquery.GetPolicyOptions? = nil) async throws(Google.Bigquery.Failure) -> Google.Bigquery.Policy {
-        try await self.contract.projects.datasets.routines.getIamPolicy(
-            projectId: self.projectId,
-            datasetId: self.datasetId,
-            routineId: self.routineId,
-            GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.GetIamPolicy(options: options)
-        )
-    }
-
-    public func setIamPolicy(policy: Google.Bigquery.Policy, updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) async throws(Google.Bigquery.Failure) -> Google.Bigquery.Policy {
-        try await self.contract.projects.datasets.routines.setIamPolicy(
-            projectId: self.projectId,
-            datasetId: self.datasetId,
-            routineId: self.routineId,
-            GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.SetIamPolicy(policy: policy, updateMask: updateMask)
-        )
-    }
-
-    public func testIamPermissions(permissions: [String]? = nil) async throws(Google.Bigquery.Failure) -> Google.Bigquery.TestIamPermissionsResponse {
-        try await self.contract.projects.datasets.routines.testIamPermissions(
-            projectId: self.projectId,
-            datasetId: self.datasetId,
-            routineId: self.routineId,
-            GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.TestIamPermissions(permissions: permissions)
         )
     }
 }

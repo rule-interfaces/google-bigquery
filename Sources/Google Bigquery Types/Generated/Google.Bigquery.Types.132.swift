@@ -3,13 +3,13 @@ public import JSON_Macros
 
 extension Google.Bigquery {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct DoubleRange: Hashable, Sendable, JSON.Coded {
-        public var max: Double?
-        public var min: Double?
+    public struct SystemVariables: Hashable, Sendable, JSON.Coded {
+        public var types: [String: Google.Bigquery.StandardSqlDataType]?
+        public var values: [String: JSON]?
 
-        public init(max: Double? = nil, min: Double? = nil) {
-            self.max = max
-            self.min = min
+        public init(types: [String: Google.Bigquery.StandardSqlDataType]? = nil, values: [String: JSON]? = nil) {
+            self.types = types
+            self.values = values
         }
     }
 }

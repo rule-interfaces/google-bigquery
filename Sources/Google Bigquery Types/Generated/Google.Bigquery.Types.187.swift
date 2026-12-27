@@ -5,43 +5,33 @@ public import JSON_Macros
 
 extension Google.Bigquery {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BinaryConfusionMatrix: Hashable, Sendable, JSON.Coded {
-        public var accuracy: Double?
-        @Named("f1Score")
-        public var f1Score: Double?
-        @Named("falseNegatives")
-        public var falseNegatives: Coder::Coder.Text<Int64>?
-        @Named("falsePositives")
-        public var falsePositives: Coder::Coder.Text<Int64>?
-        @Named("positiveClassThreshold")
-        public var positiveClassThreshold: Double?
-        public var precision: Double?
-        public var recall: Double?
-        @Named("trueNegatives")
-        public var trueNegatives: Coder::Coder.Text<Int64>?
-        @Named("truePositives")
-        public var truePositives: Coder::Coder.Text<Int64>?
+    public struct GenAiFunctionStats: Hashable, Sendable, JSON.Coded {
+        @Named("cacheStats")
+        public var cacheStats: Google.Bigquery.GenAiFunctionCacheStats?
+        @Named("costOptimizationStats")
+        public var costOptimizationStats: Google.Bigquery.GenAiFunctionCostOptimizationStats?
+        @Named("errorStats")
+        public var errorStats: Google.Bigquery.GenAiFunctionErrorStats?
+        @Named("functionName")
+        public var functionName: String?
+        @Named("numProcessedRows")
+        public var numProcessedRows: Coder::Coder.Text<Int64>?
+        public var prompt: String?
 
         public init(
-            accuracy: Double? = nil,
-            f1Score: Double? = nil,
-            falseNegatives: Coder::Coder.Text<Int64>? = nil,
-            falsePositives: Coder::Coder.Text<Int64>? = nil,
-            positiveClassThreshold: Double? = nil,
-            precision: Double? = nil,
-            recall: Double? = nil,
-            trueNegatives: Coder::Coder.Text<Int64>? = nil,
-            truePositives: Coder::Coder.Text<Int64>? = nil
+            cacheStats: Google.Bigquery.GenAiFunctionCacheStats? = nil,
+            costOptimizationStats: Google.Bigquery.GenAiFunctionCostOptimizationStats? = nil,
+            errorStats: Google.Bigquery.GenAiFunctionErrorStats? = nil,
+            functionName: String? = nil,
+            numProcessedRows: Coder::Coder.Text<Int64>? = nil,
+            prompt: String? = nil
         ) {
-            self.accuracy = accuracy
-            self.f1Score = f1Score
-            self.falseNegatives = falseNegatives
-            self.falsePositives = falsePositives
-            self.positiveClassThreshold = positiveClassThreshold
-            self.precision = precision
-            self.recall = recall
-            self.trueNegatives = trueNegatives
-            self.truePositives = truePositives
+            self.cacheStats = cacheStats
+            self.costOptimizationStats = costOptimizationStats
+            self.errorStats = errorStats
+            self.functionName = functionName
+            self.numProcessedRows = numProcessedRows
+            self.prompt = prompt
         }
     }
 }

@@ -1,28 +1,71 @@
+public import Coder
 public import Google_Bigquery_Types
 
 extension Google.Bigquery.Path.Project {
-    public struct Datasets: Sendable {
+    public struct Jobs: Sendable {
         package let contract: GoogleBigqueryContracts.API
         package let projectId: String
     }
 }
 
 extension Google.Bigquery.Path.Project {
-    public var datasets: Google.Bigquery.Path.Project.Datasets { .init(contract: contract, projectId: projectId) }
+    public var jobs: Google.Bigquery.Path.Project.Jobs { .init(contract: contract, projectId: projectId) }
 }
 
-extension Google.Bigquery.Path.Project.Datasets {
-    public func list(all: Bool? = nil, filter: String? = nil, maxResults: UInt32? = nil, pageToken: String? = nil) async throws(Google.Bigquery.Failure) -> Google.Bigquery.DatasetList {
-        try await self.contract.projects.datasets.list(
+extension Google.Bigquery.Path.Project.Jobs {
+    public func list(
+        allUsers: Bool? = nil,
+        maxCreationTime: Coder::Coder.Text<UInt64>? = nil,
+        maxResults: UInt32? = nil,
+        minCreationTime: Coder::Coder.Text<UInt64>? = nil,
+        pageToken: String? = nil,
+        parentJobId: String? = nil,
+        projection: GoogleBigqueryContracts.API.Projects.Jobs.Request.ListQuery.Projection? = nil,
+        stateFilter: [GoogleBigqueryContracts.API.Projects.Jobs.Request.ListQuery.StateFilter]? = nil
+    ) async throws(Google.Bigquery.Failure) -> Google.Bigquery.JobList {
+        try await self.contract.projects.jobs.list(
             projectId: self.projectId,
-            GoogleBigqueryContracts.API.Projects.Datasets.Request.ListQuery(all: all, filter: filter, maxResults: maxResults, pageToken: pageToken)
+            GoogleBigqueryContracts.API.Projects.Jobs.Request.ListQuery(
+                allUsers: allUsers,
+                maxCreationTime: maxCreationTime,
+                maxResults: maxResults,
+                minCreationTime: minCreationTime,
+                pageToken: pageToken,
+                parentJobId: parentJobId,
+                projection: projection,
+                stateFilter: stateFilter
+            )
         )
     }
 
     public func create(
-        _ query: GoogleBigqueryContracts.API.Projects.Datasets.Request.CreateQuery,
-        _ request: GoogleBigqueryContracts.API.Projects.Datasets.Request.Create
-    ) async throws(Google.Bigquery.Failure) -> Google.Bigquery.Dataset {
-        try await self.contract.projects.datasets.create(projectId: self.projectId, query, request)
+        configuration: Google.Bigquery.JobConfiguration? = nil,
+        etag: String? = nil,
+        id: String? = nil,
+        jobCreationReason: Google.Bigquery.JobCreationReason? = nil,
+        jobReference: Google.Bigquery.JobReference? = nil,
+        kind: String? = nil,
+        principalSubject: String? = nil,
+        selfLink: String? = nil,
+        statistics: Google.Bigquery.JobStatistics? = nil,
+        status: Google.Bigquery.JobStatus? = nil,
+        userEmail: String? = nil
+    ) async throws(Google.Bigquery.Failure) -> Google.Bigquery.Job {
+        try await self.contract.projects.jobs.create(
+            projectId: self.projectId,
+            GoogleBigqueryContracts.API.Projects.Jobs.Request.Create(
+                configuration: configuration,
+                etag: etag,
+                id: id,
+                jobCreationReason: jobCreationReason,
+                jobReference: jobReference,
+                kind: kind,
+                principalSubject: principalSubject,
+                selfLink: selfLink,
+                statistics: statistics,
+                status: status,
+                userEmail: userEmail
+            )
+        )
     }
 }

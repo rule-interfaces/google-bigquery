@@ -4,12 +4,15 @@ public import JSON_Macros
 
 extension Google.Bigquery {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SessionInfo: Hashable, Sendable, JSON.Coded {
-        @Named("sessionId")
-        public var sessionId: String?
+    public struct UserDefinedFunctionResource: Hashable, Sendable, JSON.Coded {
+        @Named("inlineCode")
+        public var inlineCode: String?
+        @Named("resourceUri")
+        public var resourceUri: String?
 
-        public init(sessionId: String? = nil) {
-            self.sessionId = sessionId
+        public init(inlineCode: String? = nil, resourceUri: String? = nil) {
+            self.inlineCode = inlineCode
+            self.resourceUri = resourceUri
         }
     }
 }

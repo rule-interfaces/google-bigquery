@@ -1,21 +1,17 @@
-public import Coder
 import Coder_Macros
-public import Google_Protocol_Buffers
-import Google_Protocol_Buffers_JSON
 public import JSON
 public import JSON_Macros
 
 extension Google.Bigquery {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct MetadataCacheStalenessInsight: Hashable, Sendable, JSON.Coded {
-        @Named("avgPreviousStalenessMs")
-        public var avgPreviousStalenessMs: Coder::Coder.Text<Google.ProtocolBuffers.Duration>?
-        @Named("stalenessPercentageIncrease")
-        public var stalenessPercentageIncrease: Double?
+    public struct Row: Hashable, Sendable, JSON.Coded {
+        @Named("actualLabel")
+        public var actualLabel: String?
+        public var entries: [Google.Bigquery.Entry]?
 
-        public init(avgPreviousStalenessMs: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil, stalenessPercentageIncrease: Double? = nil) {
-            self.avgPreviousStalenessMs = avgPreviousStalenessMs
-            self.stalenessPercentageIncrease = stalenessPercentageIncrease
+        public init(actualLabel: String? = nil, entries: [Google.Bigquery.Entry]? = nil) {
+            self.actualLabel = actualLabel
+            self.entries = entries
         }
     }
 }

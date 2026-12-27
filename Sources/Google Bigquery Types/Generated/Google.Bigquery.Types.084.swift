@@ -1,17 +1,21 @@
+public import Coder
 import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Google.Bigquery {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GlobalExplanation: Hashable, Sendable, JSON.Coded {
-        @Named("classLabel")
-        public var classLabel: String?
-        public var explanations: [Google.Bigquery.Explanation]?
+    public struct JobStatistics4: Hashable, Sendable, JSON.Coded {
+        @Named("destinationUriFileCounts")
+        public var destinationUriFileCounts: [Coder::Coder.Text<Int64>]?
+        @Named("inputBytes")
+        public var inputBytes: Coder::Coder.Text<Int64>?
+        public var timeline: [Google.Bigquery.QueryTimelineSample]?
 
-        public init(classLabel: String? = nil, explanations: [Google.Bigquery.Explanation]? = nil) {
-            self.classLabel = classLabel
-            self.explanations = explanations
+        public init(destinationUriFileCounts: [Coder::Coder.Text<Int64>]? = nil, inputBytes: Coder::Coder.Text<Int64>? = nil, timeline: [Google.Bigquery.QueryTimelineSample]? = nil) {
+            self.destinationUriFileCounts = destinationUriFileCounts
+            self.inputBytes = inputBytes
+            self.timeline = timeline
         }
     }
 }

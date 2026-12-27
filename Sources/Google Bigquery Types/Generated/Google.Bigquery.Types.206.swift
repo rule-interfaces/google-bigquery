@@ -4,15 +4,15 @@ public import JSON_Macros
 
 extension Google.Bigquery {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SparkLoggingInfo: Hashable, Sendable, JSON.Coded {
-        @Named("projectId")
-        public var projectId: String?
-        @Named("resourceType")
-        public var resourceType: String?
+    public struct BigtableProtoConfig: Hashable, Sendable, JSON.Coded {
+        @Named("protoMessageName")
+        public var protoMessageName: String?
+        @Named("schemaBundleId")
+        public var schemaBundleId: String?
 
-        public init(projectId: String? = nil, resourceType: String? = nil) {
-            self.projectId = projectId
-            self.resourceType = resourceType
+        public init(protoMessageName: String? = nil, schemaBundleId: String? = nil) {
+            self.protoMessageName = protoMessageName
+            self.schemaBundleId = schemaBundleId
         }
     }
 }

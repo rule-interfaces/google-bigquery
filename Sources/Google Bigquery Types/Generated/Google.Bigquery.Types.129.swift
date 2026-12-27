@@ -1,14 +1,16 @@
 public import Coder
+import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Google.Bigquery {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct IntCandidates: Hashable, Sendable, JSON.Coded {
-        public var candidates: [Coder::Coder.Text<Int64>]?
+    public struct ModelExtractOptions: Hashable, Sendable, JSON.Coded {
+        @Named("trialId")
+        public var trialId: Coder::Coder.Text<Int64>?
 
-        public init(candidates: [Coder::Coder.Text<Int64>]? = nil) {
-            self.candidates = candidates
+        public init(trialId: Coder::Coder.Text<Int64>? = nil) {
+            self.trialId = trialId
         }
     }
 }

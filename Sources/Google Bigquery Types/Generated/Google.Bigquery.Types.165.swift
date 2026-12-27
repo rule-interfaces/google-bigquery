@@ -4,18 +4,21 @@ public import JSON_Macros
 
 extension Google.Bigquery {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GenAiStats: Hashable, Sendable, JSON.Coded {
-        @Named("endpointStats")
-        public var endpointStats: [Google.Bigquery.EndpointGenAiStats]?
-        @Named("errorStats")
-        public var errorStats: Google.Bigquery.GenAiErrorStats?
-        @Named("functionStats")
-        public var functionStats: [Google.Bigquery.GenAiFunctionStats]?
+    public struct RankingMetrics: Hashable, Sendable, JSON.Coded {
+        @Named("averageRank")
+        public var averageRank: Double?
+        @Named("meanAveragePrecision")
+        public var meanAveragePrecision: Double?
+        @Named("meanSquaredError")
+        public var meanSquaredError: Double?
+        @Named("normalizedDiscountedCumulativeGain")
+        public var normalizedDiscountedCumulativeGain: Double?
 
-        public init(endpointStats: [Google.Bigquery.EndpointGenAiStats]? = nil, errorStats: Google.Bigquery.GenAiErrorStats? = nil, functionStats: [Google.Bigquery.GenAiFunctionStats]? = nil) {
-            self.endpointStats = endpointStats
-            self.errorStats = errorStats
-            self.functionStats = functionStats
+        public init(averageRank: Double? = nil, meanAveragePrecision: Double? = nil, meanSquaredError: Double? = nil, normalizedDiscountedCumulativeGain: Double? = nil) {
+            self.averageRank = averageRank
+            self.meanAveragePrecision = meanAveragePrecision
+            self.meanSquaredError = meanSquaredError
+            self.normalizedDiscountedCumulativeGain = normalizedDiscountedCumulativeGain
         }
     }
 }

@@ -4,26 +4,38 @@ public import JSON_Macros
 
 extension Google.Bigquery {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BigtableOptions: Hashable, Sendable, JSON.Coded {
-        @Named("columnFamilies")
-        public var columnFamilies: [Google.Bigquery.BigtableColumnFamily]?
-        @Named("ignoreUnspecifiedColumnFamilies")
-        public var ignoreUnspecifiedColumnFamilies: Bool?
-        @Named("outputColumnFamiliesAsJson")
-        public var outputColumnFamiliesAsJson: Bool?
-        @Named("readRowkeyAsString")
-        public var readRowkeyAsString: Bool?
+    public struct EvaluationMetrics: Hashable, Sendable, JSON.Coded {
+        @Named("arimaForecastingMetrics")
+        public var arimaForecastingMetrics: Google.Bigquery.ArimaForecastingMetrics?
+        @Named("binaryClassificationMetrics")
+        public var binaryClassificationMetrics: Google.Bigquery.BinaryClassificationMetrics?
+        @Named("clusteringMetrics")
+        public var clusteringMetrics: Google.Bigquery.ClusteringMetrics?
+        @Named("dimensionalityReductionMetrics")
+        public var dimensionalityReductionMetrics: Google.Bigquery.DimensionalityReductionMetrics?
+        @Named("multiClassClassificationMetrics")
+        public var multiClassClassificationMetrics: Google.Bigquery.MultiClassClassificationMetrics?
+        @Named("rankingMetrics")
+        public var rankingMetrics: Google.Bigquery.RankingMetrics?
+        @Named("regressionMetrics")
+        public var regressionMetrics: Google.Bigquery.RegressionMetrics?
 
         public init(
-            columnFamilies: [Google.Bigquery.BigtableColumnFamily]? = nil,
-            ignoreUnspecifiedColumnFamilies: Bool? = nil,
-            outputColumnFamiliesAsJson: Bool? = nil,
-            readRowkeyAsString: Bool? = nil
+            arimaForecastingMetrics: Google.Bigquery.ArimaForecastingMetrics? = nil,
+            binaryClassificationMetrics: Google.Bigquery.BinaryClassificationMetrics? = nil,
+            clusteringMetrics: Google.Bigquery.ClusteringMetrics? = nil,
+            dimensionalityReductionMetrics: Google.Bigquery.DimensionalityReductionMetrics? = nil,
+            multiClassClassificationMetrics: Google.Bigquery.MultiClassClassificationMetrics? = nil,
+            rankingMetrics: Google.Bigquery.RankingMetrics? = nil,
+            regressionMetrics: Google.Bigquery.RegressionMetrics? = nil
         ) {
-            self.columnFamilies = columnFamilies
-            self.ignoreUnspecifiedColumnFamilies = ignoreUnspecifiedColumnFamilies
-            self.outputColumnFamiliesAsJson = outputColumnFamiliesAsJson
-            self.readRowkeyAsString = readRowkeyAsString
+            self.arimaForecastingMetrics = arimaForecastingMetrics
+            self.binaryClassificationMetrics = binaryClassificationMetrics
+            self.clusteringMetrics = clusteringMetrics
+            self.dimensionalityReductionMetrics = dimensionalityReductionMetrics
+            self.multiClassClassificationMetrics = multiClassClassificationMetrics
+            self.rankingMetrics = rankingMetrics
+            self.regressionMetrics = regressionMetrics
         }
     }
 }

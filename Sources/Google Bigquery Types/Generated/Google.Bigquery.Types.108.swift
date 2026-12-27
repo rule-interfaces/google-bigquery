@@ -4,15 +4,12 @@ public import JSON_Macros
 
 extension Google.Bigquery {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UserDefinedFunctionResource: Hashable, Sendable, JSON.Coded {
-        @Named("inlineCode")
-        public var inlineCode: String?
-        @Named("resourceUri")
-        public var resourceUri: String?
+    public struct AvroOptions: Hashable, Sendable, JSON.Coded {
+        @Named("useAvroLogicalTypes")
+        public var useAvroLogicalTypes: Bool?
 
-        public init(inlineCode: String? = nil, resourceUri: String? = nil) {
-            self.inlineCode = inlineCode
-            self.resourceUri = resourceUri
+        public init(useAvroLogicalTypes: Bool? = nil) {
+            self.useAvroLogicalTypes = useAvroLogicalTypes
         }
     }
 }

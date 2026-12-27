@@ -4,26 +4,34 @@ public import JSON_Macros
 
 extension Google.Bigquery {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GeneratedColumn: Hashable, Sendable, JSON.Coded {
-        @Named("generatedExpressionInfo")
-        public var generatedExpressionInfo: Google.Bigquery.GeneratedExpressionInfo?
-        @Named("generatedMode")
-        public var generatedMode: Google.Bigquery.GeneratedColumn.GeneratedMode?
+    public struct VectorSearchStatistics: Hashable, Sendable, JSON.Coded {
+        @Named("indexUnusedReasons")
+        public var indexUnusedReasons: [Google.Bigquery.IndexUnusedReason]?
+        @Named("indexUsageMode")
+        public var indexUsageMode: Google.Bigquery.VectorSearchStatistics.IndexUsageMode?
+        @Named("storedColumnsUsages")
+        public var storedColumnsUsages: [Google.Bigquery.StoredColumnsUsage]?
 
-        public init(generatedExpressionInfo: Google.Bigquery.GeneratedExpressionInfo? = nil, generatedMode: Google.Bigquery.GeneratedColumn.GeneratedMode? = nil) {
-            self.generatedExpressionInfo = generatedExpressionInfo
-            self.generatedMode = generatedMode
+        public init(
+            indexUnusedReasons: [Google.Bigquery.IndexUnusedReason]? = nil,
+            indexUsageMode: Google.Bigquery.VectorSearchStatistics.IndexUsageMode? = nil,
+            storedColumnsUsages: [Google.Bigquery.StoredColumnsUsage]? = nil
+        ) {
+            self.indexUnusedReasons = indexUnusedReasons
+            self.indexUsageMode = indexUsageMode
+            self.storedColumnsUsages = storedColumnsUsages
         }
     }
 }
 
-extension Google.Bigquery.GeneratedColumn.GeneratedMode {
+extension Google.Bigquery.VectorSearchStatistics.IndexUsageMode {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "GENERATED_MODE_UNSPECIFIED": .generatedModeUnspecified
-            case "GENERATED_ALWAYS": .generatedAlways
-            case "GENERATED_BY_DEFAULT": .generatedByDefault
+            case "INDEX_USAGE_MODE_UNSPECIFIED": .indexUsageModeUnspecified
+            case "UNUSED": .unused
+            case "PARTIALLY_USED": .partiallyUsed
+            case "FULLY_USED": .fullyUsed
             default: .other(rawValue)
             }
     }
@@ -32,19 +40,21 @@ extension Google.Bigquery.GeneratedColumn.GeneratedMode {
 
     public var description: String {
         switch self {
-        case .generatedModeUnspecified: "GENERATED_MODE_UNSPECIFIED"
-        case .generatedAlways: "GENERATED_ALWAYS"
-        case .generatedByDefault: "GENERATED_BY_DEFAULT"
+        case .indexUsageModeUnspecified: "INDEX_USAGE_MODE_UNSPECIFIED"
+        case .unused: "UNUSED"
+        case .partiallyUsed: "PARTIALLY_USED"
+        case .fullyUsed: "FULLY_USED"
         case .other(let value): value
         }
     }
 }
 
-extension Google.Bigquery.GeneratedColumn {
-    public enum GeneratedMode: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case generatedModeUnspecified
-        case generatedAlways
-        case generatedByDefault
+extension Google.Bigquery.VectorSearchStatistics {
+    public enum IndexUsageMode: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case indexUsageModeUnspecified
+        case unused
+        case partiallyUsed
+        case fullyUsed
         case other(String)
     }
 }

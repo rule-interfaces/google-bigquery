@@ -4,16 +4,18 @@ public import JSON_Macros
 
 extension Google.Bigquery {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SerDeInfo: Hashable, Sendable, JSON.Coded {
-        public var name: String?
-        public var parameters: [String: String]?
-        @Named("serializationLibrary")
-        public var serializationLibrary: String?
+    public struct PropertyGraphReference: Hashable, Sendable, JSON.Coded {
+        @Named("datasetId")
+        public var datasetId: String?
+        @Named("projectId")
+        public var projectId: String?
+        @Named("propertyGraphId")
+        public var propertyGraphId: String?
 
-        public init(name: String? = nil, parameters: [String: String]? = nil, serializationLibrary: String? = nil) {
-            self.name = name
-            self.parameters = parameters
-            self.serializationLibrary = serializationLibrary
+        public init(datasetId: String? = nil, projectId: String? = nil, propertyGraphId: String? = nil) {
+            self.datasetId = datasetId
+            self.projectId = projectId
+            self.propertyGraphId = propertyGraphId
         }
     }
 }

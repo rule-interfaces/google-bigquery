@@ -6,6 +6,14 @@
     extension Allocations {
         @Test
         func `Routes 1`() {
+            Self.record("GoogleBigqueryContracts.API.Projects.Jobs.Upload.Multipart.route", expected: 3) { Benchmark.consume(GoogleBigqueryContracts.API.Projects.Jobs.Upload.Multipart.route) }
+            Self.record("GoogleBigqueryContracts.API.Projects.Jobs.Upload.Create.route", expected: 3) { Benchmark.consume(GoogleBigqueryContracts.API.Projects.Jobs.Upload.Create.route) }
+            Self.record("GoogleBigqueryContracts.API.Projects.Jobs.Metadata.Delete.route", expected: 4) { Benchmark.consume(GoogleBigqueryContracts.API.Projects.Jobs.Metadata.Delete.route) }
+            Self.record("GoogleBigqueryContracts.API.Projects.Jobs.Resumable.Create.route", expected: 3) { Benchmark.consume(GoogleBigqueryContracts.API.Projects.Jobs.Resumable.Create.route) }
+            Self.record("GoogleBigqueryContracts.API.Projects.Jobs.Cancel.route", expected: 4) { Benchmark.consume(GoogleBigqueryContracts.API.Projects.Jobs.Cancel.route) }
+            Self.record("GoogleBigqueryContracts.API.Projects.Jobs.Get.route", expected: 3) { Benchmark.consume(GoogleBigqueryContracts.API.Projects.Jobs.Get.route) }
+            Self.record("GoogleBigqueryContracts.API.Projects.Jobs.List.route", expected: 3) { Benchmark.consume(GoogleBigqueryContracts.API.Projects.Jobs.List.route) }
+            Self.record("GoogleBigqueryContracts.API.Projects.Jobs.Create.route", expected: 3) { Benchmark.consume(GoogleBigqueryContracts.API.Projects.Jobs.Create.route) }
             Self.record("GoogleBigqueryContracts.API.Projects.Datasets.Models.Get.route", expected: 4) { Benchmark.consume(GoogleBigqueryContracts.API.Projects.Datasets.Models.Get.route) }
             Self.record("GoogleBigqueryContracts.API.Projects.Datasets.Models.Update.route", expected: 4) { Benchmark.consume(GoogleBigqueryContracts.API.Projects.Datasets.Models.Update.route) }
             Self.record("GoogleBigqueryContracts.API.Projects.Datasets.Models.Delete.route", expected: 4) { Benchmark.consume(GoogleBigqueryContracts.API.Projects.Datasets.Models.Delete.route) }
@@ -78,17 +86,14 @@
             Self.record("GoogleBigqueryContracts.API.Projects.Datasets.List.route", expected: 3) { Benchmark.consume(GoogleBigqueryContracts.API.Projects.Datasets.List.route) }
             Self.record("GoogleBigqueryContracts.API.Projects.Datasets.Create.route", expected: 3) { Benchmark.consume(GoogleBigqueryContracts.API.Projects.Datasets.Create.route) }
             Self.record("GoogleBigqueryContracts.API.Projects.Datasets.Undelete.route", expected: 3) { Benchmark.consume(GoogleBigqueryContracts.API.Projects.Datasets.Undelete.route) }
-            Self.record("GoogleBigqueryContracts.API.Projects.Jobs.Metadata.Delete.route", expected: 4) { Benchmark.consume(GoogleBigqueryContracts.API.Projects.Jobs.Metadata.Delete.route) }
-            Self.record("GoogleBigqueryContracts.API.Projects.Jobs.Upload.Create.route", expected: 3) { Benchmark.consume(GoogleBigqueryContracts.API.Projects.Jobs.Upload.Create.route) }
-            Self.record("GoogleBigqueryContracts.API.Projects.Jobs.Resumable.Create.route", expected: 3) { Benchmark.consume(GoogleBigqueryContracts.API.Projects.Jobs.Resumable.Create.route) }
-            Self.record("GoogleBigqueryContracts.API.Projects.Jobs.Cancel.route", expected: 4) { Benchmark.consume(GoogleBigqueryContracts.API.Projects.Jobs.Cancel.route) }
-            Self.record("GoogleBigqueryContracts.API.Projects.Jobs.Get.route", expected: 3) { Benchmark.consume(GoogleBigqueryContracts.API.Projects.Jobs.Get.route) }
-            Self.record("GoogleBigqueryContracts.API.Projects.Jobs.List.route", expected: 3) { Benchmark.consume(GoogleBigqueryContracts.API.Projects.Jobs.List.route) }
-            Self.record("GoogleBigqueryContracts.API.Projects.Jobs.Create.route", expected: 3) { Benchmark.consume(GoogleBigqueryContracts.API.Projects.Jobs.Create.route) }
             Self.record("GoogleBigqueryContracts.API.Projects.Queries.Get.route", expected: 3) { Benchmark.consume(GoogleBigqueryContracts.API.Projects.Queries.Get.route) }
             Self.record("GoogleBigqueryContracts.API.Projects.Queries.Create.route", expected: 3) { Benchmark.consume(GoogleBigqueryContracts.API.Projects.Queries.Create.route) }
             Self.record("GoogleBigqueryContracts.API.Projects.Resumable.Jobs.Send.route", expected: 1) { Benchmark.consume(GoogleBigqueryContracts.API.Projects.Resumable.Jobs.Send.route) }
             Self.record("GoogleBigqueryContracts.API.Projects.ServiceAccount.Get.route", expected: 3) { Benchmark.consume(GoogleBigqueryContracts.API.Projects.ServiceAccount.Get.route) }
+        }
+
+        @Test
+        func `Routes 2`() {
             Self.record("GoogleBigqueryContracts.API.Projects.List.route", expected: 2) { Benchmark.consume(GoogleBigqueryContracts.API.Projects.List.route) }
         }
     }

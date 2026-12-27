@@ -14,8 +14,8 @@ extension GoogleBigqueryContracts.API {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct Projects: Projects.Interface, Sendable {
         public protocol Interface {
-            var datasets: GoogleBigqueryContracts.API.Projects.Datasets { get }
             var jobs: GoogleBigqueryContracts.API.Projects.Jobs { get }
+            var datasets: GoogleBigqueryContracts.API.Projects.Datasets { get }
             var queries: GoogleBigqueryContracts.API.Projects.Queries { get }
             var resumable: GoogleBigqueryContracts.API.Projects.Resumable { get }
             var serviceAccount: GoogleBigqueryContracts.API.Projects.ServiceAccount { get }

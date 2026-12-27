@@ -1,25 +1,51 @@
-public import Coder
 import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Google.Bigquery {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct TableDataList: Hashable, Sendable, JSON.Coded {
-        public var etag: String?
-        public var kind: String?
-        @Named("pageToken")
-        public var pageToken: String?
-        public var rows: [Google.Bigquery.TableRow]?
-        @Named("totalRows")
-        public var totalRows: Coder::Coder.Text<Int64>?
+    public struct SparkOptions: Hashable, Sendable, JSON.Coded {
+        @Named("archiveUris")
+        public var archiveUris: [String]?
+        public var connection: String?
+        @Named("containerImage")
+        public var containerImage: String?
+        @Named("fileUris")
+        public var fileUris: [String]?
+        @Named("jarUris")
+        public var jarUris: [String]?
+        @Named("mainClass")
+        public var mainClass: String?
+        @Named("mainFileUri")
+        public var mainFileUri: String?
+        public var properties: [String: String]?
+        @Named("pyFileUris")
+        public var pyFileUris: [String]?
+        @Named("runtimeVersion")
+        public var runtimeVersion: String?
 
-        public init(etag: String? = nil, kind: String? = nil, pageToken: String? = nil, rows: [Google.Bigquery.TableRow]? = nil, totalRows: Coder::Coder.Text<Int64>? = nil) {
-            self.etag = etag
-            self.kind = kind
-            self.pageToken = pageToken
-            self.rows = rows
-            self.totalRows = totalRows
+        public init(
+            archiveUris: [String]? = nil,
+            connection: String? = nil,
+            containerImage: String? = nil,
+            fileUris: [String]? = nil,
+            jarUris: [String]? = nil,
+            mainClass: String? = nil,
+            mainFileUri: String? = nil,
+            properties: [String: String]? = nil,
+            pyFileUris: [String]? = nil,
+            runtimeVersion: String? = nil
+        ) {
+            self.archiveUris = archiveUris
+            self.connection = connection
+            self.containerImage = containerImage
+            self.fileUris = fileUris
+            self.jarUris = jarUris
+            self.mainClass = mainClass
+            self.mainFileUri = mainFileUri
+            self.properties = properties
+            self.pyFileUris = pyFileUris
+            self.runtimeVersion = runtimeVersion
         }
     }
 }

@@ -4,12 +4,18 @@ public import JSON_Macros
 
 extension Google.Bigquery {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct DimensionalityReductionMetrics: Hashable, Sendable, JSON.Coded {
-        @Named("totalExplainedVarianceRatio")
-        public var totalExplainedVarianceRatio: Double?
+    public struct GenAiStats: Hashable, Sendable, JSON.Coded {
+        @Named("endpointStats")
+        public var endpointStats: [Google.Bigquery.EndpointGenAiStats]?
+        @Named("errorStats")
+        public var errorStats: Google.Bigquery.GenAiErrorStats?
+        @Named("functionStats")
+        public var functionStats: [Google.Bigquery.GenAiFunctionStats]?
 
-        public init(totalExplainedVarianceRatio: Double? = nil) {
-            self.totalExplainedVarianceRatio = totalExplainedVarianceRatio
+        public init(endpointStats: [Google.Bigquery.EndpointGenAiStats]? = nil, errorStats: Google.Bigquery.GenAiErrorStats? = nil, functionStats: [Google.Bigquery.GenAiFunctionStats]? = nil) {
+            self.endpointStats = endpointStats
+            self.errorStats = errorStats
+            self.functionStats = functionStats
         }
     }
 }

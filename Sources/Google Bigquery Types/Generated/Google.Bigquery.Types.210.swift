@@ -1,21 +1,18 @@
+public import Coder
 import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Google.Bigquery {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ArimaCoefficients: Hashable, Sendable, JSON.Coded {
-        @Named("autoRegressiveCoefficients")
-        public var autoRegressiveCoefficients: [Double]?
-        @Named("interceptCoefficient")
-        public var interceptCoefficient: Double?
-        @Named("movingAverageCoefficients")
-        public var movingAverageCoefficients: [Double]?
+    public struct GenAiFunctionCostOptimizationStats: Hashable, Sendable, JSON.Coded {
+        public var message: String?
+        @Named("numCostOptimizedRows")
+        public var numCostOptimizedRows: Coder::Coder.Text<Int64>?
 
-        public init(autoRegressiveCoefficients: [Double]? = nil, interceptCoefficient: Double? = nil, movingAverageCoefficients: [Double]? = nil) {
-            self.autoRegressiveCoefficients = autoRegressiveCoefficients
-            self.interceptCoefficient = interceptCoefficient
-            self.movingAverageCoefficients = movingAverageCoefficients
+        public init(message: String? = nil, numCostOptimizedRows: Coder::Coder.Text<Int64>? = nil) {
+            self.message = message
+            self.numCostOptimizedRows = numCostOptimizedRows
         }
     }
 }

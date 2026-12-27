@@ -5,21 +5,26 @@ public import JSON_Macros
 
 extension Google.Bigquery {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PrincipalComponentInfo: Hashable, Sendable, JSON.Coded {
-        @Named("cumulativeExplainedVarianceRatio")
-        public var cumulativeExplainedVarianceRatio: Double?
-        @Named("explainedVariance")
-        public var explainedVariance: Double?
-        @Named("explainedVarianceRatio")
-        public var explainedVarianceRatio: Double?
-        @Named("principalComponentId")
-        public var principalComponentId: Coder::Coder.Text<Int64>?
+    public struct PerformanceInsights: Hashable, Sendable, JSON.Coded {
+        @Named("avgPreviousExecutionMs")
+        public var avgPreviousExecutionMs: Coder::Coder.Text<Int64>?
+        @Named("stagePerformanceChangeInsights")
+        public var stagePerformanceChangeInsights: [Google.Bigquery.StagePerformanceChangeInsight]?
+        @Named("stagePerformanceStandaloneInsights")
+        public var stagePerformanceStandaloneInsights: [Google.Bigquery.StagePerformanceStandaloneInsight]?
+        @Named("tableChangeInsights")
+        public var tableChangeInsights: [Google.Bigquery.TableChangeInsight]?
 
-        public init(cumulativeExplainedVarianceRatio: Double? = nil, explainedVariance: Double? = nil, explainedVarianceRatio: Double? = nil, principalComponentId: Coder::Coder.Text<Int64>? = nil) {
-            self.cumulativeExplainedVarianceRatio = cumulativeExplainedVarianceRatio
-            self.explainedVariance = explainedVariance
-            self.explainedVarianceRatio = explainedVarianceRatio
-            self.principalComponentId = principalComponentId
+        public init(
+            avgPreviousExecutionMs: Coder::Coder.Text<Int64>? = nil,
+            stagePerformanceChangeInsights: [Google.Bigquery.StagePerformanceChangeInsight]? = nil,
+            stagePerformanceStandaloneInsights: [Google.Bigquery.StagePerformanceStandaloneInsight]? = nil,
+            tableChangeInsights: [Google.Bigquery.TableChangeInsight]? = nil
+        ) {
+            self.avgPreviousExecutionMs = avgPreviousExecutionMs
+            self.stagePerformanceChangeInsights = stagePerformanceChangeInsights
+            self.stagePerformanceStandaloneInsights = stagePerformanceStandaloneInsights
+            self.tableChangeInsights = tableChangeInsights
         }
     }
 }

@@ -4,22 +4,21 @@ public import JSON_Macros
 
 extension Google.Bigquery {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PrivacyPolicy: Hashable, Sendable, JSON.Coded {
-        @Named("aggregationThresholdPolicy")
-        public var aggregationThresholdPolicy: Google.Bigquery.AggregationThresholdPolicy?
-        @Named("differentialPrivacyPolicy")
-        public var differentialPrivacyPolicy: Google.Bigquery.DifferentialPrivacyPolicy?
-        @Named("joinRestrictionPolicy")
-        public var joinRestrictionPolicy: Google.Bigquery.JoinRestrictionPolicy?
+    public struct StorageDescriptor: Hashable, Sendable, JSON.Coded {
+        @Named("inputFormat")
+        public var inputFormat: String?
+        @Named("locationUri")
+        public var locationUri: String?
+        @Named("outputFormat")
+        public var outputFormat: String?
+        @Named("serdeInfo")
+        public var serdeInfo: Google.Bigquery.SerDeInfo?
 
-        public init(
-            aggregationThresholdPolicy: Google.Bigquery.AggregationThresholdPolicy? = nil,
-            differentialPrivacyPolicy: Google.Bigquery.DifferentialPrivacyPolicy? = nil,
-            joinRestrictionPolicy: Google.Bigquery.JoinRestrictionPolicy? = nil
-        ) {
-            self.aggregationThresholdPolicy = aggregationThresholdPolicy
-            self.differentialPrivacyPolicy = differentialPrivacyPolicy
-            self.joinRestrictionPolicy = joinRestrictionPolicy
+        public init(inputFormat: String? = nil, locationUri: String? = nil, outputFormat: String? = nil, serdeInfo: Google.Bigquery.SerDeInfo? = nil) {
+            self.inputFormat = inputFormat
+            self.locationUri = locationUri
+            self.outputFormat = outputFormat
+            self.serdeInfo = serdeInfo
         }
     }
 }

@@ -1,54 +1,67 @@
 public import Coder
 import Coder_Macros
-public import Google_Protocol_Buffers
-import Google_Protocol_Buffers_JSON
-public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Google.Bigquery {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RoutineBuildStatus: Hashable, Sendable, JSON.Coded {
-        @Named("buildDuration")
-        public var buildDuration: Coder::Coder.Text<Google.ProtocolBuffers.Duration>?
-        @Named("buildState")
-        public var buildState: Google.Bigquery.RoutineBuildStatus.BuildState?
-        @Named("buildStateUpdateTime")
-        public var buildStateUpdateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        @Named("errorResult")
-        public var errorResult: Google.Bigquery.ErrorProto?
-        @Named("imageSizeBytes")
-        public var imageSizeBytes: Coder::Coder.Text<Int64>?
-        @Named("installedPackages")
-        public var installedPackages: [Google.Bigquery.InstalledPackage]?
+    public struct HparamTuningTrial: Hashable, Sendable, JSON.Coded {
+        @Named("endTimeMs")
+        public var endTimeMs: Coder::Coder.Text<Int64>?
+        @Named("errorMessage")
+        public var errorMessage: String?
+        @Named("evalLoss")
+        public var evalLoss: Double?
+        @Named("evaluationMetrics")
+        public var evaluationMetrics: Google.Bigquery.EvaluationMetrics?
+        @Named("hparamTuningEvaluationMetrics")
+        public var hparamTuningEvaluationMetrics: Google.Bigquery.EvaluationMetrics?
+        public var hparams: Google.Bigquery.TrainingOptions?
+        @Named("startTimeMs")
+        public var startTimeMs: Coder::Coder.Text<Int64>?
+        public var status: Google.Bigquery.HparamTuningTrial.Status?
+        @Named("trainingLoss")
+        public var trainingLoss: Double?
+        @Named("trialId")
+        public var trialId: Coder::Coder.Text<Int64>?
 
         public init(
-            buildDuration: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil,
-            buildState: Google.Bigquery.RoutineBuildStatus.BuildState? = nil,
-            buildStateUpdateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            errorResult: Google.Bigquery.ErrorProto? = nil,
-            imageSizeBytes: Coder::Coder.Text<Int64>? = nil,
-            installedPackages: [Google.Bigquery.InstalledPackage]? = nil
+            endTimeMs: Coder::Coder.Text<Int64>? = nil,
+            errorMessage: String? = nil,
+            evalLoss: Double? = nil,
+            evaluationMetrics: Google.Bigquery.EvaluationMetrics? = nil,
+            hparamTuningEvaluationMetrics: Google.Bigquery.EvaluationMetrics? = nil,
+            hparams: Google.Bigquery.TrainingOptions? = nil,
+            startTimeMs: Coder::Coder.Text<Int64>? = nil,
+            status: Google.Bigquery.HparamTuningTrial.Status? = nil,
+            trainingLoss: Double? = nil,
+            trialId: Coder::Coder.Text<Int64>? = nil
         ) {
-            self.buildDuration = buildDuration
-            self.buildState = buildState
-            self.buildStateUpdateTime = buildStateUpdateTime
-            self.errorResult = errorResult
-            self.imageSizeBytes = imageSizeBytes
-            self.installedPackages = installedPackages
+            self.endTimeMs = endTimeMs
+            self.errorMessage = errorMessage
+            self.evalLoss = evalLoss
+            self.evaluationMetrics = evaluationMetrics
+            self.hparamTuningEvaluationMetrics = hparamTuningEvaluationMetrics
+            self.hparams = hparams
+            self.startTimeMs = startTimeMs
+            self.status = status
+            self.trainingLoss = trainingLoss
+            self.trialId = trialId
         }
     }
 }
 
-extension Google.Bigquery.RoutineBuildStatus.BuildState {
+extension Google.Bigquery.HparamTuningTrial.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "BUILD_STATE_UNSPECIFIED": .buildStateUnspecified
-            case "IN_PROGRESS": .inProgress
+            case "TRIAL_STATUS_UNSPECIFIED": .trialStatusUnspecified
+            case "NOT_STARTED": .notStarted
+            case "RUNNING": .running
             case "SUCCEEDED": .succeeded
             case "FAILED": .failed
+            case "INFEASIBLE": .infeasible
+            case "STOPPED_EARLY": .stoppedEarly
             default: .other(rawValue)
             }
     }
@@ -57,21 +70,27 @@ extension Google.Bigquery.RoutineBuildStatus.BuildState {
 
     public var description: String {
         switch self {
-        case .buildStateUnspecified: "BUILD_STATE_UNSPECIFIED"
-        case .inProgress: "IN_PROGRESS"
+        case .trialStatusUnspecified: "TRIAL_STATUS_UNSPECIFIED"
+        case .notStarted: "NOT_STARTED"
+        case .running: "RUNNING"
         case .succeeded: "SUCCEEDED"
         case .failed: "FAILED"
+        case .infeasible: "INFEASIBLE"
+        case .stoppedEarly: "STOPPED_EARLY"
         case .other(let value): value
         }
     }
 }
 
-extension Google.Bigquery.RoutineBuildStatus {
-    public enum BuildState: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case buildStateUnspecified
-        case inProgress
+extension Google.Bigquery.HparamTuningTrial {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case trialStatusUnspecified
+        case notStarted
+        case running
         case succeeded
         case failed
+        case infeasible
+        case stoppedEarly
         case other(String)
     }
 }

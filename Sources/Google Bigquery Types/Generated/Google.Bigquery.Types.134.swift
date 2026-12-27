@@ -4,50 +4,35 @@ public import JSON_Macros
 
 extension Google.Bigquery {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ArimaForecastingMetrics: Hashable, Sendable, JSON.Coded {
-        @Named("arimaFittingMetrics")
-        public var arimaFittingMetrics: [Google.Bigquery.ArimaFittingMetrics]?
-        @Named("arimaSingleModelForecastingMetrics")
-        public var arimaSingleModelForecastingMetrics: [Google.Bigquery.ArimaSingleModelForecastingMetrics]?
-        @Named("hasDrift")
-        public var hasDrift: [Bool]?
-        @Named("nonSeasonalOrder")
-        public var nonSeasonalOrder: [Google.Bigquery.ArimaOrder]?
-        @Named("seasonalPeriods")
-        public var seasonalPeriods: [Google.Bigquery.ArimaForecastingMetrics.SeasonalPeriods]?
-        @Named("timeSeriesId")
-        public var timeSeriesId: [String]?
+    public struct BiEngineStatistics: Hashable, Sendable, JSON.Coded {
+        @Named("accelerationMode")
+        public var accelerationMode: Google.Bigquery.BiEngineStatistics.AccelerationMode?
+        @Named("biEngineMode")
+        public var biEngineMode: Google.Bigquery.BiEngineStatistics.BiEngineMode?
+        @Named("biEngineReasons")
+        public var biEngineReasons: [Google.Bigquery.BiEngineReason]?
 
         public init(
-            arimaFittingMetrics: [Google.Bigquery.ArimaFittingMetrics]? = nil,
-            arimaSingleModelForecastingMetrics: [Google.Bigquery.ArimaSingleModelForecastingMetrics]? = nil,
-            hasDrift: [Bool]? = nil,
-            nonSeasonalOrder: [Google.Bigquery.ArimaOrder]? = nil,
-            seasonalPeriods: [Google.Bigquery.ArimaForecastingMetrics.SeasonalPeriods]? = nil,
-            timeSeriesId: [String]? = nil
+            accelerationMode: Google.Bigquery.BiEngineStatistics.AccelerationMode? = nil,
+            biEngineMode: Google.Bigquery.BiEngineStatistics.BiEngineMode? = nil,
+            biEngineReasons: [Google.Bigquery.BiEngineReason]? = nil
         ) {
-            self.arimaFittingMetrics = arimaFittingMetrics
-            self.arimaSingleModelForecastingMetrics = arimaSingleModelForecastingMetrics
-            self.hasDrift = hasDrift
-            self.nonSeasonalOrder = nonSeasonalOrder
-            self.seasonalPeriods = seasonalPeriods
-            self.timeSeriesId = timeSeriesId
+            self.accelerationMode = accelerationMode
+            self.biEngineMode = biEngineMode
+            self.biEngineReasons = biEngineReasons
         }
     }
 }
 
-extension Google.Bigquery.ArimaForecastingMetrics.SeasonalPeriods {
+extension Google.Bigquery.BiEngineStatistics.AccelerationMode {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "SEASONAL_PERIOD_TYPE_UNSPECIFIED": .seasonalPeriodTypeUnspecified
-            case "NO_SEASONALITY": .noSeasonality
-            case "DAILY": .daily
-            case "WEEKLY": .weekly
-            case "MONTHLY": .monthly
-            case "QUARTERLY": .quarterly
-            case "YEARLY": .yearly
-            case "HOURLY": .hourly
+            case "BI_ENGINE_ACCELERATION_MODE_UNSPECIFIED": .biEngineAccelerationModeUnspecified
+            case "BI_ENGINE_DISABLED": .biEngineDisabled
+            case "PARTIAL_INPUT": .partialInput
+            case "FULL_INPUT": .fullInput
+            case "FULL_QUERY": .fullQuery
             default: .other(rawValue)
             }
     }
@@ -56,29 +41,58 @@ extension Google.Bigquery.ArimaForecastingMetrics.SeasonalPeriods {
 
     public var description: String {
         switch self {
-        case .seasonalPeriodTypeUnspecified: "SEASONAL_PERIOD_TYPE_UNSPECIFIED"
-        case .noSeasonality: "NO_SEASONALITY"
-        case .daily: "DAILY"
-        case .weekly: "WEEKLY"
-        case .monthly: "MONTHLY"
-        case .quarterly: "QUARTERLY"
-        case .yearly: "YEARLY"
-        case .hourly: "HOURLY"
+        case .biEngineAccelerationModeUnspecified: "BI_ENGINE_ACCELERATION_MODE_UNSPECIFIED"
+        case .biEngineDisabled: "BI_ENGINE_DISABLED"
+        case .partialInput: "PARTIAL_INPUT"
+        case .fullInput: "FULL_INPUT"
+        case .fullQuery: "FULL_QUERY"
         case .other(let value): value
         }
     }
 }
 
-extension Google.Bigquery.ArimaForecastingMetrics {
-    public enum SeasonalPeriods: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case seasonalPeriodTypeUnspecified
-        case noSeasonality
-        case daily
-        case weekly
-        case monthly
-        case quarterly
-        case yearly
-        case hourly
+extension Google.Bigquery.BiEngineStatistics.BiEngineMode {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "ACCELERATION_MODE_UNSPECIFIED": .accelerationModeUnspecified
+            case "DISABLED": .disabled
+            case "PARTIAL": .partial
+            case "FULL": .full
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .accelerationModeUnspecified: "ACCELERATION_MODE_UNSPECIFIED"
+        case .disabled: "DISABLED"
+        case .partial: "PARTIAL"
+        case .full: "FULL"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Google.Bigquery.BiEngineStatistics {
+    public enum AccelerationMode: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case biEngineAccelerationModeUnspecified
+        case biEngineDisabled
+        case partialInput
+        case fullInput
+        case fullQuery
+        case other(String)
+    }
+}
+
+extension Google.Bigquery.BiEngineStatistics {
+    public enum BiEngineMode: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case accelerationModeUnspecified
+        case disabled
+        case partial
+        case full
         case other(String)
     }
 }

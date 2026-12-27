@@ -1,65 +1,48 @@
+public import Coder
 import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Google.Bigquery {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ArimaSingleModelForecastingMetrics: Hashable, Sendable, JSON.Coded {
-        @Named("arimaFittingMetrics")
-        public var arimaFittingMetrics: Google.Bigquery.ArimaFittingMetrics?
-        @Named("hasDrift")
-        public var hasDrift: Bool?
-        @Named("hasHolidayEffect")
-        public var hasHolidayEffect: Bool?
-        @Named("hasSpikesAndDips")
-        public var hasSpikesAndDips: Bool?
-        @Named("hasStepChanges")
-        public var hasStepChanges: Bool?
-        @Named("nonSeasonalOrder")
-        public var nonSeasonalOrder: Google.Bigquery.ArimaOrder?
-        @Named("seasonalPeriods")
-        public var seasonalPeriods: [Google.Bigquery.ArimaSingleModelForecastingMetrics.SeasonalPeriods]?
-        @Named("timeSeriesId")
-        public var timeSeriesId: String?
-        @Named("timeSeriesIds")
-        public var timeSeriesIds: [String]?
+    public struct EndpointGenAiStats: Hashable, Sendable, JSON.Coded {
+        @Named("cacheTokensDetails")
+        public var cacheTokensDetails: [Google.Bigquery.ModalityTokenCount]?
+        @Named("candidatesTokensDetails")
+        public var candidatesTokensDetails: [Google.Bigquery.ModalityTokenCount]?
+        public var endpoint: String?
+        @Named("promptTokensDetails")
+        public var promptTokensDetails: [Google.Bigquery.ModalityTokenCount]?
+        @Named("thoughtsTokenCount")
+        public var thoughtsTokenCount: Coder::Coder.Text<Int64>?
+        @Named("trafficType")
+        public var trafficType: Google.Bigquery.EndpointGenAiStats.TrafficType?
 
         public init(
-            arimaFittingMetrics: Google.Bigquery.ArimaFittingMetrics? = nil,
-            hasDrift: Bool? = nil,
-            hasHolidayEffect: Bool? = nil,
-            hasSpikesAndDips: Bool? = nil,
-            hasStepChanges: Bool? = nil,
-            nonSeasonalOrder: Google.Bigquery.ArimaOrder? = nil,
-            seasonalPeriods: [Google.Bigquery.ArimaSingleModelForecastingMetrics.SeasonalPeriods]? = nil,
-            timeSeriesId: String? = nil,
-            timeSeriesIds: [String]? = nil
+            cacheTokensDetails: [Google.Bigquery.ModalityTokenCount]? = nil,
+            candidatesTokensDetails: [Google.Bigquery.ModalityTokenCount]? = nil,
+            endpoint: String? = nil,
+            promptTokensDetails: [Google.Bigquery.ModalityTokenCount]? = nil,
+            thoughtsTokenCount: Coder::Coder.Text<Int64>? = nil,
+            trafficType: Google.Bigquery.EndpointGenAiStats.TrafficType? = nil
         ) {
-            self.arimaFittingMetrics = arimaFittingMetrics
-            self.hasDrift = hasDrift
-            self.hasHolidayEffect = hasHolidayEffect
-            self.hasSpikesAndDips = hasSpikesAndDips
-            self.hasStepChanges = hasStepChanges
-            self.nonSeasonalOrder = nonSeasonalOrder
-            self.seasonalPeriods = seasonalPeriods
-            self.timeSeriesId = timeSeriesId
-            self.timeSeriesIds = timeSeriesIds
+            self.cacheTokensDetails = cacheTokensDetails
+            self.candidatesTokensDetails = candidatesTokensDetails
+            self.endpoint = endpoint
+            self.promptTokensDetails = promptTokensDetails
+            self.thoughtsTokenCount = thoughtsTokenCount
+            self.trafficType = trafficType
         }
     }
 }
 
-extension Google.Bigquery.ArimaSingleModelForecastingMetrics.SeasonalPeriods {
+extension Google.Bigquery.EndpointGenAiStats.TrafficType {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "SEASONAL_PERIOD_TYPE_UNSPECIFIED": .seasonalPeriodTypeUnspecified
-            case "NO_SEASONALITY": .noSeasonality
-            case "DAILY": .daily
-            case "WEEKLY": .weekly
-            case "MONTHLY": .monthly
-            case "QUARTERLY": .quarterly
-            case "YEARLY": .yearly
-            case "HOURLY": .hourly
+            case "TRAFFIC_TYPE_UNSPECIFIED": .trafficTypeUnspecified
+            case "ON_DEMAND": .onDemand
+            case "PROVISIONED_THROUGHPUT": .provisionedThroughput
             default: .other(rawValue)
             }
     }
@@ -68,29 +51,19 @@ extension Google.Bigquery.ArimaSingleModelForecastingMetrics.SeasonalPeriods {
 
     public var description: String {
         switch self {
-        case .seasonalPeriodTypeUnspecified: "SEASONAL_PERIOD_TYPE_UNSPECIFIED"
-        case .noSeasonality: "NO_SEASONALITY"
-        case .daily: "DAILY"
-        case .weekly: "WEEKLY"
-        case .monthly: "MONTHLY"
-        case .quarterly: "QUARTERLY"
-        case .yearly: "YEARLY"
-        case .hourly: "HOURLY"
+        case .trafficTypeUnspecified: "TRAFFIC_TYPE_UNSPECIFIED"
+        case .onDemand: "ON_DEMAND"
+        case .provisionedThroughput: "PROVISIONED_THROUGHPUT"
         case .other(let value): value
         }
     }
 }
 
-extension Google.Bigquery.ArimaSingleModelForecastingMetrics {
-    public enum SeasonalPeriods: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case seasonalPeriodTypeUnspecified
-        case noSeasonality
-        case daily
-        case weekly
-        case monthly
-        case quarterly
-        case yearly
-        case hourly
+extension Google.Bigquery.EndpointGenAiStats {
+    public enum TrafficType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case trafficTypeUnspecified
+        case onDemand
+        case provisionedThroughput
         case other(String)
     }
 }

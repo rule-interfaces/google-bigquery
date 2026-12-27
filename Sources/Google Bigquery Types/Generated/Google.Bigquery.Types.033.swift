@@ -4,17 +4,21 @@ public import JSON_Macros
 
 extension Google.Bigquery {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ExternalCatalogTableOptions: Hashable, Sendable, JSON.Coded {
-        @Named("connectionId")
-        public var connectionId: String?
-        public var parameters: [String: String]?
-        @Named("storageDescriptor")
-        public var storageDescriptor: Google.Bigquery.StorageDescriptor?
+    public struct RowAccessPolicyReference: Hashable, Sendable, JSON.Coded {
+        @Named("datasetId")
+        public var datasetId: String?
+        @Named("policyId")
+        public var policyId: String?
+        @Named("projectId")
+        public var projectId: String?
+        @Named("tableId")
+        public var tableId: String?
 
-        public init(connectionId: String? = nil, parameters: [String: String]? = nil, storageDescriptor: Google.Bigquery.StorageDescriptor? = nil) {
-            self.connectionId = connectionId
-            self.parameters = parameters
-            self.storageDescriptor = storageDescriptor
+        public init(datasetId: String? = nil, policyId: String? = nil, projectId: String? = nil, tableId: String? = nil) {
+            self.datasetId = datasetId
+            self.policyId = policyId
+            self.projectId = projectId
+            self.tableId = tableId
         }
     }
 }

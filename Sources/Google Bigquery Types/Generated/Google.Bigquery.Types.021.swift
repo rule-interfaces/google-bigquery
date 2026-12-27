@@ -1,23 +1,42 @@
+public import Coder
 import Coder_Macros
-public import IETF_RFC_4648
 public import JSON
-import JSON_IETF_RFC_4648
 public import JSON_Macros
 
 extension Google.Bigquery {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Policy: Hashable, Sendable, JSON.Coded {
-        @Named("auditConfigs")
-        public var auditConfigs: [Google.Bigquery.AuditConfig]?
-        public var bindings: [Google.Bigquery.Binding]?
-        public var etag: IETF.RFC.`4648`.Base64.Bytes?
-        public var version: Int32?
+    public struct ExternalRuntimeOptions: Hashable, Sendable, JSON.Coded {
+        @Named("containerCpu")
+        public var containerCpu: Double?
+        @Named("containerMemory")
+        public var containerMemory: String?
+        @Named("containerRequestConcurrency")
+        public var containerRequestConcurrency: Coder::Coder.Text<Int64>?
+        @Named("maxBatchingRows")
+        public var maxBatchingRows: Coder::Coder.Text<Int64>?
+        @Named("runtimeConnection")
+        public var runtimeConnection: String?
+        @Named("runtimeVersion")
+        public var runtimeVersion: String?
+        @Named("volumeMounts")
+        public var volumeMounts: [Google.Bigquery.ExternalVolumeMount]?
 
-        public init(auditConfigs: [Google.Bigquery.AuditConfig]? = nil, bindings: [Google.Bigquery.Binding]? = nil, etag: IETF.RFC.`4648`.Base64.Bytes? = nil, version: Int32? = nil) {
-            self.auditConfigs = auditConfigs
-            self.bindings = bindings
-            self.etag = etag
-            self.version = version
+        public init(
+            containerCpu: Double? = nil,
+            containerMemory: String? = nil,
+            containerRequestConcurrency: Coder::Coder.Text<Int64>? = nil,
+            maxBatchingRows: Coder::Coder.Text<Int64>? = nil,
+            runtimeConnection: String? = nil,
+            runtimeVersion: String? = nil,
+            volumeMounts: [Google.Bigquery.ExternalVolumeMount]? = nil
+        ) {
+            self.containerCpu = containerCpu
+            self.containerMemory = containerMemory
+            self.containerRequestConcurrency = containerRequestConcurrency
+            self.maxBatchingRows = maxBatchingRows
+            self.runtimeConnection = runtimeConnection
+            self.runtimeVersion = runtimeVersion
+            self.volumeMounts = volumeMounts
         }
     }
 }

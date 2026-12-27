@@ -1,17 +1,16 @@
+public import Coder
 import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Google.Bigquery {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Row: Hashable, Sendable, JSON.Coded {
-        @Named("actualLabel")
-        public var actualLabel: String?
-        public var entries: [Google.Bigquery.Entry]?
+    public struct GenAiFunctionCacheStats: Hashable, Sendable, JSON.Coded {
+        @Named("numCacheHitRows")
+        public var numCacheHitRows: Coder::Coder.Text<Int64>?
 
-        public init(actualLabel: String? = nil, entries: [Google.Bigquery.Entry]? = nil) {
-            self.actualLabel = actualLabel
-            self.entries = entries
+        public init(numCacheHitRows: Coder::Coder.Text<Int64>? = nil) {
+            self.numCacheHitRows = numCacheHitRows
         }
     }
 }

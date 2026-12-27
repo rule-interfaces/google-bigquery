@@ -5,15 +5,21 @@ public import JSON_Macros
 
 extension Google.Bigquery {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BigQueryModelTraining: Hashable, Sendable, JSON.Coded {
-        @Named("currentIteration")
-        public var currentIteration: Int32?
-        @Named("expectedTotalIterations")
-        public var expectedTotalIterations: Coder::Coder.Text<Int64>?
+    public struct PrincipalComponentInfo: Hashable, Sendable, JSON.Coded {
+        @Named("cumulativeExplainedVarianceRatio")
+        public var cumulativeExplainedVarianceRatio: Double?
+        @Named("explainedVariance")
+        public var explainedVariance: Double?
+        @Named("explainedVarianceRatio")
+        public var explainedVarianceRatio: Double?
+        @Named("principalComponentId")
+        public var principalComponentId: Coder::Coder.Text<Int64>?
 
-        public init(currentIteration: Int32? = nil, expectedTotalIterations: Coder::Coder.Text<Int64>? = nil) {
-            self.currentIteration = currentIteration
-            self.expectedTotalIterations = expectedTotalIterations
+        public init(cumulativeExplainedVarianceRatio: Double? = nil, explainedVariance: Double? = nil, explainedVarianceRatio: Double? = nil, principalComponentId: Coder::Coder.Text<Int64>? = nil) {
+            self.cumulativeExplainedVarianceRatio = cumulativeExplainedVarianceRatio
+            self.explainedVariance = explainedVariance
+            self.explainedVarianceRatio = explainedVarianceRatio
+            self.principalComponentId = principalComponentId
         }
     }
 }

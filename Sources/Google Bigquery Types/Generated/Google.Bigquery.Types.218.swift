@@ -4,12 +4,18 @@ public import JSON_Macros
 
 extension Google.Bigquery {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PartitionSkew: Hashable, Sendable, JSON.Coded {
-        @Named("skewSources")
-        public var skewSources: [Google.Bigquery.SkewSource]?
+    public struct FeatureValue: Hashable, Sendable, JSON.Coded {
+        @Named("categoricalValue")
+        public var categoricalValue: Google.Bigquery.CategoricalValue?
+        @Named("featureColumn")
+        public var featureColumn: String?
+        @Named("numericalValue")
+        public var numericalValue: Double?
 
-        public init(skewSources: [Google.Bigquery.SkewSource]? = nil) {
-            self.skewSources = skewSources
+        public init(categoricalValue: Google.Bigquery.CategoricalValue? = nil, featureColumn: String? = nil, numericalValue: Double? = nil) {
+            self.categoricalValue = categoricalValue
+            self.featureColumn = featureColumn
+            self.numericalValue = numericalValue
         }
     }
 }

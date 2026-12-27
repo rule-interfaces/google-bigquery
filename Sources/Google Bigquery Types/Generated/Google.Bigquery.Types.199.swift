@@ -1,50 +1,65 @@
-public import Coder
 import Coder_Macros
-public import Google_Protocol_Buffers
-import Google_Protocol_Buffers_JSON
 public import JSON
 public import JSON_Macros
 
 extension Google.Bigquery {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct TableMetadataCacheUsage: Hashable, Sendable, JSON.Coded {
-        public var explanation: String?
-        @Named("pruningStats")
-        public var pruningStats: Google.Bigquery.PruningStats?
-        public var staleness: Coder::Coder.Text<Google.ProtocolBuffers.Duration>?
-        @Named("tableReference")
-        public var tableReference: Google.Bigquery.TableReference?
-        @Named("tableType")
-        public var tableType: String?
-        @Named("unusedReason")
-        public var unusedReason: Google.Bigquery.TableMetadataCacheUsage.UnusedReason?
+    public struct ArimaSingleModelForecastingMetrics: Hashable, Sendable, JSON.Coded {
+        @Named("arimaFittingMetrics")
+        public var arimaFittingMetrics: Google.Bigquery.ArimaFittingMetrics?
+        @Named("hasDrift")
+        public var hasDrift: Bool?
+        @Named("hasHolidayEffect")
+        public var hasHolidayEffect: Bool?
+        @Named("hasSpikesAndDips")
+        public var hasSpikesAndDips: Bool?
+        @Named("hasStepChanges")
+        public var hasStepChanges: Bool?
+        @Named("nonSeasonalOrder")
+        public var nonSeasonalOrder: Google.Bigquery.ArimaOrder?
+        @Named("seasonalPeriods")
+        public var seasonalPeriods: [Google.Bigquery.ArimaSingleModelForecastingMetrics.SeasonalPeriods]?
+        @Named("timeSeriesId")
+        public var timeSeriesId: String?
+        @Named("timeSeriesIds")
+        public var timeSeriesIds: [String]?
 
         public init(
-            explanation: String? = nil,
-            pruningStats: Google.Bigquery.PruningStats? = nil,
-            staleness: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil,
-            tableReference: Google.Bigquery.TableReference? = nil,
-            tableType: String? = nil,
-            unusedReason: Google.Bigquery.TableMetadataCacheUsage.UnusedReason? = nil
+            arimaFittingMetrics: Google.Bigquery.ArimaFittingMetrics? = nil,
+            hasDrift: Bool? = nil,
+            hasHolidayEffect: Bool? = nil,
+            hasSpikesAndDips: Bool? = nil,
+            hasStepChanges: Bool? = nil,
+            nonSeasonalOrder: Google.Bigquery.ArimaOrder? = nil,
+            seasonalPeriods: [Google.Bigquery.ArimaSingleModelForecastingMetrics.SeasonalPeriods]? = nil,
+            timeSeriesId: String? = nil,
+            timeSeriesIds: [String]? = nil
         ) {
-            self.explanation = explanation
-            self.pruningStats = pruningStats
-            self.staleness = staleness
-            self.tableReference = tableReference
-            self.tableType = tableType
-            self.unusedReason = unusedReason
+            self.arimaFittingMetrics = arimaFittingMetrics
+            self.hasDrift = hasDrift
+            self.hasHolidayEffect = hasHolidayEffect
+            self.hasSpikesAndDips = hasSpikesAndDips
+            self.hasStepChanges = hasStepChanges
+            self.nonSeasonalOrder = nonSeasonalOrder
+            self.seasonalPeriods = seasonalPeriods
+            self.timeSeriesId = timeSeriesId
+            self.timeSeriesIds = timeSeriesIds
         }
     }
 }
 
-extension Google.Bigquery.TableMetadataCacheUsage.UnusedReason {
+extension Google.Bigquery.ArimaSingleModelForecastingMetrics.SeasonalPeriods {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "UNUSED_REASON_UNSPECIFIED": .unusedReasonUnspecified
-            case "EXCEEDED_MAX_STALENESS": .exceededMaxStaleness
-            case "METADATA_CACHING_NOT_ENABLED": .metadataCachingNotEnabled
-            case "OTHER_REASON": .otherReason
+            case "SEASONAL_PERIOD_TYPE_UNSPECIFIED": .seasonalPeriodTypeUnspecified
+            case "NO_SEASONALITY": .noSeasonality
+            case "DAILY": .daily
+            case "WEEKLY": .weekly
+            case "MONTHLY": .monthly
+            case "QUARTERLY": .quarterly
+            case "YEARLY": .yearly
+            case "HOURLY": .hourly
             default: .other(rawValue)
             }
     }
@@ -53,21 +68,29 @@ extension Google.Bigquery.TableMetadataCacheUsage.UnusedReason {
 
     public var description: String {
         switch self {
-        case .unusedReasonUnspecified: "UNUSED_REASON_UNSPECIFIED"
-        case .exceededMaxStaleness: "EXCEEDED_MAX_STALENESS"
-        case .metadataCachingNotEnabled: "METADATA_CACHING_NOT_ENABLED"
-        case .otherReason: "OTHER_REASON"
+        case .seasonalPeriodTypeUnspecified: "SEASONAL_PERIOD_TYPE_UNSPECIFIED"
+        case .noSeasonality: "NO_SEASONALITY"
+        case .daily: "DAILY"
+        case .weekly: "WEEKLY"
+        case .monthly: "MONTHLY"
+        case .quarterly: "QUARTERLY"
+        case .yearly: "YEARLY"
+        case .hourly: "HOURLY"
         case .other(let value): value
         }
     }
 }
 
-extension Google.Bigquery.TableMetadataCacheUsage {
-    public enum UnusedReason: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case unusedReasonUnspecified
-        case exceededMaxStaleness
-        case metadataCachingNotEnabled
-        case otherReason
+extension Google.Bigquery.ArimaSingleModelForecastingMetrics {
+    public enum SeasonalPeriods: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case seasonalPeriodTypeUnspecified
+        case noSeasonality
+        case daily
+        case weekly
+        case monthly
+        case quarterly
+        case yearly
+        case hourly
         case other(String)
     }
 }

@@ -4,44 +4,33 @@ public import JSON_Macros
 
 extension Google.Bigquery {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LinkedDatasetMetadata: Hashable, Sendable, JSON.Coded {
-        @Named("linkState")
-        public var linkState: Google.Bigquery.LinkedDatasetMetadata.LinkState?
+    public struct ViewDefinition: Hashable, Sendable, JSON.Coded {
+        @Named("foreignDefinitions")
+        public var foreignDefinitions: [Google.Bigquery.ForeignViewDefinition]?
+        @Named("privacyPolicy")
+        public var privacyPolicy: Google.Bigquery.PrivacyPolicy?
+        public var query: String?
+        @Named("useExplicitColumnNames")
+        public var useExplicitColumnNames: Bool?
+        @Named("useLegacySql")
+        public var useLegacySql: Bool?
+        @Named("userDefinedFunctionResources")
+        public var userDefinedFunctionResources: [Google.Bigquery.UserDefinedFunctionResource]?
 
-        public init(linkState: Google.Bigquery.LinkedDatasetMetadata.LinkState? = nil) {
-            self.linkState = linkState
+        public init(
+            foreignDefinitions: [Google.Bigquery.ForeignViewDefinition]? = nil,
+            privacyPolicy: Google.Bigquery.PrivacyPolicy? = nil,
+            query: String? = nil,
+            useExplicitColumnNames: Bool? = nil,
+            useLegacySql: Bool? = nil,
+            userDefinedFunctionResources: [Google.Bigquery.UserDefinedFunctionResource]? = nil
+        ) {
+            self.foreignDefinitions = foreignDefinitions
+            self.privacyPolicy = privacyPolicy
+            self.query = query
+            self.useExplicitColumnNames = useExplicitColumnNames
+            self.useLegacySql = useLegacySql
+            self.userDefinedFunctionResources = userDefinedFunctionResources
         }
-    }
-}
-
-extension Google.Bigquery.LinkedDatasetMetadata.LinkState {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "LINK_STATE_UNSPECIFIED": .linkStateUnspecified
-            case "LINKED": .linked
-            case "UNLINKED": .unlinked
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .linkStateUnspecified: "LINK_STATE_UNSPECIFIED"
-        case .linked: "LINKED"
-        case .unlinked: "UNLINKED"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Google.Bigquery.LinkedDatasetMetadata {
-    public enum LinkState: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case linkStateUnspecified
-        case linked
-        case unlinked
-        case other(String)
     }
 }

@@ -142,6 +142,7 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 ### `GoogleBigqueryContracts.API.Projects.Jobs.Upload`
 
 - `create(projectId:_:)`: `POST /upload/bigquery/v2/projects/{projectId}/jobs?uploadType=media`
+- `multipart(projectId:_:)`: `POST /upload/bigquery/v2/projects/{projectId}/jobs?uploadType=multipart`
 
 ### `GoogleBigqueryContracts.API.Projects.Queries`
 
@@ -162,7 +163,6 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 
 ## Left out
 
-- The one-request upload of a load job (`uploadType=multipart`, the job and its data as two parts): the generated `jobs.upload.create` sends the bytes alone, without a job configuration. Upload a load job with its configuration by the resumable upload: `jobs.resumable.createReply` starts a session, and `projects.resumable.jobs.send` sends the data to the address it gives.
 - The BigQuery Storage Read and Write APIs: Google offers them over gRPC, and this description does not hold them.
 - Signing in: the client takes an access token, and [google-identity](https://github.com/rule-interfaces/google-identity) gives one.
 

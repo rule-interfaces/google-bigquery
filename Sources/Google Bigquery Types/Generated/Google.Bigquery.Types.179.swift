@@ -4,33 +4,47 @@ public import JSON_Macros
 
 extension Google.Bigquery {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SparkStatistics: Hashable, Sendable, JSON.Coded {
-        public var endpoints: [String: String]?
-        @Named("gcsStagingBucket")
-        public var gcsStagingBucket: String?
-        @Named("kmsKeyName")
-        public var kmsKeyName: String?
-        @Named("loggingInfo")
-        public var loggingInfo: Google.Bigquery.SparkLoggingInfo?
-        @Named("sparkJobId")
-        public var sparkJobId: String?
-        @Named("sparkJobLocation")
-        public var sparkJobLocation: String?
+    public struct GeneratedColumn: Hashable, Sendable, JSON.Coded {
+        @Named("generatedExpressionInfo")
+        public var generatedExpressionInfo: Google.Bigquery.GeneratedExpressionInfo?
+        @Named("generatedMode")
+        public var generatedMode: Google.Bigquery.GeneratedColumn.GeneratedMode?
 
-        public init(
-            endpoints: [String: String]? = nil,
-            gcsStagingBucket: String? = nil,
-            kmsKeyName: String? = nil,
-            loggingInfo: Google.Bigquery.SparkLoggingInfo? = nil,
-            sparkJobId: String? = nil,
-            sparkJobLocation: String? = nil
-        ) {
-            self.endpoints = endpoints
-            self.gcsStagingBucket = gcsStagingBucket
-            self.kmsKeyName = kmsKeyName
-            self.loggingInfo = loggingInfo
-            self.sparkJobId = sparkJobId
-            self.sparkJobLocation = sparkJobLocation
+        public init(generatedExpressionInfo: Google.Bigquery.GeneratedExpressionInfo? = nil, generatedMode: Google.Bigquery.GeneratedColumn.GeneratedMode? = nil) {
+            self.generatedExpressionInfo = generatedExpressionInfo
+            self.generatedMode = generatedMode
         }
+    }
+}
+
+extension Google.Bigquery.GeneratedColumn.GeneratedMode {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "GENERATED_MODE_UNSPECIFIED": .generatedModeUnspecified
+            case "GENERATED_ALWAYS": .generatedAlways
+            case "GENERATED_BY_DEFAULT": .generatedByDefault
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .generatedModeUnspecified: "GENERATED_MODE_UNSPECIFIED"
+        case .generatedAlways: "GENERATED_ALWAYS"
+        case .generatedByDefault: "GENERATED_BY_DEFAULT"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Google.Bigquery.GeneratedColumn {
+    public enum GeneratedMode: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case generatedModeUnspecified
+        case generatedAlways
+        case generatedByDefault
+        case other(String)
     }
 }

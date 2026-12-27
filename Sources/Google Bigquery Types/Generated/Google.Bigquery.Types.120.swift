@@ -4,47 +4,22 @@ public import JSON_Macros
 
 extension Google.Bigquery {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ScriptStatistics: Hashable, Sendable, JSON.Coded {
-        @Named("evaluationKind")
-        public var evaluationKind: Google.Bigquery.ScriptStatistics.EvaluationKind?
-        @Named("stackFrames")
-        public var stackFrames: [Google.Bigquery.ScriptStackFrame]?
+    public struct PrivacyPolicy: Hashable, Sendable, JSON.Coded {
+        @Named("aggregationThresholdPolicy")
+        public var aggregationThresholdPolicy: Google.Bigquery.AggregationThresholdPolicy?
+        @Named("differentialPrivacyPolicy")
+        public var differentialPrivacyPolicy: Google.Bigquery.DifferentialPrivacyPolicy?
+        @Named("joinRestrictionPolicy")
+        public var joinRestrictionPolicy: Google.Bigquery.JoinRestrictionPolicy?
 
-        public init(evaluationKind: Google.Bigquery.ScriptStatistics.EvaluationKind? = nil, stackFrames: [Google.Bigquery.ScriptStackFrame]? = nil) {
-            self.evaluationKind = evaluationKind
-            self.stackFrames = stackFrames
+        public init(
+            aggregationThresholdPolicy: Google.Bigquery.AggregationThresholdPolicy? = nil,
+            differentialPrivacyPolicy: Google.Bigquery.DifferentialPrivacyPolicy? = nil,
+            joinRestrictionPolicy: Google.Bigquery.JoinRestrictionPolicy? = nil
+        ) {
+            self.aggregationThresholdPolicy = aggregationThresholdPolicy
+            self.differentialPrivacyPolicy = differentialPrivacyPolicy
+            self.joinRestrictionPolicy = joinRestrictionPolicy
         }
-    }
-}
-
-extension Google.Bigquery.ScriptStatistics.EvaluationKind {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "EVALUATION_KIND_UNSPECIFIED": .evaluationKindUnspecified
-            case "STATEMENT": .statement
-            case "EXPRESSION": .expression
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .evaluationKindUnspecified: "EVALUATION_KIND_UNSPECIFIED"
-        case .statement: "STATEMENT"
-        case .expression: "EXPRESSION"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Google.Bigquery.ScriptStatistics {
-    public enum EvaluationKind: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case evaluationKindUnspecified
-        case statement
-        case expression
-        case other(String)
     }
 }

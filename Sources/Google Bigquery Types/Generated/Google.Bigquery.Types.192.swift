@@ -4,15 +4,22 @@ public import JSON_Macros
 
 extension Google.Bigquery {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BigtableProtoConfig: Hashable, Sendable, JSON.Coded {
-        @Named("protoMessageName")
-        public var protoMessageName: String?
-        @Named("schemaBundleId")
-        public var schemaBundleId: String?
+    public struct TableChangeInsight: Hashable, Sendable, JSON.Coded {
+        @Named("metadataCacheNotUsedButUsedPreviously")
+        public var metadataCacheNotUsedButUsedPreviously: Bool?
+        @Named("metadataCacheStalenessInsight")
+        public var metadataCacheStalenessInsight: Google.Bigquery.MetadataCacheStalenessInsight?
+        @Named("tableReference")
+        public var tableReference: Google.Bigquery.TableReference?
 
-        public init(protoMessageName: String? = nil, schemaBundleId: String? = nil) {
-            self.protoMessageName = protoMessageName
-            self.schemaBundleId = schemaBundleId
+        public init(
+            metadataCacheNotUsedButUsedPreviously: Bool? = nil,
+            metadataCacheStalenessInsight: Google.Bigquery.MetadataCacheStalenessInsight? = nil,
+            tableReference: Google.Bigquery.TableReference? = nil
+        ) {
+            self.metadataCacheNotUsedButUsedPreviously = metadataCacheNotUsedButUsedPreviously
+            self.metadataCacheStalenessInsight = metadataCacheStalenessInsight
+            self.tableReference = tableReference
         }
     }
 }

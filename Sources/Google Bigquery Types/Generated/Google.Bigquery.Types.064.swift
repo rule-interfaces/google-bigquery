@@ -4,17 +4,14 @@ public import JSON_Macros
 
 extension Google.Bigquery {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct JobReference: Hashable, Sendable, JSON.Coded {
-        @Named("jobId")
-        public var jobId: String?
-        public var location: String?
-        @Named("projectId")
-        public var projectId: String?
+    public struct ExternalDatasetReference: Hashable, Sendable, JSON.Coded {
+        public var connection: String?
+        @Named("externalSource")
+        public var externalSource: String?
 
-        public init(jobId: String? = nil, location: String? = nil, projectId: String? = nil) {
-            self.jobId = jobId
-            self.location = location
-            self.projectId = projectId
+        public init(connection: String? = nil, externalSource: String? = nil) {
+            self.connection = connection
+            self.externalSource = externalSource
         }
     }
 }

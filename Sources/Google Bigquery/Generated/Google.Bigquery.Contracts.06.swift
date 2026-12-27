@@ -1,60 +1,73 @@
 public import Coder
 import Coder_Macros
 public import Form
-import Form_IETF_RFC_3339
 public import Form_Macros
 public import Google_Bigquery_Types
+public import Google_Protocol_Buffers
+import Google_Protocol_Buffers_Form
+import Google_Protocol_Buffers_JSON
 public import HTTP
 import HTTP_Router
 import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
-public import IETF_RFC_3339
 import IETF_RFC_9110
 public import Interface
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 
-extension GoogleBigqueryContracts.API.Projects {
+extension GoogleBigqueryContracts.API.Projects.Datasets {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Datasets: Datasets.Interface, Sendable {
+    public struct Routines: Routines.Interface, Sendable {
         public protocol Interface {
-            var models: GoogleBigqueryContracts.API.Projects.Datasets.Models { get }
-            var routines: GoogleBigqueryContracts.API.Projects.Datasets.Routines { get }
-            var tables: GoogleBigqueryContracts.API.Projects.Datasets.Tables { get }
-            func undelete(
+            func getIamPolicy(
                 projectId: String,
                 datasetId: String,
-                _ request: GoogleBigqueryContracts.API.Projects.Datasets.Request.Undelete
-            ) async throws(Google.Bigquery.Failure) -> Google.Bigquery.Dataset
-            func get(projectId: String, datasetId: String, _ query: GoogleBigqueryContracts.API.Projects.Datasets.Request.GetQuery) async throws(Google.Bigquery.Failure) -> Google.Bigquery.Dataset
+                routineId: String,
+                _ request: GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.GetIamPolicy
+            ) async throws(Google.Bigquery.Failure) -> Google.Bigquery.Policy
+            func setIamPolicy(
+                projectId: String,
+                datasetId: String,
+                routineId: String,
+                _ request: GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.SetIamPolicy
+            ) async throws(Google.Bigquery.Failure) -> Google.Bigquery.Policy
+            func testIamPermissions(
+                projectId: String,
+                datasetId: String,
+                routineId: String,
+                _ request: GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.TestIamPermissions
+            ) async throws(Google.Bigquery.Failure) -> Google.Bigquery.TestIamPermissionsResponse
+            func get(
+                projectId: String,
+                datasetId: String,
+                routineId: String,
+                _ query: GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.GetQuery
+            ) async throws(Google.Bigquery.Failure) -> Google.Bigquery.Routine
             func replace(
                 projectId: String,
                 datasetId: String,
-                _ query: GoogleBigqueryContracts.API.Projects.Datasets.Request.ReplaceQuery,
-                _ request: GoogleBigqueryContracts.API.Projects.Datasets.Request.Replace
-            ) async throws(Google.Bigquery.Failure) -> Google.Bigquery.Dataset
-            func update(
+                routineId: String,
+                _ request: GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.Replace
+            ) async throws(Google.Bigquery.Failure) -> Google.Bigquery.Routine
+            func delete(projectId: String, datasetId: String, routineId: String) async throws(Google.Bigquery.Failure)
+            func list(
                 projectId: String,
                 datasetId: String,
-                _ query: GoogleBigqueryContracts.API.Projects.Datasets.Request.UpdateQuery,
-                _ request: GoogleBigqueryContracts.API.Projects.Datasets.Request.Update
-            ) async throws(Google.Bigquery.Failure) -> Google.Bigquery.Dataset
-            func delete(projectId: String, datasetId: String, _ query: GoogleBigqueryContracts.API.Projects.Datasets.Request.DeleteQuery) async throws(Google.Bigquery.Failure)
-            func list(projectId: String, _ query: GoogleBigqueryContracts.API.Projects.Datasets.Request.ListQuery) async throws(Google.Bigquery.Failure) -> Google.Bigquery.DatasetList
+                _ query: GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.ListQuery
+            ) async throws(Google.Bigquery.Failure) -> Google.Bigquery.ListRoutinesResponse
             func create(
                 projectId: String,
-                _ query: GoogleBigqueryContracts.API.Projects.Datasets.Request.CreateQuery,
-                _ request: GoogleBigqueryContracts.API.Projects.Datasets.Request.Create
-            ) async throws(Google.Bigquery.Failure) -> Google.Bigquery.Dataset
+                datasetId: String,
+                _ request: GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.Create
+            ) async throws(Google.Bigquery.Failure) -> Google.Bigquery.Routine
         }
     }
 }
 
-extension GoogleBigqueryContracts.API.Projects.Datasets: HTTP.Interface {}
+extension GoogleBigqueryContracts.API.Projects.Datasets.Routines: HTTP.Interface {}
 
-extension GoogleBigqueryContracts.API.Projects.Datasets.Get: HTTP.Operation {
+extension GoogleBigqueryContracts.API.Projects.Datasets.Routines.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
@@ -62,11 +75,13 @@ extension GoogleBigqueryContracts.API.Projects.Datasets.Get: HTTP.Operation {
         \.projectId
         "datasets"
         \.datasetId
-        HTTP.Query.form(GoogleBigqueryContracts.API.Projects.Datasets.Request.GetQuery.self)
+        "routines"
+        \.routineId
+        HTTP.Query.form(GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.GetQuery.self)
     }
 }
 
-extension GoogleBigqueryContracts.API.Projects.Datasets.Replace: HTTP.Operation {
+extension GoogleBigqueryContracts.API.Projects.Datasets.Routines.Replace: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .put
@@ -74,25 +89,13 @@ extension GoogleBigqueryContracts.API.Projects.Datasets.Replace: HTTP.Operation 
         \.projectId
         "datasets"
         \.datasetId
-        HTTP.Query.form(GoogleBigqueryContracts.API.Projects.Datasets.Request.ReplaceQuery.self)
-        HTTP.Body.json(GoogleBigqueryContracts.API.Projects.Datasets.Request.Replace.self)
+        "routines"
+        \.routineId
+        HTTP.Body.json(GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.Replace.self)
     }
 }
 
-extension GoogleBigqueryContracts.API.Projects.Datasets.Update: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .patch
-        "bigquery/v2/projects"
-        \.projectId
-        "datasets"
-        \.datasetId
-        HTTP.Query.form(GoogleBigqueryContracts.API.Projects.Datasets.Request.UpdateQuery.self)
-        HTTP.Body.json(GoogleBigqueryContracts.API.Projects.Datasets.Request.Update.self)
-    }
-}
-
-extension GoogleBigqueryContracts.API.Projects.Datasets.Delete: HTTP.Acknowledged {
+extension GoogleBigqueryContracts.API.Projects.Datasets.Routines.Delete: HTTP.Acknowledged {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .delete
@@ -100,577 +103,337 @@ extension GoogleBigqueryContracts.API.Projects.Datasets.Delete: HTTP.Acknowledge
         \.projectId
         "datasets"
         \.datasetId
-        HTTP.Query.form(GoogleBigqueryContracts.API.Projects.Datasets.Request.DeleteQuery.self)
+        "routines"
+        \.routineId
     }
 }
 
-extension GoogleBigqueryContracts.API.Projects.Datasets.List: HTTP.Operation {
+extension GoogleBigqueryContracts.API.Projects.Datasets.Routines.GetIamPolicy: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "bigquery/v2/projects"
+        \.projectId
+        "datasets"
+        \.datasetId
+        "routines"
+        HTTP.Segment.Value<String>(ending: ":getIamPolicy")
+        HTTP.Body.json(GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.GetIamPolicy.self)
+    }
+}
+
+extension GoogleBigqueryContracts.API.Projects.Datasets.Routines.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "bigquery/v2/projects"
         \.projectId
         "datasets"
-        HTTP.Query.form(GoogleBigqueryContracts.API.Projects.Datasets.Request.ListQuery.self)
+        \.datasetId
+        "routines"
+        HTTP.Query.form(GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.ListQuery.self)
     }
 }
 
-extension GoogleBigqueryContracts.API.Projects.Datasets.Create: HTTP.Operation {
+extension GoogleBigqueryContracts.API.Projects.Datasets.Routines.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
         "bigquery/v2/projects"
         \.projectId
         "datasets"
-        HTTP.Query.form(GoogleBigqueryContracts.API.Projects.Datasets.Request.CreateQuery.self)
-        HTTP.Body.json(GoogleBigqueryContracts.API.Projects.Datasets.Request.Create.self)
+        \.datasetId
+        "routines"
+        HTTP.Body.json(GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.Create.self)
     }
 }
 
-extension GoogleBigqueryContracts.API.Projects.Datasets.Undelete: HTTP.Operation {
+extension GoogleBigqueryContracts.API.Projects.Datasets.Routines.SetIamPolicy: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
         "bigquery/v2/projects"
         \.projectId
         "datasets"
-        HTTP.Segment.Value<String>(ending: ":undelete")
-        HTTP.Body.json(GoogleBigqueryContracts.API.Projects.Datasets.Request.Undelete.self)
+        \.datasetId
+        "routines"
+        HTTP.Segment.Value<String>(ending: ":setIamPolicy")
+        HTTP.Body.json(GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.SetIamPolicy.self)
     }
 }
 
-extension GoogleBigqueryContracts.API.Projects.Datasets {
+extension GoogleBigqueryContracts.API.Projects.Datasets.Routines.TestIamPermissions: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "bigquery/v2/projects"
+        \.projectId
+        "datasets"
+        \.datasetId
+        "routines"
+        HTTP.Segment.Value<String>(ending: ":testIamPermissions")
+        HTTP.Body.json(GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.TestIamPermissions.self)
+    }
+}
+
+extension GoogleBigqueryContracts.API.Projects.Datasets.Routines {
     public enum Request {}
 }
 
-extension GoogleBigqueryContracts.API.Projects.Datasets.Request {
+extension GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
-        @Named("accessPolicyVersion")
-        public var accessPolicyVersion: Int32?
-        @Named("datasetView")
-        public var datasetView: GoogleBigqueryContracts.API.Projects.Datasets.Request.GetQuery.DatasetView?
+        @Named("readMask")
+        public var readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
 
-        public init(accessPolicyVersion: Int32? = nil, datasetView: GoogleBigqueryContracts.API.Projects.Datasets.Request.GetQuery.DatasetView? = nil) {
-            self.accessPolicyVersion = accessPolicyVersion
-            self.datasetView = datasetView
+        public init(readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+            self.readMask = readMask
         }
     }
 }
 
-extension GoogleBigqueryContracts.API.Projects.Datasets.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct ReplaceQuery: Hashable, Sendable, Form.Coded {
-        @Named("accessPolicyVersion")
-        public var accessPolicyVersion: Int32?
-        @Named("updateMode")
-        public var updateMode: GoogleBigqueryContracts.API.Projects.Datasets.Request.ReplaceQuery.UpdateMode?
-
-        public init(accessPolicyVersion: Int32? = nil, updateMode: GoogleBigqueryContracts.API.Projects.Datasets.Request.ReplaceQuery.UpdateMode? = nil) {
-            self.accessPolicyVersion = accessPolicyVersion
-            self.updateMode = updateMode
-        }
-    }
-}
-
-extension GoogleBigqueryContracts.API.Projects.Datasets.Request {
+extension GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Replace: Hashable, Sendable, JSON.Coded {
-        public var access: [GoogleBigqueryContracts.API.Projects.Datasets.Request.Replace.Access]?
-        @Named("catalogSource")
-        public var catalogSource: String?
+        public var arguments: [Google.Bigquery.Argument]?
+        @Named("buildStatus")
+        public var buildStatus: Google.Bigquery.RoutineBuildStatus?
         @Named("creationTime")
         public var creationTime: Coder::Coder.Text<Int64>?
-        @Named("datasetReference")
-        public var datasetReference: Google.Bigquery.DatasetReference?
-        @Named("defaultCollation")
-        public var defaultCollation: String?
-        @Named("defaultEncryptionConfiguration")
-        public var defaultEncryptionConfiguration: Google.Bigquery.EncryptionConfiguration?
-        @Named("defaultPartitionExpirationMs")
-        public var defaultPartitionExpirationMs: Coder::Coder.Text<Int64>?
-        @Named("defaultRoundingMode")
-        public var defaultRoundingMode: GoogleBigqueryContracts.API.Projects.Datasets.Request.Replace.DefaultRoundingMode?
-        @Named("defaultTableExpirationMs")
-        public var defaultTableExpirationMs: Coder::Coder.Text<Int64>?
+        @Named("dataGovernanceType")
+        public var dataGovernanceType: GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.Replace.DataGovernanceType?
+        @Named("definitionBody")
+        public var definitionBody: String?
         public var description: String?
+        @Named("determinismLevel")
+        public var determinismLevel: GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.Replace.DeterminismLevel?
         public var etag: String?
-        @Named("externalCatalogDatasetOptions")
-        public var externalCatalogDatasetOptions: Google.Bigquery.ExternalCatalogDatasetOptions?
-        @Named("externalDatasetReference")
-        public var externalDatasetReference: Google.Bigquery.ExternalDatasetReference?
-        @Named("failoverReservationId")
-        public var failoverReservationId: String?
-        @Named("friendlyName")
-        public var friendlyName: String?
-        public var id: String?
-        @Named("isCaseInsensitive")
-        public var isCaseInsensitive: Bool?
-        public var kind: String?
-        public var labels: [String: String]?
+        @Named("externalRuntimeOptions")
+        public var externalRuntimeOptions: Google.Bigquery.ExternalRuntimeOptions?
+        @Named("importedLibraries")
+        public var importedLibraries: [String]?
+        public var language: GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.Replace.Language?
         @Named("lastModifiedTime")
         public var lastModifiedTime: Coder::Coder.Text<Int64>?
-        @Named("linkedDatasetMetadata")
-        public var linkedDatasetMetadata: Google.Bigquery.LinkedDatasetMetadata?
-        @Named("linkedDatasetSource")
-        public var linkedDatasetSource: Google.Bigquery.LinkedDatasetSource?
-        public var location: String?
-        @Named("maxTimeTravelHours")
-        public var maxTimeTravelHours: Coder::Coder.Text<Int64>?
-        public var replicas: [Google.Bigquery.Replica]?
-        @Named("resourceTags")
-        public var resourceTags: [String: String]?
-        public var restrictions: Google.Bigquery.RestrictionConfig?
-        @Named("satisfiesPzi")
-        public var satisfiesPzi: Bool?
-        @Named("satisfiesPzs")
-        public var satisfiesPzs: Bool?
-        @Named("selfLink")
-        public var selfLink: String?
-        @Named("storageBillingModel")
-        public var storageBillingModel: GoogleBigqueryContracts.API.Projects.Datasets.Request.Replace.StorageBillingModel?
-        public var tags: [GoogleBigqueryContracts.API.Projects.Datasets.Request.Replace.Tags]?
-        public var type: String?
+        @Named("pythonOptions")
+        public var pythonOptions: Google.Bigquery.PythonOptions?
+        @Named("remoteFunctionOptions")
+        public var remoteFunctionOptions: Google.Bigquery.RemoteFunctionOptions?
+        @Named("returnTableType")
+        public var returnTableType: Google.Bigquery.StandardSqlTableType?
+        @Named("returnType")
+        public var returnType: Google.Bigquery.StandardSqlDataType?
+        @Named("routineReference")
+        public var routineReference: Google.Bigquery.RoutineReference?
+        @Named("routineType")
+        public var routineType: GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.Replace.RoutineType?
+        @Named("securityMode")
+        public var securityMode: GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.Replace.SecurityMode?
+        @Named("sparkOptions")
+        public var sparkOptions: Google.Bigquery.SparkOptions?
+        @Named("strictMode")
+        public var strictMode: Bool?
 
         public init(
-            access: [GoogleBigqueryContracts.API.Projects.Datasets.Request.Replace.Access]? = nil,
-            catalogSource: String? = nil,
+            arguments: [Google.Bigquery.Argument]? = nil,
+            buildStatus: Google.Bigquery.RoutineBuildStatus? = nil,
             creationTime: Coder::Coder.Text<Int64>? = nil,
-            datasetReference: Google.Bigquery.DatasetReference? = nil,
-            defaultCollation: String? = nil,
-            defaultEncryptionConfiguration: Google.Bigquery.EncryptionConfiguration? = nil,
-            defaultPartitionExpirationMs: Coder::Coder.Text<Int64>? = nil,
-            defaultRoundingMode: GoogleBigqueryContracts.API.Projects.Datasets.Request.Replace.DefaultRoundingMode? = nil,
-            defaultTableExpirationMs: Coder::Coder.Text<Int64>? = nil,
+            dataGovernanceType: GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.Replace.DataGovernanceType? = nil,
+            definitionBody: String? = nil,
             description: String? = nil,
+            determinismLevel: GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.Replace.DeterminismLevel? = nil,
             etag: String? = nil,
-            externalCatalogDatasetOptions: Google.Bigquery.ExternalCatalogDatasetOptions? = nil,
-            externalDatasetReference: Google.Bigquery.ExternalDatasetReference? = nil,
-            failoverReservationId: String? = nil,
-            friendlyName: String? = nil,
-            id: String? = nil,
-            isCaseInsensitive: Bool? = nil,
-            kind: String? = nil,
-            labels: [String: String]? = nil,
+            externalRuntimeOptions: Google.Bigquery.ExternalRuntimeOptions? = nil,
+            importedLibraries: [String]? = nil,
+            language: GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.Replace.Language? = nil,
             lastModifiedTime: Coder::Coder.Text<Int64>? = nil,
-            linkedDatasetMetadata: Google.Bigquery.LinkedDatasetMetadata? = nil,
-            linkedDatasetSource: Google.Bigquery.LinkedDatasetSource? = nil,
-            location: String? = nil,
-            maxTimeTravelHours: Coder::Coder.Text<Int64>? = nil,
-            replicas: [Google.Bigquery.Replica]? = nil,
-            resourceTags: [String: String]? = nil,
-            restrictions: Google.Bigquery.RestrictionConfig? = nil,
-            satisfiesPzi: Bool? = nil,
-            satisfiesPzs: Bool? = nil,
-            selfLink: String? = nil,
-            storageBillingModel: GoogleBigqueryContracts.API.Projects.Datasets.Request.Replace.StorageBillingModel? = nil,
-            tags: [GoogleBigqueryContracts.API.Projects.Datasets.Request.Replace.Tags]? = nil,
-            type: String? = nil
+            pythonOptions: Google.Bigquery.PythonOptions? = nil,
+            remoteFunctionOptions: Google.Bigquery.RemoteFunctionOptions? = nil,
+            returnTableType: Google.Bigquery.StandardSqlTableType? = nil,
+            returnType: Google.Bigquery.StandardSqlDataType? = nil,
+            routineReference: Google.Bigquery.RoutineReference? = nil,
+            routineType: GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.Replace.RoutineType? = nil,
+            securityMode: GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.Replace.SecurityMode? = nil,
+            sparkOptions: Google.Bigquery.SparkOptions? = nil,
+            strictMode: Bool? = nil
         ) {
-            self.access = access
-            self.catalogSource = catalogSource
+            self.arguments = arguments
+            self.buildStatus = buildStatus
             self.creationTime = creationTime
-            self.datasetReference = datasetReference
-            self.defaultCollation = defaultCollation
-            self.defaultEncryptionConfiguration = defaultEncryptionConfiguration
-            self.defaultPartitionExpirationMs = defaultPartitionExpirationMs
-            self.defaultRoundingMode = defaultRoundingMode
-            self.defaultTableExpirationMs = defaultTableExpirationMs
+            self.dataGovernanceType = dataGovernanceType
+            self.definitionBody = definitionBody
             self.description = description
+            self.determinismLevel = determinismLevel
             self.etag = etag
-            self.externalCatalogDatasetOptions = externalCatalogDatasetOptions
-            self.externalDatasetReference = externalDatasetReference
-            self.failoverReservationId = failoverReservationId
-            self.friendlyName = friendlyName
-            self.id = id
-            self.isCaseInsensitive = isCaseInsensitive
-            self.kind = kind
-            self.labels = labels
+            self.externalRuntimeOptions = externalRuntimeOptions
+            self.importedLibraries = importedLibraries
+            self.language = language
             self.lastModifiedTime = lastModifiedTime
-            self.linkedDatasetMetadata = linkedDatasetMetadata
-            self.linkedDatasetSource = linkedDatasetSource
-            self.location = location
-            self.maxTimeTravelHours = maxTimeTravelHours
-            self.replicas = replicas
-            self.resourceTags = resourceTags
-            self.restrictions = restrictions
-            self.satisfiesPzi = satisfiesPzi
-            self.satisfiesPzs = satisfiesPzs
-            self.selfLink = selfLink
-            self.storageBillingModel = storageBillingModel
-            self.tags = tags
-            self.type = type
+            self.pythonOptions = pythonOptions
+            self.remoteFunctionOptions = remoteFunctionOptions
+            self.returnTableType = returnTableType
+            self.returnType = returnType
+            self.routineReference = routineReference
+            self.routineType = routineType
+            self.securityMode = securityMode
+            self.sparkOptions = sparkOptions
+            self.strictMode = strictMode
         }
     }
 }
 
-extension GoogleBigqueryContracts.API.Projects.Datasets.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct UpdateQuery: Hashable, Sendable, Form.Coded {
-        @Named("accessPolicyVersion")
-        public var accessPolicyVersion: Int32?
-        @Named("updateMode")
-        public var updateMode: GoogleBigqueryContracts.API.Projects.Datasets.Request.UpdateQuery.UpdateMode?
-
-        public init(accessPolicyVersion: Int32? = nil, updateMode: GoogleBigqueryContracts.API.Projects.Datasets.Request.UpdateQuery.UpdateMode? = nil) {
-            self.accessPolicyVersion = accessPolicyVersion
-            self.updateMode = updateMode
-        }
-    }
-}
-
-extension GoogleBigqueryContracts.API.Projects.Datasets.Request {
+extension GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Update: Hashable, Sendable, JSON.Coded {
-        public var access: [GoogleBigqueryContracts.API.Projects.Datasets.Request.Update.Access]?
-        @Named("catalogSource")
-        public var catalogSource: String?
-        @Named("creationTime")
-        public var creationTime: Coder::Coder.Text<Int64>?
-        @Named("datasetReference")
-        public var datasetReference: Google.Bigquery.DatasetReference?
-        @Named("defaultCollation")
-        public var defaultCollation: String?
-        @Named("defaultEncryptionConfiguration")
-        public var defaultEncryptionConfiguration: Google.Bigquery.EncryptionConfiguration?
-        @Named("defaultPartitionExpirationMs")
-        public var defaultPartitionExpirationMs: Coder::Coder.Text<Int64>?
-        @Named("defaultRoundingMode")
-        public var defaultRoundingMode: GoogleBigqueryContracts.API.Projects.Datasets.Request.Update.DefaultRoundingMode?
-        @Named("defaultTableExpirationMs")
-        public var defaultTableExpirationMs: Coder::Coder.Text<Int64>?
-        public var description: String?
-        public var etag: String?
-        @Named("externalCatalogDatasetOptions")
-        public var externalCatalogDatasetOptions: Google.Bigquery.ExternalCatalogDatasetOptions?
-        @Named("externalDatasetReference")
-        public var externalDatasetReference: Google.Bigquery.ExternalDatasetReference?
-        @Named("failoverReservationId")
-        public var failoverReservationId: String?
-        @Named("friendlyName")
-        public var friendlyName: String?
-        public var id: String?
-        @Named("isCaseInsensitive")
-        public var isCaseInsensitive: Bool?
-        public var kind: String?
-        public var labels: [String: String]?
-        @Named("lastModifiedTime")
-        public var lastModifiedTime: Coder::Coder.Text<Int64>?
-        @Named("linkedDatasetMetadata")
-        public var linkedDatasetMetadata: Google.Bigquery.LinkedDatasetMetadata?
-        @Named("linkedDatasetSource")
-        public var linkedDatasetSource: Google.Bigquery.LinkedDatasetSource?
-        public var location: String?
-        @Named("maxTimeTravelHours")
-        public var maxTimeTravelHours: Coder::Coder.Text<Int64>?
-        public var replicas: [Google.Bigquery.Replica]?
-        @Named("resourceTags")
-        public var resourceTags: [String: String]?
-        public var restrictions: Google.Bigquery.RestrictionConfig?
-        @Named("satisfiesPzi")
-        public var satisfiesPzi: Bool?
-        @Named("satisfiesPzs")
-        public var satisfiesPzs: Bool?
-        @Named("selfLink")
-        public var selfLink: String?
-        @Named("storageBillingModel")
-        public var storageBillingModel: GoogleBigqueryContracts.API.Projects.Datasets.Request.Update.StorageBillingModel?
-        public var tags: [GoogleBigqueryContracts.API.Projects.Datasets.Request.Update.Tags]?
-        public var type: String?
+    public struct GetIamPolicy: Hashable, Sendable, JSON.Coded {
+        public var options: Google.Bigquery.GetPolicyOptions?
 
-        public init(
-            access: [GoogleBigqueryContracts.API.Projects.Datasets.Request.Update.Access]? = nil,
-            catalogSource: String? = nil,
-            creationTime: Coder::Coder.Text<Int64>? = nil,
-            datasetReference: Google.Bigquery.DatasetReference? = nil,
-            defaultCollation: String? = nil,
-            defaultEncryptionConfiguration: Google.Bigquery.EncryptionConfiguration? = nil,
-            defaultPartitionExpirationMs: Coder::Coder.Text<Int64>? = nil,
-            defaultRoundingMode: GoogleBigqueryContracts.API.Projects.Datasets.Request.Update.DefaultRoundingMode? = nil,
-            defaultTableExpirationMs: Coder::Coder.Text<Int64>? = nil,
-            description: String? = nil,
-            etag: String? = nil,
-            externalCatalogDatasetOptions: Google.Bigquery.ExternalCatalogDatasetOptions? = nil,
-            externalDatasetReference: Google.Bigquery.ExternalDatasetReference? = nil,
-            failoverReservationId: String? = nil,
-            friendlyName: String? = nil,
-            id: String? = nil,
-            isCaseInsensitive: Bool? = nil,
-            kind: String? = nil,
-            labels: [String: String]? = nil,
-            lastModifiedTime: Coder::Coder.Text<Int64>? = nil,
-            linkedDatasetMetadata: Google.Bigquery.LinkedDatasetMetadata? = nil,
-            linkedDatasetSource: Google.Bigquery.LinkedDatasetSource? = nil,
-            location: String? = nil,
-            maxTimeTravelHours: Coder::Coder.Text<Int64>? = nil,
-            replicas: [Google.Bigquery.Replica]? = nil,
-            resourceTags: [String: String]? = nil,
-            restrictions: Google.Bigquery.RestrictionConfig? = nil,
-            satisfiesPzi: Bool? = nil,
-            satisfiesPzs: Bool? = nil,
-            selfLink: String? = nil,
-            storageBillingModel: GoogleBigqueryContracts.API.Projects.Datasets.Request.Update.StorageBillingModel? = nil,
-            tags: [GoogleBigqueryContracts.API.Projects.Datasets.Request.Update.Tags]? = nil,
-            type: String? = nil
-        ) {
-            self.access = access
-            self.catalogSource = catalogSource
-            self.creationTime = creationTime
-            self.datasetReference = datasetReference
-            self.defaultCollation = defaultCollation
-            self.defaultEncryptionConfiguration = defaultEncryptionConfiguration
-            self.defaultPartitionExpirationMs = defaultPartitionExpirationMs
-            self.defaultRoundingMode = defaultRoundingMode
-            self.defaultTableExpirationMs = defaultTableExpirationMs
-            self.description = description
-            self.etag = etag
-            self.externalCatalogDatasetOptions = externalCatalogDatasetOptions
-            self.externalDatasetReference = externalDatasetReference
-            self.failoverReservationId = failoverReservationId
-            self.friendlyName = friendlyName
-            self.id = id
-            self.isCaseInsensitive = isCaseInsensitive
-            self.kind = kind
-            self.labels = labels
-            self.lastModifiedTime = lastModifiedTime
-            self.linkedDatasetMetadata = linkedDatasetMetadata
-            self.linkedDatasetSource = linkedDatasetSource
-            self.location = location
-            self.maxTimeTravelHours = maxTimeTravelHours
-            self.replicas = replicas
-            self.resourceTags = resourceTags
-            self.restrictions = restrictions
-            self.satisfiesPzi = satisfiesPzi
-            self.satisfiesPzs = satisfiesPzs
-            self.selfLink = selfLink
-            self.storageBillingModel = storageBillingModel
-            self.tags = tags
-            self.type = type
+        public init(options: Google.Bigquery.GetPolicyOptions? = nil) {
+            self.options = options
         }
     }
 }
 
-extension GoogleBigqueryContracts.API.Projects.Datasets.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
-        @Named("deleteContents")
-        public var deleteContents: Bool?
-
-        public init(deleteContents: Bool? = nil) {
-            self.deleteContents = deleteContents
-        }
-    }
-}
-
-extension GoogleBigqueryContracts.API.Projects.Datasets.Request {
+extension GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct ListQuery: Hashable, Sendable, Form.Coded {
-        public var all: Bool?
         public var filter: String?
         @Named("maxResults")
         public var maxResults: UInt32?
         @Named("pageToken")
         public var pageToken: String?
+        @Named("readMask")
+        public var readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
 
-        public init(all: Bool? = nil, filter: String? = nil, maxResults: UInt32? = nil, pageToken: String? = nil) {
-            self.all = all
+        public init(filter: String? = nil, maxResults: UInt32? = nil, pageToken: String? = nil, readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
             self.filter = filter
             self.maxResults = maxResults
             self.pageToken = pageToken
+            self.readMask = readMask
         }
     }
 }
 
-extension GoogleBigqueryContracts.API.Projects.Datasets.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct CreateQuery: Hashable, Sendable, Form.Coded {
-        @Named("accessPolicyVersion")
-        public var accessPolicyVersion: Int32?
-
-        public init(accessPolicyVersion: Int32? = nil) {
-            self.accessPolicyVersion = accessPolicyVersion
-        }
-    }
-}
-
-extension GoogleBigqueryContracts.API.Projects.Datasets.Request {
+extension GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Create: Hashable, Sendable, JSON.Coded {
-        public var access: [GoogleBigqueryContracts.API.Projects.Datasets.Request.Create.Access]?
-        @Named("catalogSource")
-        public var catalogSource: String?
+        public var arguments: [Google.Bigquery.Argument]?
+        @Named("buildStatus")
+        public var buildStatus: Google.Bigquery.RoutineBuildStatus?
         @Named("creationTime")
         public var creationTime: Coder::Coder.Text<Int64>?
-        @Named("datasetReference")
-        public var datasetReference: Google.Bigquery.DatasetReference?
-        @Named("defaultCollation")
-        public var defaultCollation: String?
-        @Named("defaultEncryptionConfiguration")
-        public var defaultEncryptionConfiguration: Google.Bigquery.EncryptionConfiguration?
-        @Named("defaultPartitionExpirationMs")
-        public var defaultPartitionExpirationMs: Coder::Coder.Text<Int64>?
-        @Named("defaultRoundingMode")
-        public var defaultRoundingMode: GoogleBigqueryContracts.API.Projects.Datasets.Request.Create.DefaultRoundingMode?
-        @Named("defaultTableExpirationMs")
-        public var defaultTableExpirationMs: Coder::Coder.Text<Int64>?
+        @Named("dataGovernanceType")
+        public var dataGovernanceType: GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.Create.DataGovernanceType?
+        @Named("definitionBody")
+        public var definitionBody: String?
         public var description: String?
+        @Named("determinismLevel")
+        public var determinismLevel: GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.Create.DeterminismLevel?
         public var etag: String?
-        @Named("externalCatalogDatasetOptions")
-        public var externalCatalogDatasetOptions: Google.Bigquery.ExternalCatalogDatasetOptions?
-        @Named("externalDatasetReference")
-        public var externalDatasetReference: Google.Bigquery.ExternalDatasetReference?
-        @Named("failoverReservationId")
-        public var failoverReservationId: String?
-        @Named("friendlyName")
-        public var friendlyName: String?
-        public var id: String?
-        @Named("isCaseInsensitive")
-        public var isCaseInsensitive: Bool?
-        public var kind: String?
-        public var labels: [String: String]?
+        @Named("externalRuntimeOptions")
+        public var externalRuntimeOptions: Google.Bigquery.ExternalRuntimeOptions?
+        @Named("importedLibraries")
+        public var importedLibraries: [String]?
+        public var language: GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.Create.Language?
         @Named("lastModifiedTime")
         public var lastModifiedTime: Coder::Coder.Text<Int64>?
-        @Named("linkedDatasetMetadata")
-        public var linkedDatasetMetadata: Google.Bigquery.LinkedDatasetMetadata?
-        @Named("linkedDatasetSource")
-        public var linkedDatasetSource: Google.Bigquery.LinkedDatasetSource?
-        public var location: String?
-        @Named("maxTimeTravelHours")
-        public var maxTimeTravelHours: Coder::Coder.Text<Int64>?
-        public var replicas: [Google.Bigquery.Replica]?
-        @Named("resourceTags")
-        public var resourceTags: [String: String]?
-        public var restrictions: Google.Bigquery.RestrictionConfig?
-        @Named("satisfiesPzi")
-        public var satisfiesPzi: Bool?
-        @Named("satisfiesPzs")
-        public var satisfiesPzs: Bool?
-        @Named("selfLink")
-        public var selfLink: String?
-        @Named("storageBillingModel")
-        public var storageBillingModel: GoogleBigqueryContracts.API.Projects.Datasets.Request.Create.StorageBillingModel?
-        public var tags: [GoogleBigqueryContracts.API.Projects.Datasets.Request.Create.Tags]?
-        public var type: String?
+        @Named("pythonOptions")
+        public var pythonOptions: Google.Bigquery.PythonOptions?
+        @Named("remoteFunctionOptions")
+        public var remoteFunctionOptions: Google.Bigquery.RemoteFunctionOptions?
+        @Named("returnTableType")
+        public var returnTableType: Google.Bigquery.StandardSqlTableType?
+        @Named("returnType")
+        public var returnType: Google.Bigquery.StandardSqlDataType?
+        @Named("routineReference")
+        public var routineReference: Google.Bigquery.RoutineReference?
+        @Named("routineType")
+        public var routineType: GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.Create.RoutineType?
+        @Named("securityMode")
+        public var securityMode: GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.Create.SecurityMode?
+        @Named("sparkOptions")
+        public var sparkOptions: Google.Bigquery.SparkOptions?
+        @Named("strictMode")
+        public var strictMode: Bool?
 
         public init(
-            access: [GoogleBigqueryContracts.API.Projects.Datasets.Request.Create.Access]? = nil,
-            catalogSource: String? = nil,
+            arguments: [Google.Bigquery.Argument]? = nil,
+            buildStatus: Google.Bigquery.RoutineBuildStatus? = nil,
             creationTime: Coder::Coder.Text<Int64>? = nil,
-            datasetReference: Google.Bigquery.DatasetReference? = nil,
-            defaultCollation: String? = nil,
-            defaultEncryptionConfiguration: Google.Bigquery.EncryptionConfiguration? = nil,
-            defaultPartitionExpirationMs: Coder::Coder.Text<Int64>? = nil,
-            defaultRoundingMode: GoogleBigqueryContracts.API.Projects.Datasets.Request.Create.DefaultRoundingMode? = nil,
-            defaultTableExpirationMs: Coder::Coder.Text<Int64>? = nil,
+            dataGovernanceType: GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.Create.DataGovernanceType? = nil,
+            definitionBody: String? = nil,
             description: String? = nil,
+            determinismLevel: GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.Create.DeterminismLevel? = nil,
             etag: String? = nil,
-            externalCatalogDatasetOptions: Google.Bigquery.ExternalCatalogDatasetOptions? = nil,
-            externalDatasetReference: Google.Bigquery.ExternalDatasetReference? = nil,
-            failoverReservationId: String? = nil,
-            friendlyName: String? = nil,
-            id: String? = nil,
-            isCaseInsensitive: Bool? = nil,
-            kind: String? = nil,
-            labels: [String: String]? = nil,
+            externalRuntimeOptions: Google.Bigquery.ExternalRuntimeOptions? = nil,
+            importedLibraries: [String]? = nil,
+            language: GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.Create.Language? = nil,
             lastModifiedTime: Coder::Coder.Text<Int64>? = nil,
-            linkedDatasetMetadata: Google.Bigquery.LinkedDatasetMetadata? = nil,
-            linkedDatasetSource: Google.Bigquery.LinkedDatasetSource? = nil,
-            location: String? = nil,
-            maxTimeTravelHours: Coder::Coder.Text<Int64>? = nil,
-            replicas: [Google.Bigquery.Replica]? = nil,
-            resourceTags: [String: String]? = nil,
-            restrictions: Google.Bigquery.RestrictionConfig? = nil,
-            satisfiesPzi: Bool? = nil,
-            satisfiesPzs: Bool? = nil,
-            selfLink: String? = nil,
-            storageBillingModel: GoogleBigqueryContracts.API.Projects.Datasets.Request.Create.StorageBillingModel? = nil,
-            tags: [GoogleBigqueryContracts.API.Projects.Datasets.Request.Create.Tags]? = nil,
-            type: String? = nil
+            pythonOptions: Google.Bigquery.PythonOptions? = nil,
+            remoteFunctionOptions: Google.Bigquery.RemoteFunctionOptions? = nil,
+            returnTableType: Google.Bigquery.StandardSqlTableType? = nil,
+            returnType: Google.Bigquery.StandardSqlDataType? = nil,
+            routineReference: Google.Bigquery.RoutineReference? = nil,
+            routineType: GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.Create.RoutineType? = nil,
+            securityMode: GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.Create.SecurityMode? = nil,
+            sparkOptions: Google.Bigquery.SparkOptions? = nil,
+            strictMode: Bool? = nil
         ) {
-            self.access = access
-            self.catalogSource = catalogSource
+            self.arguments = arguments
+            self.buildStatus = buildStatus
             self.creationTime = creationTime
-            self.datasetReference = datasetReference
-            self.defaultCollation = defaultCollation
-            self.defaultEncryptionConfiguration = defaultEncryptionConfiguration
-            self.defaultPartitionExpirationMs = defaultPartitionExpirationMs
-            self.defaultRoundingMode = defaultRoundingMode
-            self.defaultTableExpirationMs = defaultTableExpirationMs
+            self.dataGovernanceType = dataGovernanceType
+            self.definitionBody = definitionBody
             self.description = description
+            self.determinismLevel = determinismLevel
             self.etag = etag
-            self.externalCatalogDatasetOptions = externalCatalogDatasetOptions
-            self.externalDatasetReference = externalDatasetReference
-            self.failoverReservationId = failoverReservationId
-            self.friendlyName = friendlyName
-            self.id = id
-            self.isCaseInsensitive = isCaseInsensitive
-            self.kind = kind
-            self.labels = labels
+            self.externalRuntimeOptions = externalRuntimeOptions
+            self.importedLibraries = importedLibraries
+            self.language = language
             self.lastModifiedTime = lastModifiedTime
-            self.linkedDatasetMetadata = linkedDatasetMetadata
-            self.linkedDatasetSource = linkedDatasetSource
-            self.location = location
-            self.maxTimeTravelHours = maxTimeTravelHours
-            self.replicas = replicas
-            self.resourceTags = resourceTags
-            self.restrictions = restrictions
-            self.satisfiesPzi = satisfiesPzi
-            self.satisfiesPzs = satisfiesPzs
-            self.selfLink = selfLink
-            self.storageBillingModel = storageBillingModel
-            self.tags = tags
-            self.type = type
+            self.pythonOptions = pythonOptions
+            self.remoteFunctionOptions = remoteFunctionOptions
+            self.returnTableType = returnTableType
+            self.returnType = returnType
+            self.routineReference = routineReference
+            self.routineType = routineType
+            self.securityMode = securityMode
+            self.sparkOptions = sparkOptions
+            self.strictMode = strictMode
         }
     }
 }
 
-extension GoogleBigqueryContracts.API.Projects.Datasets.Request {
+extension GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Undelete: Hashable, Sendable, JSON.Coded {
-        @Named("deletionTime")
-        public var deletionTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+    public struct SetIamPolicy: Hashable, Sendable, JSON.Coded {
+        public var policy: Google.Bigquery.Policy
+        @Named("updateMask")
+        public var updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
 
-        public init(deletionTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil) {
-            self.deletionTime = deletionTime
+        public init(policy: Google.Bigquery.Policy, updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+            self.policy = policy
+            self.updateMask = updateMask
         }
     }
 }
 
-extension GoogleBigqueryContracts.API.Projects.Datasets.Request.GetQuery.DatasetView {
-    public var description: String { rawValue }
-}
+extension GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct TestIamPermissions: Hashable, Sendable, JSON.Coded {
+        public var permissions: [String]?
 
-extension GoogleBigqueryContracts.API.Projects.Datasets.Request.GetQuery {
-    public enum DatasetView: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case datasetViewUnspecified = "DATASET_VIEW_UNSPECIFIED"
-        case metadata = "METADATA"
-        case acl = "ACL"
-        case full = "FULL"
-        case basic = "BASIC"
-        case basicReplicaMetadataView = "BASIC_REPLICA_METADATA_VIEW"
+        public init(permissions: [String]? = nil) {
+            self.permissions = permissions
+        }
     }
 }
 
-extension GoogleBigqueryContracts.API.Projects.Datasets.Request.ReplaceQuery.UpdateMode {
-    public var description: String { rawValue }
-}
-
-extension GoogleBigqueryContracts.API.Projects.Datasets.Request.ReplaceQuery {
-    public enum UpdateMode: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case updateModeUnspecified = "UPDATE_MODE_UNSPECIFIED"
-        case updateMetadata = "UPDATE_METADATA"
-        case updateAcl = "UPDATE_ACL"
-        case updateFull = "UPDATE_FULL"
-    }
-}
-
-extension GoogleBigqueryContracts.API.Projects.Datasets.Request.Replace.DefaultRoundingMode {
+extension GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.Replace.DataGovernanceType {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "ROUNDING_MODE_UNSPECIFIED": .roundingModeUnspecified
-            case "ROUND_HALF_AWAY_FROM_ZERO": .roundHalfAwayFromZero
-            case "ROUND_HALF_EVEN": .roundHalfEven
+            case "DATA_GOVERNANCE_TYPE_UNSPECIFIED": .dataGovernanceTypeUnspecified
+            case "DATA_MASKING": .dataMasking
             default: .other(rawValue)
             }
     }
@@ -679,21 +442,20 @@ extension GoogleBigqueryContracts.API.Projects.Datasets.Request.Replace.DefaultR
 
     public var description: String {
         switch self {
-        case .roundingModeUnspecified: "ROUNDING_MODE_UNSPECIFIED"
-        case .roundHalfAwayFromZero: "ROUND_HALF_AWAY_FROM_ZERO"
-        case .roundHalfEven: "ROUND_HALF_EVEN"
+        case .dataGovernanceTypeUnspecified: "DATA_GOVERNANCE_TYPE_UNSPECIFIED"
+        case .dataMasking: "DATA_MASKING"
         case .other(let value): value
         }
     }
 }
 
-extension GoogleBigqueryContracts.API.Projects.Datasets.Request.Replace.StorageBillingModel {
+extension GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.Replace.DeterminismLevel {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "STORAGE_BILLING_MODEL_UNSPECIFIED": .storageBillingModelUnspecified
-            case "LOGICAL": .logical
-            case "PHYSICAL": .physical
+            case "DETERMINISM_LEVEL_UNSPECIFIED": .determinismLevelUnspecified
+            case "DETERMINISTIC": .deterministic
+            case "NOT_DETERMINISTIC": .notDeterministic
             default: .other(rawValue)
             }
     }
@@ -702,111 +464,24 @@ extension GoogleBigqueryContracts.API.Projects.Datasets.Request.Replace.StorageB
 
     public var description: String {
         switch self {
-        case .storageBillingModelUnspecified: "STORAGE_BILLING_MODEL_UNSPECIFIED"
-        case .logical: "LOGICAL"
-        case .physical: "PHYSICAL"
+        case .determinismLevelUnspecified: "DETERMINISM_LEVEL_UNSPECIFIED"
+        case .deterministic: "DETERMINISTIC"
+        case .notDeterministic: "NOT_DETERMINISTIC"
         case .other(let value): value
         }
     }
 }
 
-extension GoogleBigqueryContracts.API.Projects.Datasets.Request.Replace {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Access: Hashable, Sendable, JSON.Coded {
-        public var condition: Google.Bigquery.Expr?
-        public var dataset: Google.Bigquery.DatasetAccessEntry?
-        public var domain: String?
-        @Named("groupByEmail")
-        public var groupByEmail: String?
-        @Named("iamMember")
-        public var iamMember: String?
-        public var role: String?
-        public var routine: Google.Bigquery.RoutineReference?
-        @Named("specialGroup")
-        public var specialGroup: String?
-        @Named("userByEmail")
-        public var userByEmail: String?
-        public var view: Google.Bigquery.TableReference?
-
-        public init(
-            condition: Google.Bigquery.Expr? = nil,
-            dataset: Google.Bigquery.DatasetAccessEntry? = nil,
-            domain: String? = nil,
-            groupByEmail: String? = nil,
-            iamMember: String? = nil,
-            role: String? = nil,
-            routine: Google.Bigquery.RoutineReference? = nil,
-            specialGroup: String? = nil,
-            userByEmail: String? = nil,
-            view: Google.Bigquery.TableReference? = nil
-        ) {
-            self.condition = condition
-            self.dataset = dataset
-            self.domain = domain
-            self.groupByEmail = groupByEmail
-            self.iamMember = iamMember
-            self.role = role
-            self.routine = routine
-            self.specialGroup = specialGroup
-            self.userByEmail = userByEmail
-            self.view = view
-        }
-    }
-}
-
-extension GoogleBigqueryContracts.API.Projects.Datasets.Request.Replace {
-    public enum DefaultRoundingMode: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case roundingModeUnspecified
-        case roundHalfAwayFromZero
-        case roundHalfEven
-        case other(String)
-    }
-}
-
-extension GoogleBigqueryContracts.API.Projects.Datasets.Request.Replace {
-    public enum StorageBillingModel: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case storageBillingModelUnspecified
-        case logical
-        case physical
-        case other(String)
-    }
-}
-
-extension GoogleBigqueryContracts.API.Projects.Datasets.Request.Replace {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Tags: Hashable, Sendable, JSON.Coded {
-        @Named("tagKey")
-        public var tagKey: String?
-        @Named("tagValue")
-        public var tagValue: String?
-
-        public init(tagKey: String? = nil, tagValue: String? = nil) {
-            self.tagKey = tagKey
-            self.tagValue = tagValue
-        }
-    }
-}
-
-extension GoogleBigqueryContracts.API.Projects.Datasets.Request.UpdateQuery.UpdateMode {
-    public var description: String { rawValue }
-}
-
-extension GoogleBigqueryContracts.API.Projects.Datasets.Request.UpdateQuery {
-    public enum UpdateMode: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case updateModeUnspecified = "UPDATE_MODE_UNSPECIFIED"
-        case updateMetadata = "UPDATE_METADATA"
-        case updateAcl = "UPDATE_ACL"
-        case updateFull = "UPDATE_FULL"
-    }
-}
-
-extension GoogleBigqueryContracts.API.Projects.Datasets.Request.Update.DefaultRoundingMode {
+extension GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.Replace.Language {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "ROUNDING_MODE_UNSPECIFIED": .roundingModeUnspecified
-            case "ROUND_HALF_AWAY_FROM_ZERO": .roundHalfAwayFromZero
-            case "ROUND_HALF_EVEN": .roundHalfEven
+            case "LANGUAGE_UNSPECIFIED": .languageUnspecified
+            case "SQL": .sql
+            case "JAVASCRIPT": .javascript
+            case "PYTHON": .python
+            case "JAVA": .java
+            case "SCALA": .scala
             default: .other(rawValue)
             }
     }
@@ -815,21 +490,26 @@ extension GoogleBigqueryContracts.API.Projects.Datasets.Request.Update.DefaultRo
 
     public var description: String {
         switch self {
-        case .roundingModeUnspecified: "ROUNDING_MODE_UNSPECIFIED"
-        case .roundHalfAwayFromZero: "ROUND_HALF_AWAY_FROM_ZERO"
-        case .roundHalfEven: "ROUND_HALF_EVEN"
+        case .languageUnspecified: "LANGUAGE_UNSPECIFIED"
+        case .sql: "SQL"
+        case .javascript: "JAVASCRIPT"
+        case .python: "PYTHON"
+        case .java: "JAVA"
+        case .scala: "SCALA"
         case .other(let value): value
         }
     }
 }
 
-extension GoogleBigqueryContracts.API.Projects.Datasets.Request.Update.StorageBillingModel {
+extension GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.Replace.RoutineType {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "STORAGE_BILLING_MODEL_UNSPECIFIED": .storageBillingModelUnspecified
-            case "LOGICAL": .logical
-            case "PHYSICAL": .physical
+            case "ROUTINE_TYPE_UNSPECIFIED": .routineTypeUnspecified
+            case "SCALAR_FUNCTION": .scalarFunction
+            case "PROCEDURE": .procedure
+            case "TABLE_VALUED_FUNCTION": .tableValuedFunction
+            case "AGGREGATE_FUNCTION": .aggregateFunction
             default: .other(rawValue)
             }
     }
@@ -838,98 +518,23 @@ extension GoogleBigqueryContracts.API.Projects.Datasets.Request.Update.StorageBi
 
     public var description: String {
         switch self {
-        case .storageBillingModelUnspecified: "STORAGE_BILLING_MODEL_UNSPECIFIED"
-        case .logical: "LOGICAL"
-        case .physical: "PHYSICAL"
+        case .routineTypeUnspecified: "ROUTINE_TYPE_UNSPECIFIED"
+        case .scalarFunction: "SCALAR_FUNCTION"
+        case .procedure: "PROCEDURE"
+        case .tableValuedFunction: "TABLE_VALUED_FUNCTION"
+        case .aggregateFunction: "AGGREGATE_FUNCTION"
         case .other(let value): value
         }
     }
 }
 
-extension GoogleBigqueryContracts.API.Projects.Datasets.Request.Update {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Access: Hashable, Sendable, JSON.Coded {
-        public var condition: Google.Bigquery.Expr?
-        public var dataset: Google.Bigquery.DatasetAccessEntry?
-        public var domain: String?
-        @Named("groupByEmail")
-        public var groupByEmail: String?
-        @Named("iamMember")
-        public var iamMember: String?
-        public var role: String?
-        public var routine: Google.Bigquery.RoutineReference?
-        @Named("specialGroup")
-        public var specialGroup: String?
-        @Named("userByEmail")
-        public var userByEmail: String?
-        public var view: Google.Bigquery.TableReference?
-
-        public init(
-            condition: Google.Bigquery.Expr? = nil,
-            dataset: Google.Bigquery.DatasetAccessEntry? = nil,
-            domain: String? = nil,
-            groupByEmail: String? = nil,
-            iamMember: String? = nil,
-            role: String? = nil,
-            routine: Google.Bigquery.RoutineReference? = nil,
-            specialGroup: String? = nil,
-            userByEmail: String? = nil,
-            view: Google.Bigquery.TableReference? = nil
-        ) {
-            self.condition = condition
-            self.dataset = dataset
-            self.domain = domain
-            self.groupByEmail = groupByEmail
-            self.iamMember = iamMember
-            self.role = role
-            self.routine = routine
-            self.specialGroup = specialGroup
-            self.userByEmail = userByEmail
-            self.view = view
-        }
-    }
-}
-
-extension GoogleBigqueryContracts.API.Projects.Datasets.Request.Update {
-    public enum DefaultRoundingMode: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case roundingModeUnspecified
-        case roundHalfAwayFromZero
-        case roundHalfEven
-        case other(String)
-    }
-}
-
-extension GoogleBigqueryContracts.API.Projects.Datasets.Request.Update {
-    public enum StorageBillingModel: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case storageBillingModelUnspecified
-        case logical
-        case physical
-        case other(String)
-    }
-}
-
-extension GoogleBigqueryContracts.API.Projects.Datasets.Request.Update {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Tags: Hashable, Sendable, JSON.Coded {
-        @Named("tagKey")
-        public var tagKey: String?
-        @Named("tagValue")
-        public var tagValue: String?
-
-        public init(tagKey: String? = nil, tagValue: String? = nil) {
-            self.tagKey = tagKey
-            self.tagValue = tagValue
-        }
-    }
-}
-
-extension GoogleBigqueryContracts.API.Projects.Datasets.Request.Create.DefaultRoundingMode {
+extension GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.Replace.SecurityMode {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "ROUNDING_MODE_UNSPECIFIED": .roundingModeUnspecified
-            case "ROUND_HALF_AWAY_FROM_ZERO": .roundHalfAwayFromZero
-            case "ROUND_HALF_EVEN": .roundHalfEven
+            case "SECURITY_MODE_UNSPECIFIED": .securityModeUnspecified
+            case "DEFINER": .definer
+            case "INVOKER": .invoker
             default: .other(rawValue)
             }
     }
@@ -938,21 +543,69 @@ extension GoogleBigqueryContracts.API.Projects.Datasets.Request.Create.DefaultRo
 
     public var description: String {
         switch self {
-        case .roundingModeUnspecified: "ROUNDING_MODE_UNSPECIFIED"
-        case .roundHalfAwayFromZero: "ROUND_HALF_AWAY_FROM_ZERO"
-        case .roundHalfEven: "ROUND_HALF_EVEN"
+        case .securityModeUnspecified: "SECURITY_MODE_UNSPECIFIED"
+        case .definer: "DEFINER"
+        case .invoker: "INVOKER"
         case .other(let value): value
         }
     }
 }
 
-extension GoogleBigqueryContracts.API.Projects.Datasets.Request.Create.StorageBillingModel {
+extension GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.Replace {
+    public enum DataGovernanceType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case dataGovernanceTypeUnspecified
+        case dataMasking
+        case other(String)
+    }
+}
+
+extension GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.Replace {
+    public enum DeterminismLevel: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case determinismLevelUnspecified
+        case deterministic
+        case notDeterministic
+        case other(String)
+    }
+}
+
+extension GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.Replace {
+    public enum Language: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case languageUnspecified
+        case sql
+        case javascript
+        case python
+        case java
+        case scala
+        case other(String)
+    }
+}
+
+extension GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.Replace {
+    public enum RoutineType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case routineTypeUnspecified
+        case scalarFunction
+        case procedure
+        case tableValuedFunction
+        case aggregateFunction
+        case other(String)
+    }
+}
+
+extension GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.Replace {
+    public enum SecurityMode: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case securityModeUnspecified
+        case definer
+        case invoker
+        case other(String)
+    }
+}
+
+extension GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.Create.DataGovernanceType {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "STORAGE_BILLING_MODEL_UNSPECIFIED": .storageBillingModelUnspecified
-            case "LOGICAL": .logical
-            case "PHYSICAL": .physical
+            case "DATA_GOVERNANCE_TYPE_UNSPECIFIED": .dataGovernanceTypeUnspecified
+            case "DATA_MASKING": .dataMasking
             default: .other(rawValue)
             }
     }
@@ -961,87 +614,160 @@ extension GoogleBigqueryContracts.API.Projects.Datasets.Request.Create.StorageBi
 
     public var description: String {
         switch self {
-        case .storageBillingModelUnspecified: "STORAGE_BILLING_MODEL_UNSPECIFIED"
-        case .logical: "LOGICAL"
-        case .physical: "PHYSICAL"
+        case .dataGovernanceTypeUnspecified: "DATA_GOVERNANCE_TYPE_UNSPECIFIED"
+        case .dataMasking: "DATA_MASKING"
         case .other(let value): value
         }
     }
 }
 
-extension GoogleBigqueryContracts.API.Projects.Datasets.Request.Create {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Access: Hashable, Sendable, JSON.Coded {
-        public var condition: Google.Bigquery.Expr?
-        public var dataset: Google.Bigquery.DatasetAccessEntry?
-        public var domain: String?
-        @Named("groupByEmail")
-        public var groupByEmail: String?
-        @Named("iamMember")
-        public var iamMember: String?
-        public var role: String?
-        public var routine: Google.Bigquery.RoutineReference?
-        @Named("specialGroup")
-        public var specialGroup: String?
-        @Named("userByEmail")
-        public var userByEmail: String?
-        public var view: Google.Bigquery.TableReference?
+extension GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.Create.DeterminismLevel {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "DETERMINISM_LEVEL_UNSPECIFIED": .determinismLevelUnspecified
+            case "DETERMINISTIC": .deterministic
+            case "NOT_DETERMINISTIC": .notDeterministic
+            default: .other(rawValue)
+            }
+    }
 
-        public init(
-            condition: Google.Bigquery.Expr? = nil,
-            dataset: Google.Bigquery.DatasetAccessEntry? = nil,
-            domain: String? = nil,
-            groupByEmail: String? = nil,
-            iamMember: String? = nil,
-            role: String? = nil,
-            routine: Google.Bigquery.RoutineReference? = nil,
-            specialGroup: String? = nil,
-            userByEmail: String? = nil,
-            view: Google.Bigquery.TableReference? = nil
-        ) {
-            self.condition = condition
-            self.dataset = dataset
-            self.domain = domain
-            self.groupByEmail = groupByEmail
-            self.iamMember = iamMember
-            self.role = role
-            self.routine = routine
-            self.specialGroup = specialGroup
-            self.userByEmail = userByEmail
-            self.view = view
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .determinismLevelUnspecified: "DETERMINISM_LEVEL_UNSPECIFIED"
+        case .deterministic: "DETERMINISTIC"
+        case .notDeterministic: "NOT_DETERMINISTIC"
+        case .other(let value): value
         }
     }
 }
 
-extension GoogleBigqueryContracts.API.Projects.Datasets.Request.Create {
-    public enum DefaultRoundingMode: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case roundingModeUnspecified
-        case roundHalfAwayFromZero
-        case roundHalfEven
-        case other(String)
+extension GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.Create.Language {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "LANGUAGE_UNSPECIFIED": .languageUnspecified
+            case "SQL": .sql
+            case "JAVASCRIPT": .javascript
+            case "PYTHON": .python
+            case "JAVA": .java
+            case "SCALA": .scala
+            default: .other(rawValue)
+            }
     }
-}
 
-extension GoogleBigqueryContracts.API.Projects.Datasets.Request.Create {
-    public enum StorageBillingModel: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case storageBillingModelUnspecified
-        case logical
-        case physical
-        case other(String)
-    }
-}
+    public var rawValue: String { description }
 
-extension GoogleBigqueryContracts.API.Projects.Datasets.Request.Create {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Tags: Hashable, Sendable, JSON.Coded {
-        @Named("tagKey")
-        public var tagKey: String?
-        @Named("tagValue")
-        public var tagValue: String?
-
-        public init(tagKey: String? = nil, tagValue: String? = nil) {
-            self.tagKey = tagKey
-            self.tagValue = tagValue
+    public var description: String {
+        switch self {
+        case .languageUnspecified: "LANGUAGE_UNSPECIFIED"
+        case .sql: "SQL"
+        case .javascript: "JAVASCRIPT"
+        case .python: "PYTHON"
+        case .java: "JAVA"
+        case .scala: "SCALA"
+        case .other(let value): value
         }
+    }
+}
+
+extension GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.Create.RoutineType {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "ROUTINE_TYPE_UNSPECIFIED": .routineTypeUnspecified
+            case "SCALAR_FUNCTION": .scalarFunction
+            case "PROCEDURE": .procedure
+            case "TABLE_VALUED_FUNCTION": .tableValuedFunction
+            case "AGGREGATE_FUNCTION": .aggregateFunction
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .routineTypeUnspecified: "ROUTINE_TYPE_UNSPECIFIED"
+        case .scalarFunction: "SCALAR_FUNCTION"
+        case .procedure: "PROCEDURE"
+        case .tableValuedFunction: "TABLE_VALUED_FUNCTION"
+        case .aggregateFunction: "AGGREGATE_FUNCTION"
+        case .other(let value): value
+        }
+    }
+}
+
+extension GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.Create.SecurityMode {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "SECURITY_MODE_UNSPECIFIED": .securityModeUnspecified
+            case "DEFINER": .definer
+            case "INVOKER": .invoker
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .securityModeUnspecified: "SECURITY_MODE_UNSPECIFIED"
+        case .definer: "DEFINER"
+        case .invoker: "INVOKER"
+        case .other(let value): value
+        }
+    }
+}
+
+extension GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.Create {
+    public enum DataGovernanceType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case dataGovernanceTypeUnspecified
+        case dataMasking
+        case other(String)
+    }
+}
+
+extension GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.Create {
+    public enum DeterminismLevel: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case determinismLevelUnspecified
+        case deterministic
+        case notDeterministic
+        case other(String)
+    }
+}
+
+extension GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.Create {
+    public enum Language: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case languageUnspecified
+        case sql
+        case javascript
+        case python
+        case java
+        case scala
+        case other(String)
+    }
+}
+
+extension GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.Create {
+    public enum RoutineType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case routineTypeUnspecified
+        case scalarFunction
+        case procedure
+        case tableValuedFunction
+        case aggregateFunction
+        case other(String)
+    }
+}
+
+extension GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.Create {
+    public enum SecurityMode: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case securityModeUnspecified
+        case definer
+        case invoker
+        case other(String)
     }
 }

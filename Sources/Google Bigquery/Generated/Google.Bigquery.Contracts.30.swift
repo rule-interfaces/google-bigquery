@@ -1,82 +1,58 @@
 public import Coder
 public import Google_Bigquery_Types
-public import Google_Protocol_Buffers
+public import IETF_RFC_3339
 
-extension Google.Bigquery.Path.Project.Dataset {
-    public struct Routines: Sendable {
+extension Google.Bigquery.Path.Project {
+    public struct Dataset: Sendable {
         package let contract: GoogleBigqueryContracts.API
         package let projectId: String
         package let datasetId: String
     }
 }
 
-extension Google.Bigquery.Path.Project.Dataset {
-    public var routines: Google.Bigquery.Path.Project.Dataset.Routines { .init(contract: contract, projectId: projectId, datasetId: datasetId) }
+extension Google.Bigquery.Path.Project {
+    public func dataset(_ datasetId: String) -> Google.Bigquery.Path.Project.Dataset { .init(contract: contract, projectId: projectId, datasetId: datasetId) }
 }
 
-extension Google.Bigquery.Path.Project.Dataset.Routines {
-    public func list(
-        filter: String? = nil,
-        maxResults: UInt32? = nil,
-        pageToken: String? = nil,
-        readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil
-    ) async throws(Google.Bigquery.Failure) -> Google.Bigquery.ListRoutinesResponse {
-        try await self.contract.projects.datasets.routines.list(
+extension Google.Bigquery.Path.Project.Dataset {
+    public func get(
+        accessPolicyVersion: Int32? = nil,
+        datasetView: GoogleBigqueryContracts.API.Projects.Datasets.Request.GetQuery.DatasetView? = nil
+    ) async throws(Google.Bigquery.Failure) -> Google.Bigquery.Dataset {
+        try await self.contract.projects.datasets.get(
             projectId: self.projectId,
             datasetId: self.datasetId,
-            GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.ListQuery(filter: filter, maxResults: maxResults, pageToken: pageToken, readMask: readMask)
+            GoogleBigqueryContracts.API.Projects.Datasets.Request.GetQuery(accessPolicyVersion: accessPolicyVersion, datasetView: datasetView)
         )
     }
 
-    public func create(
-        arguments: [Google.Bigquery.Argument]? = nil,
-        buildStatus: Google.Bigquery.RoutineBuildStatus? = nil,
-        creationTime: Coder::Coder.Text<Int64>? = nil,
-        dataGovernanceType: GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.Create.DataGovernanceType? = nil,
-        definitionBody: String? = nil,
-        description: String? = nil,
-        determinismLevel: GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.Create.DeterminismLevel? = nil,
-        etag: String? = nil,
-        externalRuntimeOptions: Google.Bigquery.ExternalRuntimeOptions? = nil,
-        importedLibraries: [String]? = nil,
-        language: GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.Create.Language? = nil,
-        lastModifiedTime: Coder::Coder.Text<Int64>? = nil,
-        pythonOptions: Google.Bigquery.PythonOptions? = nil,
-        remoteFunctionOptions: Google.Bigquery.RemoteFunctionOptions? = nil,
-        returnTableType: Google.Bigquery.StandardSqlTableType? = nil,
-        returnType: Google.Bigquery.StandardSqlDataType? = nil,
-        routineReference: Google.Bigquery.RoutineReference? = nil,
-        routineType: GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.Create.RoutineType? = nil,
-        securityMode: GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.Create.SecurityMode? = nil,
-        sparkOptions: Google.Bigquery.SparkOptions? = nil,
-        strictMode: Bool? = nil
-    ) async throws(Google.Bigquery.Failure) -> Google.Bigquery.Routine {
-        try await self.contract.projects.datasets.routines.create(
+    public func replace(
+        _ query: GoogleBigqueryContracts.API.Projects.Datasets.Request.ReplaceQuery,
+        _ request: GoogleBigqueryContracts.API.Projects.Datasets.Request.Replace
+    ) async throws(Google.Bigquery.Failure) -> Google.Bigquery.Dataset {
+        try await self.contract.projects.datasets.replace(projectId: self.projectId, datasetId: self.datasetId, query, request)
+    }
+
+    public func update(
+        _ query: GoogleBigqueryContracts.API.Projects.Datasets.Request.UpdateQuery,
+        _ request: GoogleBigqueryContracts.API.Projects.Datasets.Request.Update
+    ) async throws(Google.Bigquery.Failure) -> Google.Bigquery.Dataset {
+        try await self.contract.projects.datasets.update(projectId: self.projectId, datasetId: self.datasetId, query, request)
+    }
+
+    public func delete(deleteContents: Bool? = nil) async throws(Google.Bigquery.Failure) {
+        try await self.contract.projects.datasets.delete(
             projectId: self.projectId,
             datasetId: self.datasetId,
-            GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.Create(
-                arguments: arguments,
-                buildStatus: buildStatus,
-                creationTime: creationTime,
-                dataGovernanceType: dataGovernanceType,
-                definitionBody: definitionBody,
-                description: description,
-                determinismLevel: determinismLevel,
-                etag: etag,
-                externalRuntimeOptions: externalRuntimeOptions,
-                importedLibraries: importedLibraries,
-                language: language,
-                lastModifiedTime: lastModifiedTime,
-                pythonOptions: pythonOptions,
-                remoteFunctionOptions: remoteFunctionOptions,
-                returnTableType: returnTableType,
-                returnType: returnType,
-                routineReference: routineReference,
-                routineType: routineType,
-                securityMode: securityMode,
-                sparkOptions: sparkOptions,
-                strictMode: strictMode
-            )
+            GoogleBigqueryContracts.API.Projects.Datasets.Request.DeleteQuery(deleteContents: deleteContents)
+        )
+    }
+
+    public func undelete(deletionTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil) async throws(Google.Bigquery.Failure) -> Google.Bigquery.Dataset {
+        try await self.contract.projects.datasets.undelete(
+            projectId: self.projectId,
+            datasetId: self.datasetId,
+            GoogleBigqueryContracts.API.Projects.Datasets.Request.Undelete(deletionTime: deletionTime)
         )
     }
 }

@@ -4,14 +4,18 @@ public import JSON_Macros
 
 extension Google.Bigquery {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AuditConfig: Hashable, Sendable, JSON.Coded {
-        @Named("auditLogConfigs")
-        public var auditLogConfigs: [Google.Bigquery.AuditLogConfig]?
-        public var service: String?
+    public struct ErrorProto: Hashable, Sendable, JSON.Coded {
+        @Named("debugInfo")
+        public var debugInfo: String?
+        public var location: String?
+        public var message: String?
+        public var reason: String?
 
-        public init(auditLogConfigs: [Google.Bigquery.AuditLogConfig]? = nil, service: String? = nil) {
-            self.auditLogConfigs = auditLogConfigs
-            self.service = service
+        public init(debugInfo: String? = nil, location: String? = nil, message: String? = nil, reason: String? = nil) {
+            self.debugInfo = debugInfo
+            self.location = location
+            self.message = message
+            self.reason = reason
         }
     }
 }

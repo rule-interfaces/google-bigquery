@@ -1,13 +1,15 @@
+import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Google.Bigquery {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct StandardSqlStructType: Hashable, Sendable, JSON.Coded {
-        public var fields: [Google.Bigquery.StandardSqlField]?
+    public struct TransactionInfo: Hashable, Sendable, JSON.Coded {
+        @Named("transactionId")
+        public var transactionId: String?
 
-        public init(fields: [Google.Bigquery.StandardSqlField]? = nil) {
-            self.fields = fields
+        public init(transactionId: String? = nil) {
+            self.transactionId = transactionId
         }
     }
 }

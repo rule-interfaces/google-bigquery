@@ -4,15 +4,18 @@ public import JSON_Macros
 
 extension Google.Bigquery {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ListRowAccessPoliciesResponse: Hashable, Sendable, JSON.Coded {
-        @Named("nextPageToken")
-        public var nextPageToken: String?
-        @Named("rowAccessPolicies")
-        public var rowAccessPolicies: [Google.Bigquery.RowAccessPolicy]?
+    public struct RoutineReference: Hashable, Sendable, JSON.Coded {
+        @Named("datasetId")
+        public var datasetId: String?
+        @Named("projectId")
+        public var projectId: String?
+        @Named("routineId")
+        public var routineId: String?
 
-        public init(nextPageToken: String? = nil, rowAccessPolicies: [Google.Bigquery.RowAccessPolicy]? = nil) {
-            self.nextPageToken = nextPageToken
-            self.rowAccessPolicies = rowAccessPolicies
+        public init(datasetId: String? = nil, projectId: String? = nil, routineId: String? = nil) {
+            self.datasetId = datasetId
+            self.projectId = projectId
+            self.routineId = routineId
         }
     }
 }

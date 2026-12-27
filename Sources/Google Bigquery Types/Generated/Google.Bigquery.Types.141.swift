@@ -1,18 +1,15 @@
-public import Coder
+import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Google.Bigquery {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ArimaOrder: Hashable, Sendable, JSON.Coded {
-        public var d: Coder::Coder.Text<Int64>?
-        public var p: Coder::Coder.Text<Int64>?
-        public var q: Coder::Coder.Text<Int64>?
+    public struct MetadataCacheStatistics: Hashable, Sendable, JSON.Coded {
+        @Named("tableMetadataCacheUsage")
+        public var tableMetadataCacheUsage: [Google.Bigquery.TableMetadataCacheUsage]?
 
-        public init(d: Coder::Coder.Text<Int64>? = nil, p: Coder::Coder.Text<Int64>? = nil, q: Coder::Coder.Text<Int64>? = nil) {
-            self.d = d
-            self.p = p
-            self.q = q
+        public init(tableMetadataCacheUsage: [Google.Bigquery.TableMetadataCacheUsage]? = nil) {
+            self.tableMetadataCacheUsage = tableMetadataCacheUsage
         }
     }
 }

@@ -1,96 +1,76 @@
 public import Coder
 public import Google_Bigquery_Types
-public import Google_Protocol_Buffers
 
 extension Google.Bigquery.Path.Project.Dataset {
-    public struct Table: Sendable {
+    public struct Model: Sendable {
         package let contract: GoogleBigqueryContracts.API
         package let projectId: String
         package let datasetId: String
-        package let tableId: String
+        package let modelId: String
     }
 }
 
 extension Google.Bigquery.Path.Project.Dataset {
-    public func table(_ tableId: String) -> Google.Bigquery.Path.Project.Dataset.Table { .init(contract: contract, projectId: projectId, datasetId: datasetId, tableId: tableId) }
+    public func model(_ modelId: String) -> Google.Bigquery.Path.Project.Dataset.Model { .init(contract: contract, projectId: projectId, datasetId: datasetId, modelId: modelId) }
 }
 
-extension Google.Bigquery.Path.Project.Dataset.Table {
-    public func insertAll(
-        ignoreUnknownValues: Bool? = nil,
-        kind: String? = nil,
-        rows: [GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request.InsertAll.Rows]? = nil,
-        skipInvalidRows: Bool? = nil,
-        templateSuffix: String? = nil,
-        traceId: String? = nil
-    ) async throws(Google.Bigquery.Failure) -> Google.Bigquery.TableDataInsertAllResponse {
-        try await self.contract.projects.datasets.tables.insertAll(
+extension Google.Bigquery.Path.Project.Dataset.Model {
+    public func get() async throws(Google.Bigquery.Failure) -> Google.Bigquery.Model {
+        try await self.contract.projects.datasets.models.get(projectId: self.projectId, datasetId: self.datasetId, modelId: self.modelId)
+    }
+
+    public func update(
+        bestTrialId: Coder::Coder.Text<Int64>? = nil,
+        creationTime: Coder::Coder.Text<Int64>? = nil,
+        defaultTrialId: Coder::Coder.Text<Int64>? = nil,
+        description: String? = nil,
+        encryptionConfiguration: Google.Bigquery.EncryptionConfiguration? = nil,
+        etag: String? = nil,
+        expirationTime: Coder::Coder.Text<Int64>? = nil,
+        featureColumns: [Google.Bigquery.StandardSqlField]? = nil,
+        friendlyName: String? = nil,
+        hparamSearchSpaces: Google.Bigquery.HparamSearchSpaces? = nil,
+        hparamTrials: [Google.Bigquery.HparamTuningTrial]? = nil,
+        labelColumns: [Google.Bigquery.StandardSqlField]? = nil,
+        labels: [String: String]? = nil,
+        lastModifiedTime: Coder::Coder.Text<Int64>? = nil,
+        location: String? = nil,
+        modelReference: Google.Bigquery.ModelReference? = nil,
+        modelType: GoogleBigqueryContracts.API.Projects.Datasets.Models.Request.Update.ModelType? = nil,
+        optimalTrialIds: [Coder::Coder.Text<Int64>]? = nil,
+        remoteModelInfo: Google.Bigquery.RemoteModelInfo? = nil,
+        trainingRuns: [Google.Bigquery.TrainingRun]? = nil,
+        transformColumns: [Google.Bigquery.TransformColumn]? = nil
+    ) async throws(Google.Bigquery.Failure) -> Google.Bigquery.Model {
+        try await self.contract.projects.datasets.models.update(
             projectId: self.projectId,
             datasetId: self.datasetId,
-            tableId: self.tableId,
-            GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request.InsertAll(
-                ignoreUnknownValues: ignoreUnknownValues,
-                kind: kind,
-                rows: rows,
-                skipInvalidRows: skipInvalidRows,
-                templateSuffix: templateSuffix,
-                traceId: traceId
+            modelId: self.modelId,
+            GoogleBigqueryContracts.API.Projects.Datasets.Models.Request.Update(
+                bestTrialId: bestTrialId,
+                creationTime: creationTime,
+                defaultTrialId: defaultTrialId,
+                description: description,
+                encryptionConfiguration: encryptionConfiguration,
+                etag: etag,
+                expirationTime: expirationTime,
+                featureColumns: featureColumns,
+                friendlyName: friendlyName,
+                hparamSearchSpaces: hparamSearchSpaces,
+                hparamTrials: hparamTrials,
+                labelColumns: labelColumns,
+                labels: labels,
+                lastModifiedTime: lastModifiedTime,
+                location: location,
+                modelReference: modelReference,
+                modelType: modelType,
+                optimalTrialIds: optimalTrialIds,
+                remoteModelInfo: remoteModelInfo,
+                trainingRuns: trainingRuns,
+                transformColumns: transformColumns
             )
         )
     }
 
-    public func get(
-        selectedFields: String? = nil,
-        view: GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request.GetQuery.View? = nil
-    ) async throws(Google.Bigquery.Failure) -> Google.Bigquery.Table {
-        try await self.contract.projects.datasets.tables.get(
-            projectId: self.projectId,
-            datasetId: self.datasetId,
-            tableId: self.tableId,
-            GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request.GetQuery(selectedFields: selectedFields, view: view)
-        )
-    }
-
-    public func replace(
-        _ query: GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request.ReplaceQuery,
-        _ request: GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request.Replace
-    ) async throws(Google.Bigquery.Failure) -> Google.Bigquery.Table {
-        try await self.contract.projects.datasets.tables.replace(projectId: self.projectId, datasetId: self.datasetId, tableId: self.tableId, query, request)
-    }
-
-    public func update(
-        _ query: GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request.UpdateQuery,
-        _ request: GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request.Update
-    ) async throws(Google.Bigquery.Failure) -> Google.Bigquery.Table {
-        try await self.contract.projects.datasets.tables.update(projectId: self.projectId, datasetId: self.datasetId, tableId: self.tableId, query, request)
-    }
-
-    public func delete() async throws(Google.Bigquery.Failure) { try await self.contract.projects.datasets.tables.delete(projectId: self.projectId, datasetId: self.datasetId, tableId: self.tableId) }
-
-    public func getIamPolicy(options: Google.Bigquery.GetPolicyOptions? = nil) async throws(Google.Bigquery.Failure) -> Google.Bigquery.Policy {
-        try await self.contract.projects.datasets.tables.getIamPolicy(
-            projectId: self.projectId,
-            datasetId: self.datasetId,
-            tableId: self.tableId,
-            GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request.GetIamPolicy(options: options)
-        )
-    }
-
-    public func setIamPolicy(policy: Google.Bigquery.Policy, updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) async throws(Google.Bigquery.Failure) -> Google.Bigquery.Policy {
-        try await self.contract.projects.datasets.tables.setIamPolicy(
-            projectId: self.projectId,
-            datasetId: self.datasetId,
-            tableId: self.tableId,
-            GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request.SetIamPolicy(policy: policy, updateMask: updateMask)
-        )
-    }
-
-    public func testIamPermissions(permissions: [String]? = nil) async throws(Google.Bigquery.Failure) -> Google.Bigquery.TestIamPermissionsResponse {
-        try await self.contract.projects.datasets.tables.testIamPermissions(
-            projectId: self.projectId,
-            datasetId: self.datasetId,
-            tableId: self.tableId,
-            GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request.TestIamPermissions(permissions: permissions)
-        )
-    }
+    public func delete() async throws(Google.Bigquery.Failure) { try await self.contract.projects.datasets.models.delete(projectId: self.projectId, datasetId: self.datasetId, modelId: self.modelId) }
 }

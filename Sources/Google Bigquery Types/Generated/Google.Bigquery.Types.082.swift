@@ -1,41 +1,22 @@
+public import Coder
 import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Google.Bigquery {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct EvaluationMetrics: Hashable, Sendable, JSON.Coded {
-        @Named("arimaForecastingMetrics")
-        public var arimaForecastingMetrics: Google.Bigquery.ArimaForecastingMetrics?
-        @Named("binaryClassificationMetrics")
-        public var binaryClassificationMetrics: Google.Bigquery.BinaryClassificationMetrics?
-        @Named("clusteringMetrics")
-        public var clusteringMetrics: Google.Bigquery.ClusteringMetrics?
-        @Named("dimensionalityReductionMetrics")
-        public var dimensionalityReductionMetrics: Google.Bigquery.DimensionalityReductionMetrics?
-        @Named("multiClassClassificationMetrics")
-        public var multiClassClassificationMetrics: Google.Bigquery.MultiClassClassificationMetrics?
-        @Named("rankingMetrics")
-        public var rankingMetrics: Google.Bigquery.RankingMetrics?
-        @Named("regressionMetrics")
-        public var regressionMetrics: Google.Bigquery.RegressionMetrics?
+    public struct JobStatistics5: Hashable, Sendable, JSON.Coded {
+        @Named("copiedLogicalBytes")
+        public var copiedLogicalBytes: Coder::Coder.Text<Int64>?
+        @Named("copiedRows")
+        public var copiedRows: Coder::Coder.Text<Int64>?
+        @Named("remoteDestinationRegion")
+        public var remoteDestinationRegion: String?
 
-        public init(
-            arimaForecastingMetrics: Google.Bigquery.ArimaForecastingMetrics? = nil,
-            binaryClassificationMetrics: Google.Bigquery.BinaryClassificationMetrics? = nil,
-            clusteringMetrics: Google.Bigquery.ClusteringMetrics? = nil,
-            dimensionalityReductionMetrics: Google.Bigquery.DimensionalityReductionMetrics? = nil,
-            multiClassClassificationMetrics: Google.Bigquery.MultiClassClassificationMetrics? = nil,
-            rankingMetrics: Google.Bigquery.RankingMetrics? = nil,
-            regressionMetrics: Google.Bigquery.RegressionMetrics? = nil
-        ) {
-            self.arimaForecastingMetrics = arimaForecastingMetrics
-            self.binaryClassificationMetrics = binaryClassificationMetrics
-            self.clusteringMetrics = clusteringMetrics
-            self.dimensionalityReductionMetrics = dimensionalityReductionMetrics
-            self.multiClassClassificationMetrics = multiClassClassificationMetrics
-            self.rankingMetrics = rankingMetrics
-            self.regressionMetrics = regressionMetrics
+        public init(copiedLogicalBytes: Coder::Coder.Text<Int64>? = nil, copiedRows: Coder::Coder.Text<Int64>? = nil, remoteDestinationRegion: String? = nil) {
+            self.copiedLogicalBytes = copiedLogicalBytes
+            self.copiedRows = copiedRows
+            self.remoteDestinationRegion = remoteDestinationRegion
         }
     }
 }

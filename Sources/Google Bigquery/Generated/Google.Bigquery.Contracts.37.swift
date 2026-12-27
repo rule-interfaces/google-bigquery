@@ -3,27 +3,38 @@ public import Google_Bigquery_Types
 public import IETF_RFC_3339
 
 extension Google.Bigquery.Path.Project.Dataset.Table {
-    public struct Policy: Sendable {
+    public struct RowAccessPolicies: Sendable {
         package let contract: GoogleBigqueryContracts.API
         package let projectId: String
         package let datasetId: String
         package let tableId: String
-        package let policyId: String
     }
 }
 
 extension Google.Bigquery.Path.Project.Dataset.Table {
-    public func policy(_ policyId: String) -> Google.Bigquery.Path.Project.Dataset.Table.Policy {
-        .init(contract: contract, projectId: projectId, datasetId: datasetId, tableId: tableId, policyId: policyId)
-    }
+    public var rowAccessPolicies: Google.Bigquery.Path.Project.Dataset.Table.RowAccessPolicies { .init(contract: contract, projectId: projectId, datasetId: datasetId, tableId: tableId) }
 }
 
-extension Google.Bigquery.Path.Project.Dataset.Table.Policy {
-    public func get() async throws(Google.Bigquery.Failure) -> Google.Bigquery.RowAccessPolicy {
-        try await self.contract.projects.datasets.tables.rowAccessPolicies.get(projectId: self.projectId, datasetId: self.datasetId, tableId: self.tableId, policyId: self.policyId)
+extension Google.Bigquery.Path.Project.Dataset.Table.RowAccessPolicies {
+    public func batchDelete(policyIds: [String], force: Bool? = nil) async throws(Google.Bigquery.Failure) {
+        try await self.contract.projects.datasets.tables.rowAccessPolicies.batchDelete(
+            projectId: self.projectId,
+            datasetId: self.datasetId,
+            tableId: self.tableId,
+            GoogleBigqueryContracts.API.Projects.Datasets.Tables.RowAccessPolicies.Request.BatchDelete(policyIds: policyIds, force: force)
+        )
     }
 
-    public func replace(
+    public func list(pageSize: Int32? = nil, pageToken: String? = nil) async throws(Google.Bigquery.Failure) -> Google.Bigquery.ListRowAccessPoliciesResponse {
+        try await self.contract.projects.datasets.tables.rowAccessPolicies.list(
+            projectId: self.projectId,
+            datasetId: self.datasetId,
+            tableId: self.tableId,
+            GoogleBigqueryContracts.API.Projects.Datasets.Tables.RowAccessPolicies.Request.ListQuery(pageSize: pageSize, pageToken: pageToken)
+        )
+    }
+
+    public func create(
         creationTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
         etag: String? = nil,
         filterPredicate: String? = nil,
@@ -31,12 +42,11 @@ extension Google.Bigquery.Path.Project.Dataset.Table.Policy {
         lastModifiedTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
         rowAccessPolicyReference: Google.Bigquery.RowAccessPolicyReference? = nil
     ) async throws(Google.Bigquery.Failure) -> Google.Bigquery.RowAccessPolicy {
-        try await self.contract.projects.datasets.tables.rowAccessPolicies.replace(
+        try await self.contract.projects.datasets.tables.rowAccessPolicies.create(
             projectId: self.projectId,
             datasetId: self.datasetId,
             tableId: self.tableId,
-            policyId: self.policyId,
-            GoogleBigqueryContracts.API.Projects.Datasets.Tables.RowAccessPolicies.Request.Replace(
+            GoogleBigqueryContracts.API.Projects.Datasets.Tables.RowAccessPolicies.Request.Create(
                 creationTime: creationTime,
                 etag: etag,
                 filterPredicate: filterPredicate,
@@ -44,36 +54,6 @@ extension Google.Bigquery.Path.Project.Dataset.Table.Policy {
                 lastModifiedTime: lastModifiedTime,
                 rowAccessPolicyReference: rowAccessPolicyReference
             )
-        )
-    }
-
-    public func delete(force: Bool? = nil) async throws(Google.Bigquery.Failure) {
-        try await self.contract.projects.datasets.tables.rowAccessPolicies.delete(
-            projectId: self.projectId,
-            datasetId: self.datasetId,
-            tableId: self.tableId,
-            policyId: self.policyId,
-            GoogleBigqueryContracts.API.Projects.Datasets.Tables.RowAccessPolicies.Request.DeleteQuery(force: force)
-        )
-    }
-
-    public func getIamPolicy(options: Google.Bigquery.GetPolicyOptions? = nil) async throws(Google.Bigquery.Failure) -> Google.Bigquery.Policy {
-        try await self.contract.projects.datasets.tables.rowAccessPolicies.getIamPolicy(
-            projectId: self.projectId,
-            datasetId: self.datasetId,
-            tableId: self.tableId,
-            policyId: self.policyId,
-            GoogleBigqueryContracts.API.Projects.Datasets.Tables.RowAccessPolicies.Request.GetIamPolicy(options: options)
-        )
-    }
-
-    public func testIamPermissions(permissions: [String]? = nil) async throws(Google.Bigquery.Failure) -> Google.Bigquery.TestIamPermissionsResponse {
-        try await self.contract.projects.datasets.tables.rowAccessPolicies.testIamPermissions(
-            projectId: self.projectId,
-            datasetId: self.datasetId,
-            tableId: self.tableId,
-            policyId: self.policyId,
-            GoogleBigqueryContracts.API.Projects.Datasets.Tables.RowAccessPolicies.Request.TestIamPermissions(permissions: permissions)
         )
     }
 }

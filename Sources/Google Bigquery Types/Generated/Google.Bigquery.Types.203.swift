@@ -1,15 +1,17 @@
+import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Google.Bigquery {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ExplainQueryStep: Hashable, Sendable, JSON.Coded {
-        public var kind: String?
-        public var substeps: [String]?
+    public struct ConfusionMatrix: Hashable, Sendable, JSON.Coded {
+        @Named("confidenceThreshold")
+        public var confidenceThreshold: Double?
+        public var rows: [Google.Bigquery.Row]?
 
-        public init(kind: String? = nil, substeps: [String]? = nil) {
-            self.kind = kind
-            self.substeps = substeps
+        public init(confidenceThreshold: Double? = nil, rows: [Google.Bigquery.Row]? = nil) {
+            self.confidenceThreshold = confidenceThreshold
+            self.rows = rows
         }
     }
 }
