@@ -131,8 +131,11 @@
         @Test(.timeLimit(.minutes(1)))
         func `Call Project.Datasets.create of the chain`() async {
             let path = Self.path()
-            Self.record("Google.Bigquery.Path.Project.Datasets.create(_:_:)", expected: 18) {
-                do { Benchmark.consume(try await path.project("x").datasets.create(.init(), .init())) } catch {}
+            Self.record(
+                "Google.Bigquery.Path.Project.Datasets.create(accessPolicyVersion:access:catalogSource:creationTime:datasetReference:defaultCollation:defaultEncryptionConfiguration:defaultPartitionExpirationMs:defaultRoundingMode:defaultTableExpirationMs:description:etag:externalCatalogDatasetOptions:externalDatasetReference:failoverReservationId:friendlyName:id:isCaseInsensitive:kind:labels:lastModifiedTime:linkedDatasetMetadata:linkedDatasetSource:location:maxTimeTravelHours:replicas:resourceTags:restrictions:satisfiesPzi:satisfiesPzs:selfLink:storageBillingModel:tags:type:)",
+                expected: 18
+            ) {
+                do { Benchmark.consume(try await path.project("x").datasets.create()) } catch {}
             }
         }
 
@@ -163,16 +166,22 @@
         @Test(.timeLimit(.minutes(1)))
         func `Call Project.Jobs.Resumable.create of the chain`() async {
             let path = Self.path()
-            Self.record("Google.Bigquery.Path.Project.Jobs.Resumable.create(_:_:)", expected: 18) {
-                do { Benchmark.consume(try await path.project("x").jobs.resumable.create(.init(), .init())) } catch {}
+            Self.record(
+                "Google.Bigquery.Path.Project.Jobs.Resumable.create(configuration:etag:id:jobCreationReason:jobReference:kind:principalSubject:selfLink:statistics:status:userEmail:xUploadContentType:xUploadContentLength:)",
+                expected: 18
+            ) {
+                do { Benchmark.consume(try await path.project("x").jobs.resumable.create()) } catch {}
             }
         }
 
         @Test(.timeLimit(.minutes(1)))
         func `Call Project.Jobs.Resumable.createReply of the chain`() async {
             let path = Self.path()
-            Self.record("Google.Bigquery.Path.Project.Jobs.Resumable.createReply(_:_:)", expected: 18) {
-                do { Benchmark.consume(try await path.project("x").jobs.resumable.createReply(.init(), .init())) } catch {}
+            Self.record(
+                "Google.Bigquery.Path.Project.Jobs.Resumable.createReply(configuration:etag:id:jobCreationReason:jobReference:kind:principalSubject:selfLink:statistics:status:userEmail:xUploadContentType:xUploadContentLength:)",
+                expected: 18
+            ) {
+                do { Benchmark.consume(try await path.project("x").jobs.resumable.createReply()) } catch {}
             }
         }
 
@@ -206,16 +215,22 @@
         @Test(.timeLimit(.minutes(1)))
         func `Call Project.Dataset.replace of the chain`() async {
             let path = Self.path()
-            Self.record("Google.Bigquery.Path.Project.Dataset.replace(_:_:)", expected: 19) {
-                do { Benchmark.consume(try await path.project("x").dataset("x").replace(.init(), .init())) } catch {}
+            Self.record(
+                "Google.Bigquery.Path.Project.Dataset.replace(accessPolicyVersion:updateMode:access:catalogSource:creationTime:datasetReference:defaultCollation:defaultEncryptionConfiguration:defaultPartitionExpirationMs:defaultRoundingMode:defaultTableExpirationMs:description:etag:externalCatalogDatasetOptions:externalDatasetReference:failoverReservationId:friendlyName:id:isCaseInsensitive:kind:labels:lastModifiedTime:linkedDatasetMetadata:linkedDatasetSource:location:maxTimeTravelHours:replicas:resourceTags:restrictions:satisfiesPzi:satisfiesPzs:selfLink:storageBillingModel:tags:type:)",
+                expected: 19
+            ) {
+                do { Benchmark.consume(try await path.project("x").dataset("x").replace()) } catch {}
             }
         }
 
         @Test(.timeLimit(.minutes(1)))
         func `Call Project.Dataset.update of the chain`() async {
             let path = Self.path()
-            Self.record("Google.Bigquery.Path.Project.Dataset.update(_:_:)", expected: 19) {
-                do { Benchmark.consume(try await path.project("x").dataset("x").update(.init(), .init())) } catch {}
+            Self.record(
+                "Google.Bigquery.Path.Project.Dataset.update(accessPolicyVersion:updateMode:access:catalogSource:creationTime:datasetReference:defaultCollation:defaultEncryptionConfiguration:defaultPartitionExpirationMs:defaultRoundingMode:defaultTableExpirationMs:description:etag:externalCatalogDatasetOptions:externalDatasetReference:failoverReservationId:friendlyName:id:isCaseInsensitive:kind:labels:lastModifiedTime:linkedDatasetMetadata:linkedDatasetSource:location:maxTimeTravelHours:replicas:resourceTags:restrictions:satisfiesPzi:satisfiesPzs:selfLink:storageBillingModel:tags:type:)",
+                expected: 19
+            ) {
+                do { Benchmark.consume(try await path.project("x").dataset("x").update()) } catch {}
             }
         }
 
@@ -378,16 +393,22 @@
         @Test(.timeLimit(.minutes(1)))
         func `Call Project.Dataset.Table.replace of the chain`() async {
             let path = Self.path()
-            Self.record("Google.Bigquery.Path.Project.Dataset.Table.replace(_:_:)", expected: 22) {
-                do { Benchmark.consume(try await path.project("x").dataset("x").table("x").replace(.init(), .init())) } catch {}
+            Self.record(
+                "Google.Bigquery.Path.Project.Dataset.Table.replace(autodetectSchema:biglakeConfiguration:cloneDefinition:clustering:creationTime:defaultCollation:defaultRoundingMode:description:encryptionConfiguration:etag:expirationTime:externalCatalogTableOptions:externalDataConfiguration:friendlyName:id:kind:labels:lastModifiedTime:location:managedTableType:materializedView:materializedViewStatus:maxStaleness:model:numActiveLogicalBytes:numActivePhysicalBytes:numBytes:numCurrentPhysicalBytes:numLongTermBytes:numLongTermLogicalBytes:numLongTermPhysicalBytes:numPartitions:numPhysicalBytes:numRows:numTimeTravelPhysicalBytes:numTotalLogicalBytes:numTotalPhysicalBytes:partitionDefinition:policyMember:rangePartitioning:replicas:requirePartitionFilter:resourceTags:restrictions:schema:selfLink:snapshotDefinition:streamingBuffer:tableConstraints:tableReference:tableReplicationInfo:timePartitioning:type:view:)",
+                expected: 22
+            ) {
+                do { Benchmark.consume(try await path.project("x").dataset("x").table("x").replace()) } catch {}
             }
         }
 
         @Test(.timeLimit(.minutes(1)))
         func `Call Project.Dataset.Table.update of the chain`() async {
             let path = Self.path()
-            Self.record("Google.Bigquery.Path.Project.Dataset.Table.update(_:_:)", expected: 22) {
-                do { Benchmark.consume(try await path.project("x").dataset("x").table("x").update(.init(), .init())) } catch {}
+            Self.record(
+                "Google.Bigquery.Path.Project.Dataset.Table.update(autodetectSchema:biglakeConfiguration:cloneDefinition:clustering:creationTime:defaultCollation:defaultRoundingMode:description:encryptionConfiguration:etag:expirationTime:externalCatalogTableOptions:externalDataConfiguration:friendlyName:id:kind:labels:lastModifiedTime:location:managedTableType:materializedView:materializedViewStatus:maxStaleness:model:numActiveLogicalBytes:numActivePhysicalBytes:numBytes:numCurrentPhysicalBytes:numLongTermBytes:numLongTermLogicalBytes:numLongTermPhysicalBytes:numPartitions:numPhysicalBytes:numRows:numTimeTravelPhysicalBytes:numTotalLogicalBytes:numTotalPhysicalBytes:partitionDefinition:policyMember:rangePartitioning:replicas:requirePartitionFilter:resourceTags:restrictions:schema:selfLink:snapshotDefinition:streamingBuffer:tableConstraints:tableReference:tableReplicationInfo:timePartitioning:type:view:)",
+                expected: 22
+            ) {
+                do { Benchmark.consume(try await path.project("x").dataset("x").table("x").update()) } catch {}
             }
         }
 

@@ -78,8 +78,9 @@
             let data = [Byte](utf8: "a,1\nb,2\n")
 
             let started = try await bigquery.project("p").jobs.resumable.createReply(
-                .init(xUploadContentType: "application/octet-stream", xUploadContentLength: Int64(data.count)),
-                .init(configuration: .init(load: .init(destinationTable: .init(datasetId: "d", projectId: "p", tableId: "t"), sourceFormat: "CSV")))
+                configuration: .init(load: .init(destinationTable: .init(datasetId: "d", projectId: "p", tableId: "t"), sourceFormat: "CSV")),
+                xUploadContentType: "application/octet-stream",
+                xUploadContentLength: Int64(data.count)
             )
             let location = started.headers.location
             let finished = try await bigquery.projects.resumable.jobs.send(
