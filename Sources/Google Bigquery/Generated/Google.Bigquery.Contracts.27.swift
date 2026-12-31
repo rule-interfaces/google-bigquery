@@ -12,5 +12,7 @@ extension Google.Bigquery.Path.Project {
 }
 
 extension Google.Bigquery.Path.Project.ServiceAccount {
-    public func get() async throws(Google.Bigquery.Failure) -> Google.Bigquery.GetServiceAccountResponse { try await self.contract.projects.serviceAccount.get(projectId: self.projectId) }
+    public func get(fields: String? = nil) async throws(Google.Bigquery.Failure) -> Google.Bigquery.GetServiceAccountResponse {
+        try await self.contract.projects.serviceAccount.get(projectId: self.projectId, GoogleBigqueryContracts.API.Projects.ServiceAccount.Request.GetQuery(fields: fields))
+    }
 }

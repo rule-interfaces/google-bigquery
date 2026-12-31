@@ -118,6 +118,7 @@
             let data = [Byte](utf8: "a,1\nb,2\n")
 
             let job = try await bigquery.project("p").jobs.upload.multipart(
+                .init(),
                 .init(
                     root: .init(configuration: .init(load: .init(destinationTable: .init(datasetId: "d", projectId: "p", tableId: "t"), sourceFormat: "CSV"))),
                     media: .init(content: data)

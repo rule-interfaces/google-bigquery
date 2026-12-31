@@ -16,16 +16,17 @@ extension Google.Bigquery.Path.Project.Dataset {
 }
 
 extension Google.Bigquery.Path.Project.Dataset.Routine {
-    public func get(readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) async throws(Google.Bigquery.Failure) -> Google.Bigquery.Routine {
+    public func get(readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil, fields: String? = nil) async throws(Google.Bigquery.Failure) -> Google.Bigquery.Routine {
         try await self.contract.projects.datasets.routines.get(
             projectId: self.projectId,
             datasetId: self.datasetId,
             routineId: self.routineId,
-            GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.GetQuery(readMask: readMask)
+            GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.GetQuery(readMask: readMask, fields: fields)
         )
     }
 
     public func replace(
+        fields: String? = nil,
         arguments: [Google.Bigquery.Argument]? = nil,
         buildStatus: Google.Bigquery.RoutineBuildStatus? = nil,
         creationTime: Coder::Coder.Text<Int64>? = nil,
@@ -52,6 +53,7 @@ extension Google.Bigquery.Path.Project.Dataset.Routine {
             projectId: self.projectId,
             datasetId: self.datasetId,
             routineId: self.routineId,
+            GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.ReplaceQuery(fields: fields),
             GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.Replace(
                 arguments: arguments,
                 buildStatus: buildStatus,
@@ -82,29 +84,36 @@ extension Google.Bigquery.Path.Project.Dataset.Routine {
         try await self.contract.projects.datasets.routines.delete(projectId: self.projectId, datasetId: self.datasetId, routineId: self.routineId)
     }
 
-    public func getIamPolicy(options: Google.Bigquery.GetPolicyOptions? = nil) async throws(Google.Bigquery.Failure) -> Google.Bigquery.Policy {
+    public func getIamPolicy(fields: String? = nil, options: Google.Bigquery.GetPolicyOptions? = nil) async throws(Google.Bigquery.Failure) -> Google.Bigquery.Policy {
         try await self.contract.projects.datasets.routines.getIamPolicy(
             projectId: self.projectId,
             datasetId: self.datasetId,
             routineId: self.routineId,
+            GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.GetIamPolicyQuery(fields: fields),
             GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.GetIamPolicy(options: options)
         )
     }
 
-    public func setIamPolicy(policy: Google.Bigquery.Policy, updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) async throws(Google.Bigquery.Failure) -> Google.Bigquery.Policy {
+    public func setIamPolicy(
+        policy: Google.Bigquery.Policy,
+        fields: String? = nil,
+        updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil
+    ) async throws(Google.Bigquery.Failure) -> Google.Bigquery.Policy {
         try await self.contract.projects.datasets.routines.setIamPolicy(
             projectId: self.projectId,
             datasetId: self.datasetId,
             routineId: self.routineId,
+            GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.SetIamPolicyQuery(fields: fields),
             GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.SetIamPolicy(policy: policy, updateMask: updateMask)
         )
     }
 
-    public func testIamPermissions(permissions: [String]? = nil) async throws(Google.Bigquery.Failure) -> Google.Bigquery.TestIamPermissionsResponse {
+    public func testIamPermissions(fields: String? = nil, permissions: [String]? = nil) async throws(Google.Bigquery.Failure) -> Google.Bigquery.TestIamPermissionsResponse {
         try await self.contract.projects.datasets.routines.testIamPermissions(
             projectId: self.projectId,
             datasetId: self.datasetId,
             routineId: self.routineId,
+            GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.TestIamPermissionsQuery(fields: fields),
             GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.TestIamPermissions(permissions: permissions)
         )
     }

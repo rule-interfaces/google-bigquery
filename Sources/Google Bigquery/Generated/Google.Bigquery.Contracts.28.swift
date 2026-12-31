@@ -13,11 +13,11 @@ extension Google.Bigquery.Path.Project {
 }
 
 extension Google.Bigquery.Path.Project.Job {
-    public func cancel(location: String? = nil) async throws(Google.Bigquery.Failure) -> Google.Bigquery.JobCancelResponse {
-        try await self.contract.projects.jobs.cancel(projectId: self.projectId, jobId: self.jobId, GoogleBigqueryContracts.API.Projects.Jobs.Request.CancelQuery(location: location))
+    public func cancel(location: String? = nil, fields: String? = nil) async throws(Google.Bigquery.Failure) -> Google.Bigquery.JobCancelResponse {
+        try await self.contract.projects.jobs.cancel(projectId: self.projectId, jobId: self.jobId, GoogleBigqueryContracts.API.Projects.Jobs.Request.CancelQuery(location: location, fields: fields))
     }
 
-    public func get(location: String? = nil) async throws(Google.Bigquery.Failure) -> Google.Bigquery.Job {
-        try await self.contract.projects.jobs.get(projectId: self.projectId, jobId: self.jobId, GoogleBigqueryContracts.API.Projects.Jobs.Request.GetQuery(location: location))
+    public func get(location: String? = nil, fields: String? = nil) async throws(Google.Bigquery.Failure) -> Google.Bigquery.Job {
+        try await self.contract.projects.jobs.get(projectId: self.projectId, jobId: self.jobId, GoogleBigqueryContracts.API.Projects.Jobs.Request.GetQuery(location: location, fields: fields))
     }
 }

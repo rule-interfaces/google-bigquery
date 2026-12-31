@@ -15,6 +15,7 @@ extension Google.Bigquery.Path.Project.Jobs {
 
 extension Google.Bigquery.Path.Project.Jobs.Resumable {
     public func create(
+        fields: String? = nil,
         configuration: Google.Bigquery.JobConfiguration? = nil,
         etag: String? = nil,
         id: String? = nil,
@@ -31,6 +32,7 @@ extension Google.Bigquery.Path.Project.Jobs.Resumable {
     ) async throws(Google.Bigquery.Failure) {
         _ = try await self.contract.projects.jobs.resumable.create(
             projectId: self.projectId,
+            GoogleBigqueryContracts.API.Projects.Jobs.Resumable.Request.CreateQuery(fields: fields),
             GoogleBigqueryContracts.API.Projects.Jobs.Resumable.Request.CreateHeaders(xUploadContentType: xUploadContentType, xUploadContentLength: xUploadContentLength),
             GoogleBigqueryContracts.API.Projects.Jobs.Resumable.Request.Create(
                 configuration: configuration,
@@ -49,6 +51,7 @@ extension Google.Bigquery.Path.Project.Jobs.Resumable {
     }
 
     public func createReply(
+        fields: String? = nil,
         configuration: Google.Bigquery.JobConfiguration? = nil,
         etag: String? = nil,
         id: String? = nil,
@@ -65,6 +68,7 @@ extension Google.Bigquery.Path.Project.Jobs.Resumable {
     ) async throws(Google.Bigquery.Failure) -> HTTP.Reply.Message<GoogleBigqueryContracts.API.Projects.Jobs.Resumable.Reply.CreateHeaders, HTTP.Reply.Nothing> {
         try await self.contract.projects.jobs.resumable.create(
             projectId: self.projectId,
+            GoogleBigqueryContracts.API.Projects.Jobs.Resumable.Request.CreateQuery(fields: fields),
             GoogleBigqueryContracts.API.Projects.Jobs.Resumable.Request.CreateHeaders(xUploadContentType: xUploadContentType, xUploadContentLength: xUploadContentLength),
             GoogleBigqueryContracts.API.Projects.Jobs.Resumable.Request.Create(
                 configuration: configuration,

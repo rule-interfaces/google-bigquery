@@ -21,7 +21,8 @@ extension Google.Bigquery.Path.Project.Dataset.Table.Data {
         maxResults: UInt32? = nil,
         pageToken: String? = nil,
         selectedFields: String? = nil,
-        startIndex: Coder::Coder.Text<UInt64>? = nil
+        startIndex: Coder::Coder.Text<UInt64>? = nil,
+        fields: String? = nil
     ) async throws(Google.Bigquery.Failure) -> Google.Bigquery.TableDataList {
         try await self.contract.projects.datasets.tables.data.list(
             projectId: self.projectId,
@@ -33,7 +34,8 @@ extension Google.Bigquery.Path.Project.Dataset.Table.Data {
                 maxResults: maxResults,
                 pageToken: pageToken,
                 selectedFields: selectedFields,
-                startIndex: startIndex
+                startIndex: startIndex,
+                fields: fields
             )
         )
     }

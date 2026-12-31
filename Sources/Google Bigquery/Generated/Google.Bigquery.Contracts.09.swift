@@ -26,24 +26,28 @@ extension GoogleBigqueryContracts.API.Projects.Datasets {
                 projectId: String,
                 datasetId: String,
                 tableId: String,
+                _ query: GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request.GetIamPolicyQuery,
                 _ request: GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request.GetIamPolicy
             ) async throws(Google.Bigquery.Failure) -> Google.Bigquery.Policy
             func setIamPolicy(
                 projectId: String,
                 datasetId: String,
                 tableId: String,
+                _ query: GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request.SetIamPolicyQuery,
                 _ request: GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request.SetIamPolicy
             ) async throws(Google.Bigquery.Failure) -> Google.Bigquery.Policy
             func testIamPermissions(
                 projectId: String,
                 datasetId: String,
                 tableId: String,
+                _ query: GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request.TestIamPermissionsQuery,
                 _ request: GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request.TestIamPermissions
             ) async throws(Google.Bigquery.Failure) -> Google.Bigquery.TestIamPermissionsResponse
             func insertAll(
                 projectId: String,
                 datasetId: String,
                 tableId: String,
+                _ query: GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request.InsertAllQuery,
                 _ request: GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request.InsertAll
             ) async throws(Google.Bigquery.Failure) -> Google.Bigquery.TableDataInsertAllResponse
             func get(
@@ -75,6 +79,7 @@ extension GoogleBigqueryContracts.API.Projects.Datasets {
             func create(
                 projectId: String,
                 datasetId: String,
+                _ query: GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request.CreateQuery,
                 _ request: GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request.Create
             ) async throws(Google.Bigquery.Failure) -> Google.Bigquery.Table
         }
@@ -94,6 +99,7 @@ extension GoogleBigqueryContracts.API.Projects.Datasets.Tables.InsertAll: HTTP.O
         "tables"
         \.tableId
         "insertAll"
+        HTTP.Query.form(GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request.InsertAllQuery.self)
         HTTP.Body.json(GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request.InsertAll.self)
     }
 }
@@ -165,6 +171,7 @@ extension GoogleBigqueryContracts.API.Projects.Datasets.Tables.GetIamPolicy: HTT
         \.datasetId
         "tables"
         HTTP.Segment.Value<String>(ending: ":getIamPolicy")
+        HTTP.Query.form(GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request.GetIamPolicyQuery.self)
         HTTP.Body.json(GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request.GetIamPolicy.self)
     }
 }
@@ -191,6 +198,7 @@ extension GoogleBigqueryContracts.API.Projects.Datasets.Tables.Create: HTTP.Oper
         "datasets"
         \.datasetId
         "tables"
+        HTTP.Query.form(GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request.CreateQuery.self)
         HTTP.Body.json(GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request.Create.self)
     }
 }
@@ -205,6 +213,7 @@ extension GoogleBigqueryContracts.API.Projects.Datasets.Tables.SetIamPolicy: HTT
         \.datasetId
         "tables"
         HTTP.Segment.Value<String>(ending: ":setIamPolicy")
+        HTTP.Query.form(GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request.SetIamPolicyQuery.self)
         HTTP.Body.json(GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request.SetIamPolicy.self)
     }
 }
@@ -219,12 +228,24 @@ extension GoogleBigqueryContracts.API.Projects.Datasets.Tables.TestIamPermission
         \.datasetId
         "tables"
         HTTP.Segment.Value<String>(ending: ":testIamPermissions")
+        HTTP.Query.form(GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request.TestIamPermissionsQuery.self)
         HTTP.Body.json(GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request.TestIamPermissions.self)
     }
 }
 
 extension GoogleBigqueryContracts.API.Projects.Datasets.Tables {
     public enum Request {}
+}
+
+extension GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct InsertAllQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
 }
 
 extension GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request {
@@ -265,10 +286,12 @@ extension GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request {
         @Named("selectedFields")
         public var selectedFields: String?
         public var view: GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request.GetQuery.View?
+        public var fields: String?
 
-        public init(selectedFields: String? = nil, view: GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request.GetQuery.View? = nil) {
+        public init(selectedFields: String? = nil, view: GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request.GetQuery.View? = nil, fields: String? = nil) {
             self.selectedFields = selectedFields
             self.view = view
+            self.fields = fields
         }
     }
 }
@@ -277,9 +300,11 @@ extension GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct ReplaceQuery: Hashable, Sendable, Form.Coded {
         public var autodetectSchema: Bool?
+        public var fields: String?
 
-        public init(autodetectSchema: Bool? = nil) {
+        public init(autodetectSchema: Bool? = nil, fields: String? = nil) {
             self.autodetectSchema = autodetectSchema
+            self.fields = fields
         }
     }
 }
@@ -498,9 +523,11 @@ extension GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct UpdateQuery: Hashable, Sendable, Form.Coded {
         public var autodetectSchema: Bool?
+        public var fields: String?
 
-        public init(autodetectSchema: Bool? = nil) {
+        public init(autodetectSchema: Bool? = nil, fields: String? = nil) {
             self.autodetectSchema = autodetectSchema
+            self.fields = fields
         }
     }
 }
@@ -716,6 +743,17 @@ extension GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request {
 }
 
 extension GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetIamPolicyQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct GetIamPolicy: Hashable, Sendable, JSON.Coded {
         public var options: Google.Bigquery.GetPolicyOptions?
@@ -733,10 +771,23 @@ extension GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request {
         public var maxResults: UInt32?
         @Named("pageToken")
         public var pageToken: String?
+        public var fields: String?
 
-        public init(maxResults: UInt32? = nil, pageToken: String? = nil) {
+        public init(maxResults: UInt32? = nil, pageToken: String? = nil, fields: String? = nil) {
             self.maxResults = maxResults
             self.pageToken = pageToken
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -952,6 +1003,17 @@ extension GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request {
 }
 
 extension GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct SetIamPolicyQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct SetIamPolicy: Hashable, Sendable, JSON.Coded {
         public var policy: Google.Bigquery.Policy
@@ -961,6 +1023,17 @@ extension GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request {
         public init(policy: Google.Bigquery.Policy, updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
             self.policy = policy
             self.updateMask = updateMask
+        }
+    }
+}
+
+extension GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct TestIamPermissionsQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }

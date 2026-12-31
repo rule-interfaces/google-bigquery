@@ -26,7 +26,11 @@ extension GoogleBigqueryContracts.API.Projects {
             ) async throws(Google.Bigquery.Failure) -> Google.Bigquery.JobCancelResponse
             func get(projectId: String, jobId: String, _ query: GoogleBigqueryContracts.API.Projects.Jobs.Request.GetQuery) async throws(Google.Bigquery.Failure) -> Google.Bigquery.Job
             func list(projectId: String, _ query: GoogleBigqueryContracts.API.Projects.Jobs.Request.ListQuery) async throws(Google.Bigquery.Failure) -> Google.Bigquery.JobList
-            func create(projectId: String, _ request: GoogleBigqueryContracts.API.Projects.Jobs.Request.Create) async throws(Google.Bigquery.Failure) -> Google.Bigquery.Job
+            func create(
+                projectId: String,
+                _ query: GoogleBigqueryContracts.API.Projects.Jobs.Request.CreateQuery,
+                _ request: GoogleBigqueryContracts.API.Projects.Jobs.Request.Create
+            ) async throws(Google.Bigquery.Failure) -> Google.Bigquery.Job
         }
     }
 }
@@ -76,6 +80,7 @@ extension GoogleBigqueryContracts.API.Projects.Jobs.Create: HTTP.Operation {
         "bigquery/v2/projects"
         \.projectId
         "jobs"
+        HTTP.Query.form(GoogleBigqueryContracts.API.Projects.Jobs.Request.CreateQuery.self)
         HTTP.Body.json(GoogleBigqueryContracts.API.Projects.Jobs.Request.Create.self)
     }
 }
@@ -88,9 +93,11 @@ extension GoogleBigqueryContracts.API.Projects.Jobs.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct CancelQuery: Hashable, Sendable, Form.Coded {
         public var location: String?
+        public var fields: String?
 
-        public init(location: String? = nil) {
+        public init(location: String? = nil, fields: String? = nil) {
             self.location = location
+            self.fields = fields
         }
     }
 }
@@ -99,9 +106,11 @@ extension GoogleBigqueryContracts.API.Projects.Jobs.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
         public var location: String?
+        public var fields: String?
 
-        public init(location: String? = nil) {
+        public init(location: String? = nil, fields: String? = nil) {
             self.location = location
+            self.fields = fields
         }
     }
 }
@@ -124,6 +133,7 @@ extension GoogleBigqueryContracts.API.Projects.Jobs.Request {
         public var projection: GoogleBigqueryContracts.API.Projects.Jobs.Request.ListQuery.Projection?
         @Named("stateFilter")
         public var stateFilter: [GoogleBigqueryContracts.API.Projects.Jobs.Request.ListQuery.StateFilter]?
+        public var fields: String?
 
         public init(
             allUsers: Bool? = nil,
@@ -133,7 +143,8 @@ extension GoogleBigqueryContracts.API.Projects.Jobs.Request {
             pageToken: String? = nil,
             parentJobId: String? = nil,
             projection: GoogleBigqueryContracts.API.Projects.Jobs.Request.ListQuery.Projection? = nil,
-            stateFilter: [GoogleBigqueryContracts.API.Projects.Jobs.Request.ListQuery.StateFilter]? = nil
+            stateFilter: [GoogleBigqueryContracts.API.Projects.Jobs.Request.ListQuery.StateFilter]? = nil,
+            fields: String? = nil
         ) {
             self.allUsers = allUsers
             self.maxCreationTime = maxCreationTime
@@ -143,6 +154,18 @@ extension GoogleBigqueryContracts.API.Projects.Jobs.Request {
             self.parentJobId = parentJobId
             self.projection = projection
             self.stateFilter = stateFilter
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleBigqueryContracts.API.Projects.Jobs.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }

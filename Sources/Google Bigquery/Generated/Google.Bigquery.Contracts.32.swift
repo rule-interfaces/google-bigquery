@@ -19,16 +19,18 @@ extension Google.Bigquery.Path.Project.Dataset.Routines {
         filter: String? = nil,
         maxResults: UInt32? = nil,
         pageToken: String? = nil,
-        readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil
+        readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil,
+        fields: String? = nil
     ) async throws(Google.Bigquery.Failure) -> Google.Bigquery.ListRoutinesResponse {
         try await self.contract.projects.datasets.routines.list(
             projectId: self.projectId,
             datasetId: self.datasetId,
-            GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.ListQuery(filter: filter, maxResults: maxResults, pageToken: pageToken, readMask: readMask)
+            GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.ListQuery(filter: filter, maxResults: maxResults, pageToken: pageToken, readMask: readMask, fields: fields)
         )
     }
 
     public func create(
+        fields: String? = nil,
         arguments: [Google.Bigquery.Argument]? = nil,
         buildStatus: Google.Bigquery.RoutineBuildStatus? = nil,
         creationTime: Coder::Coder.Text<Int64>? = nil,
@@ -54,6 +56,7 @@ extension Google.Bigquery.Path.Project.Dataset.Routines {
         try await self.contract.projects.datasets.routines.create(
             projectId: self.projectId,
             datasetId: self.datasetId,
+            GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.CreateQuery(fields: fields),
             GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.Create(
                 arguments: arguments,
                 buildStatus: buildStatus,

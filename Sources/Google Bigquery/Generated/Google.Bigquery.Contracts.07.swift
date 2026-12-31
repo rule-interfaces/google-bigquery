@@ -25,6 +25,7 @@ extension GoogleBigqueryContracts.API.Projects.Datasets.Tables {
                 datasetId: String,
                 tableId: String,
                 policyId: String,
+                _ query: GoogleBigqueryContracts.API.Projects.Datasets.Tables.RowAccessPolicies.Request.GetIamPolicyQuery,
                 _ request: GoogleBigqueryContracts.API.Projects.Datasets.Tables.RowAccessPolicies.Request.GetIamPolicy
             ) async throws(Google.Bigquery.Failure) -> Google.Bigquery.Policy
             func testIamPermissions(
@@ -32,6 +33,7 @@ extension GoogleBigqueryContracts.API.Projects.Datasets.Tables {
                 datasetId: String,
                 tableId: String,
                 policyId: String,
+                _ query: GoogleBigqueryContracts.API.Projects.Datasets.Tables.RowAccessPolicies.Request.TestIamPermissionsQuery,
                 _ request: GoogleBigqueryContracts.API.Projects.Datasets.Tables.RowAccessPolicies.Request.TestIamPermissions
             ) async throws(Google.Bigquery.Failure) -> Google.Bigquery.TestIamPermissionsResponse
             func batchDelete(
@@ -40,12 +42,19 @@ extension GoogleBigqueryContracts.API.Projects.Datasets.Tables {
                 tableId: String,
                 _ request: GoogleBigqueryContracts.API.Projects.Datasets.Tables.RowAccessPolicies.Request.BatchDelete
             ) async throws(Google.Bigquery.Failure)
-            func get(projectId: String, datasetId: String, tableId: String, policyId: String) async throws(Google.Bigquery.Failure) -> Google.Bigquery.RowAccessPolicy
+            func get(
+                projectId: String,
+                datasetId: String,
+                tableId: String,
+                policyId: String,
+                _ query: GoogleBigqueryContracts.API.Projects.Datasets.Tables.RowAccessPolicies.Request.GetQuery
+            ) async throws(Google.Bigquery.Failure) -> Google.Bigquery.RowAccessPolicy
             func replace(
                 projectId: String,
                 datasetId: String,
                 tableId: String,
                 policyId: String,
+                _ query: GoogleBigqueryContracts.API.Projects.Datasets.Tables.RowAccessPolicies.Request.ReplaceQuery,
                 _ request: GoogleBigqueryContracts.API.Projects.Datasets.Tables.RowAccessPolicies.Request.Replace
             ) async throws(Google.Bigquery.Failure) -> Google.Bigquery.RowAccessPolicy
             func delete(
@@ -65,6 +74,7 @@ extension GoogleBigqueryContracts.API.Projects.Datasets.Tables {
                 projectId: String,
                 datasetId: String,
                 tableId: String,
+                _ query: GoogleBigqueryContracts.API.Projects.Datasets.Tables.RowAccessPolicies.Request.CreateQuery,
                 _ request: GoogleBigqueryContracts.API.Projects.Datasets.Tables.RowAccessPolicies.Request.Create
             ) async throws(Google.Bigquery.Failure) -> Google.Bigquery.RowAccessPolicy
         }
@@ -100,6 +110,7 @@ extension GoogleBigqueryContracts.API.Projects.Datasets.Tables.RowAccessPolicies
         \.tableId
         "rowAccessPolicies"
         \.policyId
+        HTTP.Query.form(GoogleBigqueryContracts.API.Projects.Datasets.Tables.RowAccessPolicies.Request.GetQuery.self)
     }
 }
 
@@ -115,6 +126,7 @@ extension GoogleBigqueryContracts.API.Projects.Datasets.Tables.RowAccessPolicies
         \.tableId
         "rowAccessPolicies"
         \.policyId
+        HTTP.Query.form(GoogleBigqueryContracts.API.Projects.Datasets.Tables.RowAccessPolicies.Request.ReplaceQuery.self)
         HTTP.Body.json(GoogleBigqueryContracts.API.Projects.Datasets.Tables.RowAccessPolicies.Request.Replace.self)
     }
 }
@@ -147,6 +159,7 @@ extension GoogleBigqueryContracts.API.Projects.Datasets.Tables.RowAccessPolicies
         \.tableId
         "rowAccessPolicies"
         HTTP.Segment.Value<String>(ending: ":getIamPolicy")
+        HTTP.Query.form(GoogleBigqueryContracts.API.Projects.Datasets.Tables.RowAccessPolicies.Request.GetIamPolicyQuery.self)
         HTTP.Body.json(GoogleBigqueryContracts.API.Projects.Datasets.Tables.RowAccessPolicies.Request.GetIamPolicy.self)
     }
 }
@@ -177,6 +190,7 @@ extension GoogleBigqueryContracts.API.Projects.Datasets.Tables.RowAccessPolicies
         "tables"
         \.tableId
         "rowAccessPolicies"
+        HTTP.Query.form(GoogleBigqueryContracts.API.Projects.Datasets.Tables.RowAccessPolicies.Request.CreateQuery.self)
         HTTP.Body.json(GoogleBigqueryContracts.API.Projects.Datasets.Tables.RowAccessPolicies.Request.Create.self)
     }
 }
@@ -193,6 +207,7 @@ extension GoogleBigqueryContracts.API.Projects.Datasets.Tables.RowAccessPolicies
         \.tableId
         "rowAccessPolicies"
         HTTP.Segment.Value<String>(ending: ":testIamPermissions")
+        HTTP.Query.form(GoogleBigqueryContracts.API.Projects.Datasets.Tables.RowAccessPolicies.Request.TestIamPermissionsQuery.self)
         HTTP.Body.json(GoogleBigqueryContracts.API.Projects.Datasets.Tables.RowAccessPolicies.Request.TestIamPermissions.self)
     }
 }
@@ -211,6 +226,28 @@ extension GoogleBigqueryContracts.API.Projects.Datasets.Tables.RowAccessPolicies
         public init(policyIds: [String], force: Bool? = nil) {
             self.policyIds = policyIds
             self.force = force
+        }
+    }
+}
+
+extension GoogleBigqueryContracts.API.Projects.Datasets.Tables.RowAccessPolicies.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleBigqueryContracts.API.Projects.Datasets.Tables.RowAccessPolicies.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct ReplaceQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -259,6 +296,17 @@ extension GoogleBigqueryContracts.API.Projects.Datasets.Tables.RowAccessPolicies
 }
 
 extension GoogleBigqueryContracts.API.Projects.Datasets.Tables.RowAccessPolicies.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetIamPolicyQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleBigqueryContracts.API.Projects.Datasets.Tables.RowAccessPolicies.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct GetIamPolicy: Hashable, Sendable, JSON.Coded {
         public var options: Google.Bigquery.GetPolicyOptions?
@@ -276,10 +324,23 @@ extension GoogleBigqueryContracts.API.Projects.Datasets.Tables.RowAccessPolicies
         public var pageSize: Int32?
         @Named("pageToken")
         public var pageToken: String?
+        public var fields: String?
 
-        public init(pageSize: Int32? = nil, pageToken: String? = nil) {
+        public init(pageSize: Int32? = nil, pageToken: String? = nil, fields: String? = nil) {
             self.pageSize = pageSize
             self.pageToken = pageToken
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleBigqueryContracts.API.Projects.Datasets.Tables.RowAccessPolicies.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -312,6 +373,17 @@ extension GoogleBigqueryContracts.API.Projects.Datasets.Tables.RowAccessPolicies
             self.grantees = grantees
             self.lastModifiedTime = lastModifiedTime
             self.rowAccessPolicyReference = rowAccessPolicyReference
+        }
+    }
+}
+
+extension GoogleBigqueryContracts.API.Projects.Datasets.Tables.RowAccessPolicies.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct TestIamPermissionsQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }

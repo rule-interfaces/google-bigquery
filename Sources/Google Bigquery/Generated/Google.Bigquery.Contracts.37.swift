@@ -25,16 +25,17 @@ extension Google.Bigquery.Path.Project.Dataset.Table.RowAccessPolicies {
         )
     }
 
-    public func list(pageSize: Int32? = nil, pageToken: String? = nil) async throws(Google.Bigquery.Failure) -> Google.Bigquery.ListRowAccessPoliciesResponse {
+    public func list(pageSize: Int32? = nil, pageToken: String? = nil, fields: String? = nil) async throws(Google.Bigquery.Failure) -> Google.Bigquery.ListRowAccessPoliciesResponse {
         try await self.contract.projects.datasets.tables.rowAccessPolicies.list(
             projectId: self.projectId,
             datasetId: self.datasetId,
             tableId: self.tableId,
-            GoogleBigqueryContracts.API.Projects.Datasets.Tables.RowAccessPolicies.Request.ListQuery(pageSize: pageSize, pageToken: pageToken)
+            GoogleBigqueryContracts.API.Projects.Datasets.Tables.RowAccessPolicies.Request.ListQuery(pageSize: pageSize, pageToken: pageToken, fields: fields)
         )
     }
 
     public func create(
+        fields: String? = nil,
         creationTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
         etag: String? = nil,
         filterPredicate: String? = nil,
@@ -46,6 +47,7 @@ extension Google.Bigquery.Path.Project.Dataset.Table.RowAccessPolicies {
             projectId: self.projectId,
             datasetId: self.datasetId,
             tableId: self.tableId,
+            GoogleBigqueryContracts.API.Projects.Datasets.Tables.RowAccessPolicies.Request.CreateQuery(fields: fields),
             GoogleBigqueryContracts.API.Projects.Datasets.Tables.RowAccessPolicies.Request.Create(
                 creationTime: creationTime,
                 etag: etag,

@@ -19,6 +19,7 @@ extension GoogleBigqueryContracts.API.Projects.Jobs {
         public protocol Interface {
             func create(
                 projectId: String,
+                _ query: GoogleBigqueryContracts.API.Projects.Jobs.Resumable.Request.CreateQuery,
                 _ headers: GoogleBigqueryContracts.API.Projects.Jobs.Resumable.Request.CreateHeaders,
                 _ request: GoogleBigqueryContracts.API.Projects.Jobs.Resumable.Request.Create
             ) async throws(Google.Bigquery.Failure) -> HTTP.Reply.Message<GoogleBigqueryContracts.API.Projects.Jobs.Resumable.Reply.CreateHeaders, HTTP.Reply.Nothing>
@@ -36,6 +37,7 @@ extension GoogleBigqueryContracts.API.Projects.Jobs.Resumable.Create: HTTP.Opera
         \.projectId
         "jobs"
         HTTP.Query.Pair("uploadType", "resumable")
+        HTTP.Query.form(GoogleBigqueryContracts.API.Projects.Jobs.Resumable.Request.CreateQuery.self)
         HTTP.Header.record(GoogleBigqueryContracts.API.Projects.Jobs.Resumable.Request.CreateHeaders.self)
         HTTP.Body.json(GoogleBigqueryContracts.API.Projects.Jobs.Resumable.Request.Create.self)
     }
@@ -52,6 +54,17 @@ extension GoogleBigqueryContracts.API.Projects.Jobs.Resumable.Create: HTTP.Opera
 
 extension GoogleBigqueryContracts.API.Projects.Jobs.Resumable {
     public enum Request {}
+}
+
+extension GoogleBigqueryContracts.API.Projects.Jobs.Resumable.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
 }
 
 extension GoogleBigqueryContracts.API.Projects.Jobs.Resumable.Request {

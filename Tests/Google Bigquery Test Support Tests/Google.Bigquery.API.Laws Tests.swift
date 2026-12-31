@@ -9,7 +9,7 @@ extension `Google.Bigquery.API.Laws Tests` {
         (.projects(.datasets(.get(.init(projectId: "p", datasetId: "d", .init())))), .get, "/bigquery/v2/projects/p/datasets/d"),
         (.projects(.datasets(.delete(.init(projectId: "p", datasetId: "d", .init())))), .delete, "/bigquery/v2/projects/p/datasets/d"),
         (.projects(.datasets(.tables(.list(.init(projectId: "p", datasetId: "d", .init(maxResults: 2)))))), .get, "/bigquery/v2/projects/p/datasets/d/tables?maxResults=2"),
-        (.projects(.queries(.create(.init(projectId: "p", .init(query: "SELECT 1"))))), .post, "/bigquery/v2/projects/p/queries"),
+        (.projects(.queries(.create(.init(projectId: "p", .init(), .init(query: "SELECT 1"))))), .post, "/bigquery/v2/projects/p/queries"),
         (.projects(.jobs(.cancel(.init(projectId: "p", jobId: "j", .init())))), .post, "/bigquery/v2/projects/p/jobs/j/cancel"),
     ]
 

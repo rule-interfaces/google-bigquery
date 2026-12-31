@@ -15,6 +15,7 @@ extension Google.Bigquery.Path.Project {
 extension Google.Bigquery.Path.Project.Queries {
     public func create(
         query: String,
+        fields: String? = nil,
         arrowSerializationOptions: Google.Bigquery.ArrowSerializationOptions? = nil,
         connectionProperties: [Google.Bigquery.ConnectionProperty]? = nil,
         continuous: Bool? = nil,
@@ -45,6 +46,7 @@ extension Google.Bigquery.Path.Project.Queries {
     ) async throws(Google.Bigquery.Failure) -> Google.Bigquery.QueryResponse {
         try await self.contract.projects.queries.create(
             projectId: self.projectId,
+            GoogleBigqueryContracts.API.Projects.Queries.Request.CreateQuery(fields: fields),
             GoogleBigqueryContracts.API.Projects.Queries.Request.Create(
                 query: query,
                 arrowSerializationOptions: arrowSerializationOptions,

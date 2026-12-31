@@ -46,10 +46,12 @@ extension GoogleBigqueryContracts.API.Projects.Request {
         public var maxResults: UInt32?
         @Named("pageToken")
         public var pageToken: String?
+        public var fields: String?
 
-        public init(maxResults: UInt32? = nil, pageToken: String? = nil) {
+        public init(maxResults: UInt32? = nil, pageToken: String? = nil, fields: String? = nil) {
             self.maxResults = maxResults
             self.pageToken = pageToken
+            self.fields = fields
         }
     }
 }

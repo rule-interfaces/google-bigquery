@@ -21,7 +21,11 @@ extension GoogleBigqueryContracts.API.Projects {
                 jobId: String,
                 _ query: GoogleBigqueryContracts.API.Projects.Queries.Request.GetQuery
             ) async throws(Google.Bigquery.Failure) -> Google.Bigquery.GetQueryResultsResponse
-            func create(projectId: String, _ request: GoogleBigqueryContracts.API.Projects.Queries.Request.Create) async throws(Google.Bigquery.Failure) -> Google.Bigquery.QueryResponse
+            func create(
+                projectId: String,
+                _ query: GoogleBigqueryContracts.API.Projects.Queries.Request.CreateQuery,
+                _ request: GoogleBigqueryContracts.API.Projects.Queries.Request.Create
+            ) async throws(Google.Bigquery.Failure) -> Google.Bigquery.QueryResponse
         }
     }
 }
@@ -47,6 +51,7 @@ extension GoogleBigqueryContracts.API.Projects.Queries.Create: HTTP.Operation {
         "bigquery/v2/projects"
         \.projectId
         "queries"
+        HTTP.Query.form(GoogleBigqueryContracts.API.Projects.Queries.Request.CreateQuery.self)
         HTTP.Body.json(GoogleBigqueryContracts.API.Projects.Queries.Request.Create.self)
     }
 }
@@ -71,6 +76,7 @@ extension GoogleBigqueryContracts.API.Projects.Queries.Request {
         public var startIndex: Coder::Coder.Text<UInt64>?
         @Named("timeoutMs")
         public var timeoutMs: UInt32?
+        public var fields: String?
 
         public init(
             formatOptionsTimestampOutputFormat: GoogleBigqueryContracts.API.Projects.Queries.Request.GetQuery.FormatOptionsTimestampOutputFormat? = nil,
@@ -79,7 +85,8 @@ extension GoogleBigqueryContracts.API.Projects.Queries.Request {
             maxResults: UInt32? = nil,
             pageToken: String? = nil,
             startIndex: Coder::Coder.Text<UInt64>? = nil,
-            timeoutMs: UInt32? = nil
+            timeoutMs: UInt32? = nil,
+            fields: String? = nil
         ) {
             self.formatOptionsTimestampOutputFormat = formatOptionsTimestampOutputFormat
             self.formatOptionsUseInt64Timestamp = formatOptionsUseInt64Timestamp
@@ -88,6 +95,18 @@ extension GoogleBigqueryContracts.API.Projects.Queries.Request {
             self.pageToken = pageToken
             self.startIndex = startIndex
             self.timeoutMs = timeoutMs
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleBigqueryContracts.API.Projects.Queries.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }

@@ -17,18 +17,20 @@ extension Google.Bigquery.Path.Project {
 extension Google.Bigquery.Path.Project.Dataset {
     public func get(
         accessPolicyVersion: Int32? = nil,
-        datasetView: GoogleBigqueryContracts.API.Projects.Datasets.Request.GetQuery.DatasetView? = nil
+        datasetView: GoogleBigqueryContracts.API.Projects.Datasets.Request.GetQuery.DatasetView? = nil,
+        fields: String? = nil
     ) async throws(Google.Bigquery.Failure) -> Google.Bigquery.Dataset {
         try await self.contract.projects.datasets.get(
             projectId: self.projectId,
             datasetId: self.datasetId,
-            GoogleBigqueryContracts.API.Projects.Datasets.Request.GetQuery(accessPolicyVersion: accessPolicyVersion, datasetView: datasetView)
+            GoogleBigqueryContracts.API.Projects.Datasets.Request.GetQuery(accessPolicyVersion: accessPolicyVersion, datasetView: datasetView, fields: fields)
         )
     }
 
     public func replace(
         accessPolicyVersion: Int32? = nil,
         updateMode: GoogleBigqueryContracts.API.Projects.Datasets.Request.ReplaceQuery.UpdateMode? = nil,
+        fields: String? = nil,
         access: [GoogleBigqueryContracts.API.Projects.Datasets.Request.Replace.Access]? = nil,
         catalogSource: String? = nil,
         creationTime: Coder::Coder.Text<Int64>? = nil,
@@ -66,7 +68,7 @@ extension Google.Bigquery.Path.Project.Dataset {
         try await self.contract.projects.datasets.replace(
             projectId: self.projectId,
             datasetId: self.datasetId,
-            GoogleBigqueryContracts.API.Projects.Datasets.Request.ReplaceQuery(accessPolicyVersion: accessPolicyVersion, updateMode: updateMode),
+            GoogleBigqueryContracts.API.Projects.Datasets.Request.ReplaceQuery(accessPolicyVersion: accessPolicyVersion, updateMode: updateMode, fields: fields),
             GoogleBigqueryContracts.API.Projects.Datasets.Request.Replace(
                 access: access,
                 catalogSource: catalogSource,
@@ -108,6 +110,7 @@ extension Google.Bigquery.Path.Project.Dataset {
     public func update(
         accessPolicyVersion: Int32? = nil,
         updateMode: GoogleBigqueryContracts.API.Projects.Datasets.Request.UpdateQuery.UpdateMode? = nil,
+        fields: String? = nil,
         access: [GoogleBigqueryContracts.API.Projects.Datasets.Request.Update.Access]? = nil,
         catalogSource: String? = nil,
         creationTime: Coder::Coder.Text<Int64>? = nil,
@@ -145,7 +148,7 @@ extension Google.Bigquery.Path.Project.Dataset {
         try await self.contract.projects.datasets.update(
             projectId: self.projectId,
             datasetId: self.datasetId,
-            GoogleBigqueryContracts.API.Projects.Datasets.Request.UpdateQuery(accessPolicyVersion: accessPolicyVersion, updateMode: updateMode),
+            GoogleBigqueryContracts.API.Projects.Datasets.Request.UpdateQuery(accessPolicyVersion: accessPolicyVersion, updateMode: updateMode, fields: fields),
             GoogleBigqueryContracts.API.Projects.Datasets.Request.Update(
                 access: access,
                 catalogSource: catalogSource,
@@ -192,10 +195,11 @@ extension Google.Bigquery.Path.Project.Dataset {
         )
     }
 
-    public func undelete(deletionTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil) async throws(Google.Bigquery.Failure) -> Google.Bigquery.Dataset {
+    public func undelete(fields: String? = nil, deletionTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil) async throws(Google.Bigquery.Failure) -> Google.Bigquery.Dataset {
         try await self.contract.projects.datasets.undelete(
             projectId: self.projectId,
             datasetId: self.datasetId,
+            GoogleBigqueryContracts.API.Projects.Datasets.Request.UndeleteQuery(fields: fields),
             GoogleBigqueryContracts.API.Projects.Datasets.Request.Undelete(deletionTime: deletionTime)
         )
     }

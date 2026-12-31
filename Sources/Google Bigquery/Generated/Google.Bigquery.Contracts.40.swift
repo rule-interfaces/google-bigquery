@@ -21,7 +21,8 @@ extension Google.Bigquery.Path.Project.QueryResults {
         maxResults: UInt32? = nil,
         pageToken: String? = nil,
         startIndex: Coder::Coder.Text<UInt64>? = nil,
-        timeoutMs: UInt32? = nil
+        timeoutMs: UInt32? = nil,
+        fields: String? = nil
     ) async throws(Google.Bigquery.Failure) -> Google.Bigquery.GetQueryResultsResponse {
         try await self.contract.projects.queries.get(
             projectId: self.projectId,
@@ -33,7 +34,8 @@ extension Google.Bigquery.Path.Project.QueryResults {
                 maxResults: maxResults,
                 pageToken: pageToken,
                 startIndex: startIndex,
-                timeoutMs: timeoutMs
+                timeoutMs: timeoutMs,
+                fields: fields
             )
         )
     }

@@ -19,11 +19,18 @@ extension Google.Bigquery.Path.Project.Dataset.Table {
 }
 
 extension Google.Bigquery.Path.Project.Dataset.Table.Policy {
-    public func get() async throws(Google.Bigquery.Failure) -> Google.Bigquery.RowAccessPolicy {
-        try await self.contract.projects.datasets.tables.rowAccessPolicies.get(projectId: self.projectId, datasetId: self.datasetId, tableId: self.tableId, policyId: self.policyId)
+    public func get(fields: String? = nil) async throws(Google.Bigquery.Failure) -> Google.Bigquery.RowAccessPolicy {
+        try await self.contract.projects.datasets.tables.rowAccessPolicies.get(
+            projectId: self.projectId,
+            datasetId: self.datasetId,
+            tableId: self.tableId,
+            policyId: self.policyId,
+            GoogleBigqueryContracts.API.Projects.Datasets.Tables.RowAccessPolicies.Request.GetQuery(fields: fields)
+        )
     }
 
     public func replace(
+        fields: String? = nil,
         creationTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
         etag: String? = nil,
         filterPredicate: String? = nil,
@@ -36,6 +43,7 @@ extension Google.Bigquery.Path.Project.Dataset.Table.Policy {
             datasetId: self.datasetId,
             tableId: self.tableId,
             policyId: self.policyId,
+            GoogleBigqueryContracts.API.Projects.Datasets.Tables.RowAccessPolicies.Request.ReplaceQuery(fields: fields),
             GoogleBigqueryContracts.API.Projects.Datasets.Tables.RowAccessPolicies.Request.Replace(
                 creationTime: creationTime,
                 etag: etag,
@@ -57,22 +65,24 @@ extension Google.Bigquery.Path.Project.Dataset.Table.Policy {
         )
     }
 
-    public func getIamPolicy(options: Google.Bigquery.GetPolicyOptions? = nil) async throws(Google.Bigquery.Failure) -> Google.Bigquery.Policy {
+    public func getIamPolicy(fields: String? = nil, options: Google.Bigquery.GetPolicyOptions? = nil) async throws(Google.Bigquery.Failure) -> Google.Bigquery.Policy {
         try await self.contract.projects.datasets.tables.rowAccessPolicies.getIamPolicy(
             projectId: self.projectId,
             datasetId: self.datasetId,
             tableId: self.tableId,
             policyId: self.policyId,
+            GoogleBigqueryContracts.API.Projects.Datasets.Tables.RowAccessPolicies.Request.GetIamPolicyQuery(fields: fields),
             GoogleBigqueryContracts.API.Projects.Datasets.Tables.RowAccessPolicies.Request.GetIamPolicy(options: options)
         )
     }
 
-    public func testIamPermissions(permissions: [String]? = nil) async throws(Google.Bigquery.Failure) -> Google.Bigquery.TestIamPermissionsResponse {
+    public func testIamPermissions(fields: String? = nil, permissions: [String]? = nil) async throws(Google.Bigquery.Failure) -> Google.Bigquery.TestIamPermissionsResponse {
         try await self.contract.projects.datasets.tables.rowAccessPolicies.testIamPermissions(
             projectId: self.projectId,
             datasetId: self.datasetId,
             tableId: self.tableId,
             policyId: self.policyId,
+            GoogleBigqueryContracts.API.Projects.Datasets.Tables.RowAccessPolicies.Request.TestIamPermissionsQuery(fields: fields),
             GoogleBigqueryContracts.API.Projects.Datasets.Tables.RowAccessPolicies.Request.TestIamPermissions(permissions: permissions)
         )
     }

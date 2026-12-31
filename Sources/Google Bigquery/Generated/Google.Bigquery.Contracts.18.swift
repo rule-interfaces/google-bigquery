@@ -11,7 +11,7 @@ extension Google.Bigquery.Path {
 }
 
 extension Google.Bigquery.Path.Projects {
-    public func list(maxResults: UInt32? = nil, pageToken: String? = nil) async throws(Google.Bigquery.Failure) -> Google.Bigquery.ProjectList {
-        try await self.contract.projects.list(GoogleBigqueryContracts.API.Projects.Request.ListQuery(maxResults: maxResults, pageToken: pageToken))
+    public func list(maxResults: UInt32? = nil, pageToken: String? = nil, fields: String? = nil) async throws(Google.Bigquery.Failure) -> Google.Bigquery.ProjectList {
+        try await self.contract.projects.list(GoogleBigqueryContracts.API.Projects.Request.ListQuery(maxResults: maxResults, pageToken: pageToken, fields: fields))
     }
 }

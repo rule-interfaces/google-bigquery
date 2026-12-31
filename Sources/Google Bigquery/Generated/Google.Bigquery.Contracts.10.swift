@@ -26,6 +26,7 @@ extension GoogleBigqueryContracts.API.Projects {
             func undelete(
                 projectId: String,
                 datasetId: String,
+                _ query: GoogleBigqueryContracts.API.Projects.Datasets.Request.UndeleteQuery,
                 _ request: GoogleBigqueryContracts.API.Projects.Datasets.Request.Undelete
             ) async throws(Google.Bigquery.Failure) -> Google.Bigquery.Dataset
             func get(projectId: String, datasetId: String, _ query: GoogleBigqueryContracts.API.Projects.Datasets.Request.GetQuery) async throws(Google.Bigquery.Failure) -> Google.Bigquery.Dataset
@@ -135,6 +136,7 @@ extension GoogleBigqueryContracts.API.Projects.Datasets.Undelete: HTTP.Operation
         \.projectId
         "datasets"
         HTTP.Segment.Value<String>(ending: ":undelete")
+        HTTP.Query.form(GoogleBigqueryContracts.API.Projects.Datasets.Request.UndeleteQuery.self)
         HTTP.Body.json(GoogleBigqueryContracts.API.Projects.Datasets.Request.Undelete.self)
     }
 }
@@ -150,10 +152,12 @@ extension GoogleBigqueryContracts.API.Projects.Datasets.Request {
         public var accessPolicyVersion: Int32?
         @Named("datasetView")
         public var datasetView: GoogleBigqueryContracts.API.Projects.Datasets.Request.GetQuery.DatasetView?
+        public var fields: String?
 
-        public init(accessPolicyVersion: Int32? = nil, datasetView: GoogleBigqueryContracts.API.Projects.Datasets.Request.GetQuery.DatasetView? = nil) {
+        public init(accessPolicyVersion: Int32? = nil, datasetView: GoogleBigqueryContracts.API.Projects.Datasets.Request.GetQuery.DatasetView? = nil, fields: String? = nil) {
             self.accessPolicyVersion = accessPolicyVersion
             self.datasetView = datasetView
+            self.fields = fields
         }
     }
 }
@@ -165,10 +169,12 @@ extension GoogleBigqueryContracts.API.Projects.Datasets.Request {
         public var accessPolicyVersion: Int32?
         @Named("updateMode")
         public var updateMode: GoogleBigqueryContracts.API.Projects.Datasets.Request.ReplaceQuery.UpdateMode?
+        public var fields: String?
 
-        public init(accessPolicyVersion: Int32? = nil, updateMode: GoogleBigqueryContracts.API.Projects.Datasets.Request.ReplaceQuery.UpdateMode? = nil) {
+        public init(accessPolicyVersion: Int32? = nil, updateMode: GoogleBigqueryContracts.API.Projects.Datasets.Request.ReplaceQuery.UpdateMode? = nil, fields: String? = nil) {
             self.accessPolicyVersion = accessPolicyVersion
             self.updateMode = updateMode
+            self.fields = fields
         }
     }
 }
@@ -312,10 +318,12 @@ extension GoogleBigqueryContracts.API.Projects.Datasets.Request {
         public var accessPolicyVersion: Int32?
         @Named("updateMode")
         public var updateMode: GoogleBigqueryContracts.API.Projects.Datasets.Request.UpdateQuery.UpdateMode?
+        public var fields: String?
 
-        public init(accessPolicyVersion: Int32? = nil, updateMode: GoogleBigqueryContracts.API.Projects.Datasets.Request.UpdateQuery.UpdateMode? = nil) {
+        public init(accessPolicyVersion: Int32? = nil, updateMode: GoogleBigqueryContracts.API.Projects.Datasets.Request.UpdateQuery.UpdateMode? = nil, fields: String? = nil) {
             self.accessPolicyVersion = accessPolicyVersion
             self.updateMode = updateMode
+            self.fields = fields
         }
     }
 }
@@ -473,12 +481,14 @@ extension GoogleBigqueryContracts.API.Projects.Datasets.Request {
         public var maxResults: UInt32?
         @Named("pageToken")
         public var pageToken: String?
+        public var fields: String?
 
-        public init(all: Bool? = nil, filter: String? = nil, maxResults: UInt32? = nil, pageToken: String? = nil) {
+        public init(all: Bool? = nil, filter: String? = nil, maxResults: UInt32? = nil, pageToken: String? = nil, fields: String? = nil) {
             self.all = all
             self.filter = filter
             self.maxResults = maxResults
             self.pageToken = pageToken
+            self.fields = fields
         }
     }
 }
@@ -488,9 +498,11 @@ extension GoogleBigqueryContracts.API.Projects.Datasets.Request {
     public struct CreateQuery: Hashable, Sendable, Form.Coded {
         @Named("accessPolicyVersion")
         public var accessPolicyVersion: Int32?
+        public var fields: String?
 
-        public init(accessPolicyVersion: Int32? = nil) {
+        public init(accessPolicyVersion: Int32? = nil, fields: String? = nil) {
             self.accessPolicyVersion = accessPolicyVersion
+            self.fields = fields
         }
     }
 }
@@ -623,6 +635,17 @@ extension GoogleBigqueryContracts.API.Projects.Datasets.Request {
             self.storageBillingModel = storageBillingModel
             self.tags = tags
             self.type = type
+        }
+    }
+}
+
+extension GoogleBigqueryContracts.API.Projects.Datasets.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct UndeleteQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }

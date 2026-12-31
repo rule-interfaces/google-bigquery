@@ -15,11 +15,14 @@ extension Google.Bigquery.Path.Project.Jobs {
 }
 
 extension Google.Bigquery.Path.Project.Jobs.Upload {
-    public func multipart(_ request: HTTP.Body.Multipart.Related<Google.Bigquery.Job>) async throws(Google.Bigquery.Failure) -> Google.Bigquery.Job {
-        try await self.contract.projects.jobs.upload.multipart(projectId: self.projectId, request)
+    public func multipart(
+        _ query: GoogleBigqueryContracts.API.Projects.Jobs.Upload.Request.MultipartQuery,
+        _ request: HTTP.Body.Multipart.Related<Google.Bigquery.Job>
+    ) async throws(Google.Bigquery.Failure) -> Google.Bigquery.Job {
+        try await self.contract.projects.jobs.upload.multipart(projectId: self.projectId, query, request)
     }
 
-    public func create(_ request: HTTP.Body.Media) async throws(Google.Bigquery.Failure) -> Google.Bigquery.Job {
-        try await self.contract.projects.jobs.upload.create(projectId: self.projectId, request)
+    public func create(_ query: GoogleBigqueryContracts.API.Projects.Jobs.Upload.Request.CreateQuery, _ request: HTTP.Body.Media) async throws(Google.Bigquery.Failure) -> Google.Bigquery.Job {
+        try await self.contract.projects.jobs.upload.create(projectId: self.projectId, query, request)
     }
 }

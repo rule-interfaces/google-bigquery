@@ -17,6 +17,7 @@ extension Google.Bigquery.Path.Project.Dataset {
 
 extension Google.Bigquery.Path.Project.Dataset.Table {
     public func insertAll(
+        fields: String? = nil,
         ignoreUnknownValues: Bool? = nil,
         kind: String? = nil,
         rows: [GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request.InsertAll.Rows]? = nil,
@@ -28,6 +29,7 @@ extension Google.Bigquery.Path.Project.Dataset.Table {
             projectId: self.projectId,
             datasetId: self.datasetId,
             tableId: self.tableId,
+            GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request.InsertAllQuery(fields: fields),
             GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request.InsertAll(
                 ignoreUnknownValues: ignoreUnknownValues,
                 kind: kind,
@@ -41,18 +43,20 @@ extension Google.Bigquery.Path.Project.Dataset.Table {
 
     public func get(
         selectedFields: String? = nil,
-        view: GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request.GetQuery.View? = nil
+        view: GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request.GetQuery.View? = nil,
+        fields: String? = nil
     ) async throws(Google.Bigquery.Failure) -> Google.Bigquery.Table {
         try await self.contract.projects.datasets.tables.get(
             projectId: self.projectId,
             datasetId: self.datasetId,
             tableId: self.tableId,
-            GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request.GetQuery(selectedFields: selectedFields, view: view)
+            GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request.GetQuery(selectedFields: selectedFields, view: view, fields: fields)
         )
     }
 
     public func replace(
         autodetectSchema: Bool? = nil,
+        fields: String? = nil,
         biglakeConfiguration: Google.Bigquery.BigLakeConfiguration? = nil,
         cloneDefinition: Google.Bigquery.CloneDefinition? = nil,
         clustering: Google.Bigquery.Clustering? = nil,
@@ -111,7 +115,7 @@ extension Google.Bigquery.Path.Project.Dataset.Table {
             projectId: self.projectId,
             datasetId: self.datasetId,
             tableId: self.tableId,
-            GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request.ReplaceQuery(autodetectSchema: autodetectSchema),
+            GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request.ReplaceQuery(autodetectSchema: autodetectSchema, fields: fields),
             GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request.Replace(
                 biglakeConfiguration: biglakeConfiguration,
                 cloneDefinition: cloneDefinition,
@@ -172,6 +176,7 @@ extension Google.Bigquery.Path.Project.Dataset.Table {
 
     public func update(
         autodetectSchema: Bool? = nil,
+        fields: String? = nil,
         biglakeConfiguration: Google.Bigquery.BigLakeConfiguration? = nil,
         cloneDefinition: Google.Bigquery.CloneDefinition? = nil,
         clustering: Google.Bigquery.Clustering? = nil,
@@ -230,7 +235,7 @@ extension Google.Bigquery.Path.Project.Dataset.Table {
             projectId: self.projectId,
             datasetId: self.datasetId,
             tableId: self.tableId,
-            GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request.UpdateQuery(autodetectSchema: autodetectSchema),
+            GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request.UpdateQuery(autodetectSchema: autodetectSchema, fields: fields),
             GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request.Update(
                 biglakeConfiguration: biglakeConfiguration,
                 cloneDefinition: cloneDefinition,
@@ -291,29 +296,36 @@ extension Google.Bigquery.Path.Project.Dataset.Table {
 
     public func delete() async throws(Google.Bigquery.Failure) { try await self.contract.projects.datasets.tables.delete(projectId: self.projectId, datasetId: self.datasetId, tableId: self.tableId) }
 
-    public func getIamPolicy(options: Google.Bigquery.GetPolicyOptions? = nil) async throws(Google.Bigquery.Failure) -> Google.Bigquery.Policy {
+    public func getIamPolicy(fields: String? = nil, options: Google.Bigquery.GetPolicyOptions? = nil) async throws(Google.Bigquery.Failure) -> Google.Bigquery.Policy {
         try await self.contract.projects.datasets.tables.getIamPolicy(
             projectId: self.projectId,
             datasetId: self.datasetId,
             tableId: self.tableId,
+            GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request.GetIamPolicyQuery(fields: fields),
             GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request.GetIamPolicy(options: options)
         )
     }
 
-    public func setIamPolicy(policy: Google.Bigquery.Policy, updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) async throws(Google.Bigquery.Failure) -> Google.Bigquery.Policy {
+    public func setIamPolicy(
+        policy: Google.Bigquery.Policy,
+        fields: String? = nil,
+        updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil
+    ) async throws(Google.Bigquery.Failure) -> Google.Bigquery.Policy {
         try await self.contract.projects.datasets.tables.setIamPolicy(
             projectId: self.projectId,
             datasetId: self.datasetId,
             tableId: self.tableId,
+            GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request.SetIamPolicyQuery(fields: fields),
             GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request.SetIamPolicy(policy: policy, updateMask: updateMask)
         )
     }
 
-    public func testIamPermissions(permissions: [String]? = nil) async throws(Google.Bigquery.Failure) -> Google.Bigquery.TestIamPermissionsResponse {
+    public func testIamPermissions(fields: String? = nil, permissions: [String]? = nil) async throws(Google.Bigquery.Failure) -> Google.Bigquery.TestIamPermissionsResponse {
         try await self.contract.projects.datasets.tables.testIamPermissions(
             projectId: self.projectId,
             datasetId: self.datasetId,
             tableId: self.tableId,
+            GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request.TestIamPermissionsQuery(fields: fields),
             GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request.TestIamPermissions(permissions: permissions)
         )
     }

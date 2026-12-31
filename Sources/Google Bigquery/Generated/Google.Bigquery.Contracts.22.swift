@@ -21,7 +21,8 @@ extension Google.Bigquery.Path.Project.Jobs {
         pageToken: String? = nil,
         parentJobId: String? = nil,
         projection: GoogleBigqueryContracts.API.Projects.Jobs.Request.ListQuery.Projection? = nil,
-        stateFilter: [GoogleBigqueryContracts.API.Projects.Jobs.Request.ListQuery.StateFilter]? = nil
+        stateFilter: [GoogleBigqueryContracts.API.Projects.Jobs.Request.ListQuery.StateFilter]? = nil,
+        fields: String? = nil
     ) async throws(Google.Bigquery.Failure) -> Google.Bigquery.JobList {
         try await self.contract.projects.jobs.list(
             projectId: self.projectId,
@@ -33,12 +34,14 @@ extension Google.Bigquery.Path.Project.Jobs {
                 pageToken: pageToken,
                 parentJobId: parentJobId,
                 projection: projection,
-                stateFilter: stateFilter
+                stateFilter: stateFilter,
+                fields: fields
             )
         )
     }
 
     public func create(
+        fields: String? = nil,
         configuration: Google.Bigquery.JobConfiguration? = nil,
         etag: String? = nil,
         id: String? = nil,
@@ -53,6 +56,7 @@ extension Google.Bigquery.Path.Project.Jobs {
     ) async throws(Google.Bigquery.Failure) -> Google.Bigquery.Job {
         try await self.contract.projects.jobs.create(
             projectId: self.projectId,
+            GoogleBigqueryContracts.API.Projects.Jobs.Request.CreateQuery(fields: fields),
             GoogleBigqueryContracts.API.Projects.Jobs.Request.Create(
                 configuration: configuration,
                 etag: etag,

@@ -24,18 +24,21 @@ extension GoogleBigqueryContracts.API.Projects.Datasets {
                 projectId: String,
                 datasetId: String,
                 routineId: String,
+                _ query: GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.GetIamPolicyQuery,
                 _ request: GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.GetIamPolicy
             ) async throws(Google.Bigquery.Failure) -> Google.Bigquery.Policy
             func setIamPolicy(
                 projectId: String,
                 datasetId: String,
                 routineId: String,
+                _ query: GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.SetIamPolicyQuery,
                 _ request: GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.SetIamPolicy
             ) async throws(Google.Bigquery.Failure) -> Google.Bigquery.Policy
             func testIamPermissions(
                 projectId: String,
                 datasetId: String,
                 routineId: String,
+                _ query: GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.TestIamPermissionsQuery,
                 _ request: GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.TestIamPermissions
             ) async throws(Google.Bigquery.Failure) -> Google.Bigquery.TestIamPermissionsResponse
             func get(
@@ -48,6 +51,7 @@ extension GoogleBigqueryContracts.API.Projects.Datasets {
                 projectId: String,
                 datasetId: String,
                 routineId: String,
+                _ query: GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.ReplaceQuery,
                 _ request: GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.Replace
             ) async throws(Google.Bigquery.Failure) -> Google.Bigquery.Routine
             func delete(projectId: String, datasetId: String, routineId: String) async throws(Google.Bigquery.Failure)
@@ -59,6 +63,7 @@ extension GoogleBigqueryContracts.API.Projects.Datasets {
             func create(
                 projectId: String,
                 datasetId: String,
+                _ query: GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.CreateQuery,
                 _ request: GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.Create
             ) async throws(Google.Bigquery.Failure) -> Google.Bigquery.Routine
         }
@@ -91,6 +96,7 @@ extension GoogleBigqueryContracts.API.Projects.Datasets.Routines.Replace: HTTP.O
         \.datasetId
         "routines"
         \.routineId
+        HTTP.Query.form(GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.ReplaceQuery.self)
         HTTP.Body.json(GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.Replace.self)
     }
 }
@@ -118,6 +124,7 @@ extension GoogleBigqueryContracts.API.Projects.Datasets.Routines.GetIamPolicy: H
         \.datasetId
         "routines"
         HTTP.Segment.Value<String>(ending: ":getIamPolicy")
+        HTTP.Query.form(GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.GetIamPolicyQuery.self)
         HTTP.Body.json(GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.GetIamPolicy.self)
     }
 }
@@ -144,6 +151,7 @@ extension GoogleBigqueryContracts.API.Projects.Datasets.Routines.Create: HTTP.Op
         "datasets"
         \.datasetId
         "routines"
+        HTTP.Query.form(GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.CreateQuery.self)
         HTTP.Body.json(GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.Create.self)
     }
 }
@@ -158,6 +166,7 @@ extension GoogleBigqueryContracts.API.Projects.Datasets.Routines.SetIamPolicy: H
         \.datasetId
         "routines"
         HTTP.Segment.Value<String>(ending: ":setIamPolicy")
+        HTTP.Query.form(GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.SetIamPolicyQuery.self)
         HTTP.Body.json(GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.SetIamPolicy.self)
     }
 }
@@ -172,6 +181,7 @@ extension GoogleBigqueryContracts.API.Projects.Datasets.Routines.TestIamPermissi
         \.datasetId
         "routines"
         HTTP.Segment.Value<String>(ending: ":testIamPermissions")
+        HTTP.Query.form(GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.TestIamPermissionsQuery.self)
         HTTP.Body.json(GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request.TestIamPermissions.self)
     }
 }
@@ -185,9 +195,22 @@ extension GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request {
     public struct GetQuery: Hashable, Sendable, Form.Coded {
         @Named("readMask")
         public var readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+        public var fields: String?
 
-        public init(readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+        public init(readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil, fields: String? = nil) {
             self.readMask = readMask
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct ReplaceQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -284,6 +307,17 @@ extension GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request {
 }
 
 extension GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetIamPolicyQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct GetIamPolicy: Hashable, Sendable, JSON.Coded {
         public var options: Google.Bigquery.GetPolicyOptions?
@@ -304,12 +338,25 @@ extension GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request {
         public var pageToken: String?
         @Named("readMask")
         public var readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+        public var fields: String?
 
-        public init(filter: String? = nil, maxResults: UInt32? = nil, pageToken: String? = nil, readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+        public init(filter: String? = nil, maxResults: UInt32? = nil, pageToken: String? = nil, readMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil, fields: String? = nil) {
             self.filter = filter
             self.maxResults = maxResults
             self.pageToken = pageToken
             self.readMask = readMask
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -406,6 +453,17 @@ extension GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request {
 }
 
 extension GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct SetIamPolicyQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct SetIamPolicy: Hashable, Sendable, JSON.Coded {
         public var policy: Google.Bigquery.Policy
@@ -415,6 +473,17 @@ extension GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request {
         public init(policy: Google.Bigquery.Policy, updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
             self.policy = policy
             self.updateMask = updateMask
+        }
+    }
+}
+
+extension GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct TestIamPermissionsQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }

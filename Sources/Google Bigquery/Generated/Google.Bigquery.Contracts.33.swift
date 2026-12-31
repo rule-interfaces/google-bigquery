@@ -14,15 +14,16 @@ extension Google.Bigquery.Path.Project.Dataset {
 }
 
 extension Google.Bigquery.Path.Project.Dataset.Tables {
-    public func list(maxResults: UInt32? = nil, pageToken: String? = nil) async throws(Google.Bigquery.Failure) -> Google.Bigquery.TableList {
+    public func list(maxResults: UInt32? = nil, pageToken: String? = nil, fields: String? = nil) async throws(Google.Bigquery.Failure) -> Google.Bigquery.TableList {
         try await self.contract.projects.datasets.tables.list(
             projectId: self.projectId,
             datasetId: self.datasetId,
-            GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request.ListQuery(maxResults: maxResults, pageToken: pageToken)
+            GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request.ListQuery(maxResults: maxResults, pageToken: pageToken, fields: fields)
         )
     }
 
     public func create(
+        fields: String? = nil,
         biglakeConfiguration: Google.Bigquery.BigLakeConfiguration? = nil,
         cloneDefinition: Google.Bigquery.CloneDefinition? = nil,
         clustering: Google.Bigquery.Clustering? = nil,
@@ -80,6 +81,7 @@ extension Google.Bigquery.Path.Project.Dataset.Tables {
         try await self.contract.projects.datasets.tables.create(
             projectId: self.projectId,
             datasetId: self.datasetId,
+            GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request.CreateQuery(fields: fields),
             GoogleBigqueryContracts.API.Projects.Datasets.Tables.Request.Create(
                 biglakeConfiguration: biglakeConfiguration,
                 cloneDefinition: cloneDefinition,

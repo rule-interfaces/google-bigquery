@@ -158,8 +158,8 @@
         @Test(.timeLimit(.minutes(1)))
         func `Call Project.Jobs.Upload.create of the chain`() async {
             let path = Self.path()
-            Self.record("Google.Bigquery.Path.Project.Jobs.Upload.create(_:)", expected: 17) {
-                do { Benchmark.consume(try await path.project("x").jobs.upload.create(.init([]))) } catch {}
+            Self.record("Google.Bigquery.Path.Project.Jobs.Upload.create(_:_:)", expected: 17) {
+                do { Benchmark.consume(try await path.project("x").jobs.upload.create(.init(), .init([]))) } catch {}
             }
         }
 

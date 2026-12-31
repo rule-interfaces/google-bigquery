@@ -13,15 +13,22 @@ extension Google.Bigquery.Path.Project {
 }
 
 extension Google.Bigquery.Path.Project.Datasets {
-    public func list(all: Bool? = nil, filter: String? = nil, maxResults: UInt32? = nil, pageToken: String? = nil) async throws(Google.Bigquery.Failure) -> Google.Bigquery.DatasetList {
+    public func list(
+        all: Bool? = nil,
+        filter: String? = nil,
+        maxResults: UInt32? = nil,
+        pageToken: String? = nil,
+        fields: String? = nil
+    ) async throws(Google.Bigquery.Failure) -> Google.Bigquery.DatasetList {
         try await self.contract.projects.datasets.list(
             projectId: self.projectId,
-            GoogleBigqueryContracts.API.Projects.Datasets.Request.ListQuery(all: all, filter: filter, maxResults: maxResults, pageToken: pageToken)
+            GoogleBigqueryContracts.API.Projects.Datasets.Request.ListQuery(all: all, filter: filter, maxResults: maxResults, pageToken: pageToken, fields: fields)
         )
     }
 
     public func create(
         accessPolicyVersion: Int32? = nil,
+        fields: String? = nil,
         access: [GoogleBigqueryContracts.API.Projects.Datasets.Request.Create.Access]? = nil,
         catalogSource: String? = nil,
         creationTime: Coder::Coder.Text<Int64>? = nil,
@@ -58,7 +65,7 @@ extension Google.Bigquery.Path.Project.Datasets {
     ) async throws(Google.Bigquery.Failure) -> Google.Bigquery.Dataset {
         try await self.contract.projects.datasets.create(
             projectId: self.projectId,
-            GoogleBigqueryContracts.API.Projects.Datasets.Request.CreateQuery(accessPolicyVersion: accessPolicyVersion),
+            GoogleBigqueryContracts.API.Projects.Datasets.Request.CreateQuery(accessPolicyVersion: accessPolicyVersion, fields: fields),
             GoogleBigqueryContracts.API.Projects.Datasets.Request.Create(
                 access: access,
                 catalogSource: catalogSource,

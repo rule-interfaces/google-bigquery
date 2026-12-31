@@ -61,6 +61,7 @@ extension GoogleBigqueryContracts.API.Projects.Datasets.Tables.Data.Request {
         public var selectedFields: String?
         @Named("startIndex")
         public var startIndex: Coder::Coder.Text<UInt64>?
+        public var fields: String?
 
         public init(
             formatOptionsTimestampOutputFormat: GoogleBigqueryContracts.API.Projects.Datasets.Tables.Data.Request.ListQuery.FormatOptionsTimestampOutputFormat? = nil,
@@ -68,7 +69,8 @@ extension GoogleBigqueryContracts.API.Projects.Datasets.Tables.Data.Request {
             maxResults: UInt32? = nil,
             pageToken: String? = nil,
             selectedFields: String? = nil,
-            startIndex: Coder::Coder.Text<UInt64>? = nil
+            startIndex: Coder::Coder.Text<UInt64>? = nil,
+            fields: String? = nil
         ) {
             self.formatOptionsTimestampOutputFormat = formatOptionsTimestampOutputFormat
             self.formatOptionsUseInt64Timestamp = formatOptionsUseInt64Timestamp
@@ -76,6 +78,7 @@ extension GoogleBigqueryContracts.API.Projects.Datasets.Tables.Data.Request {
             self.pageToken = pageToken
             self.selectedFields = selectedFields
             self.startIndex = startIndex
+            self.fields = fields
         }
     }
 }

@@ -16,11 +16,17 @@ extension GoogleBigqueryContracts.API.Projects.Datasets {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct Models: Models.Interface, Sendable {
         public protocol Interface {
-            func get(projectId: String, datasetId: String, modelId: String) async throws(Google.Bigquery.Failure) -> Google.Bigquery.Model
+            func get(
+                projectId: String,
+                datasetId: String,
+                modelId: String,
+                _ query: GoogleBigqueryContracts.API.Projects.Datasets.Models.Request.GetQuery
+            ) async throws(Google.Bigquery.Failure) -> Google.Bigquery.Model
             func update(
                 projectId: String,
                 datasetId: String,
                 modelId: String,
+                _ query: GoogleBigqueryContracts.API.Projects.Datasets.Models.Request.UpdateQuery,
                 _ request: GoogleBigqueryContracts.API.Projects.Datasets.Models.Request.Update
             ) async throws(Google.Bigquery.Failure) -> Google.Bigquery.Model
             func delete(projectId: String, datasetId: String, modelId: String) async throws(Google.Bigquery.Failure)
@@ -45,6 +51,7 @@ extension GoogleBigqueryContracts.API.Projects.Datasets.Models.Get: HTTP.Operati
         \.datasetId
         "models"
         \.modelId
+        HTTP.Query.form(GoogleBigqueryContracts.API.Projects.Datasets.Models.Request.GetQuery.self)
     }
 }
 
@@ -58,6 +65,7 @@ extension GoogleBigqueryContracts.API.Projects.Datasets.Models.Update: HTTP.Oper
         \.datasetId
         "models"
         \.modelId
+        HTTP.Query.form(GoogleBigqueryContracts.API.Projects.Datasets.Models.Request.UpdateQuery.self)
         HTTP.Body.json(GoogleBigqueryContracts.API.Projects.Datasets.Models.Request.Update.self)
     }
 }
@@ -90,6 +98,28 @@ extension GoogleBigqueryContracts.API.Projects.Datasets.Models.List: HTTP.Operat
 
 extension GoogleBigqueryContracts.API.Projects.Datasets.Models {
     public enum Request {}
+}
+
+extension GoogleBigqueryContracts.API.Projects.Datasets.Models.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleBigqueryContracts.API.Projects.Datasets.Models.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct UpdateQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
 }
 
 extension GoogleBigqueryContracts.API.Projects.Datasets.Models.Request {
@@ -190,10 +220,12 @@ extension GoogleBigqueryContracts.API.Projects.Datasets.Models.Request {
         public var maxResults: UInt32?
         @Named("pageToken")
         public var pageToken: String?
+        public var fields: String?
 
-        public init(maxResults: UInt32? = nil, pageToken: String? = nil) {
+        public init(maxResults: UInt32? = nil, pageToken: String? = nil, fields: String? = nil) {
             self.maxResults = maxResults
             self.pageToken = pageToken
+            self.fields = fields
         }
     }
 }

@@ -15,11 +15,17 @@ extension Google.Bigquery.Path.Project.Dataset {
 }
 
 extension Google.Bigquery.Path.Project.Dataset.Model {
-    public func get() async throws(Google.Bigquery.Failure) -> Google.Bigquery.Model {
-        try await self.contract.projects.datasets.models.get(projectId: self.projectId, datasetId: self.datasetId, modelId: self.modelId)
+    public func get(fields: String? = nil) async throws(Google.Bigquery.Failure) -> Google.Bigquery.Model {
+        try await self.contract.projects.datasets.models.get(
+            projectId: self.projectId,
+            datasetId: self.datasetId,
+            modelId: self.modelId,
+            GoogleBigqueryContracts.API.Projects.Datasets.Models.Request.GetQuery(fields: fields)
+        )
     }
 
     public func update(
+        fields: String? = nil,
         bestTrialId: Coder::Coder.Text<Int64>? = nil,
         creationTime: Coder::Coder.Text<Int64>? = nil,
         defaultTrialId: Coder::Coder.Text<Int64>? = nil,
@@ -46,6 +52,7 @@ extension Google.Bigquery.Path.Project.Dataset.Model {
             projectId: self.projectId,
             datasetId: self.datasetId,
             modelId: self.modelId,
+            GoogleBigqueryContracts.API.Projects.Datasets.Models.Request.UpdateQuery(fields: fields),
             GoogleBigqueryContracts.API.Projects.Datasets.Models.Request.Update(
                 bestTrialId: bestTrialId,
                 creationTime: creationTime,
