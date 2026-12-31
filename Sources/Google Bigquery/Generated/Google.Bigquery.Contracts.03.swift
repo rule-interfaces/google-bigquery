@@ -55,7 +55,7 @@ extension GoogleBigqueryContracts.API.Projects.Jobs.Resumable {
 }
 
 extension GoogleBigqueryContracts.API.Projects.Jobs.Resumable.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var xUploadContentType: String?
         public var xUploadContentLength: Int64?
 
@@ -84,6 +84,7 @@ extension GoogleBigqueryContracts.API.Projects.Jobs.Resumable.Request {
         public var status: Google.Bigquery.JobStatus?
         public var userEmail: String?
 
+        @inline(never)
         public init(
             configuration: Google.Bigquery.JobConfiguration? = nil,
             etag: String? = nil,
@@ -117,7 +118,7 @@ extension GoogleBigqueryContracts.API.Projects.Jobs.Resumable {
 }
 
 extension GoogleBigqueryContracts.API.Projects.Jobs.Resumable.Reply {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var location: String
 
         public init(location: String) {

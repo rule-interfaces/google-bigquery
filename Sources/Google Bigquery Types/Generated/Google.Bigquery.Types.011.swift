@@ -47,6 +47,7 @@ extension Google.Bigquery {
         @Named("walsAlpha")
         public var walsAlpha: Google.Bigquery.DoubleHparamSearchSpace?
 
+        @inline(never)
         public init(
             activationFn: Google.Bigquery.StringHparamSearchSpace? = nil,
             batchSize: Google.Bigquery.IntHparamSearchSpace? = nil,

@@ -15,16 +15,70 @@ extension Google.Bigquery.Path.Project.Jobs {
 
 extension Google.Bigquery.Path.Project.Jobs.Resumable {
     public func create(
-        _ headers: GoogleBigqueryContracts.API.Projects.Jobs.Resumable.Request.CreateHeaders,
-        _ request: GoogleBigqueryContracts.API.Projects.Jobs.Resumable.Request.Create
+        configuration: Google.Bigquery.JobConfiguration? = nil,
+        etag: String? = nil,
+        id: String? = nil,
+        jobCreationReason: Google.Bigquery.JobCreationReason? = nil,
+        jobReference: Google.Bigquery.JobReference? = nil,
+        kind: String? = nil,
+        principalSubject: String? = nil,
+        selfLink: String? = nil,
+        statistics: Google.Bigquery.JobStatistics? = nil,
+        status: Google.Bigquery.JobStatus? = nil,
+        userEmail: String? = nil,
+        xUploadContentType: String? = nil,
+        xUploadContentLength: Int64? = nil
     ) async throws(Google.Bigquery.Failure) {
-        _ = try await self.contract.projects.jobs.resumable.create(projectId: self.projectId, headers, request)
+        _ = try await self.contract.projects.jobs.resumable.create(
+            projectId: self.projectId,
+            GoogleBigqueryContracts.API.Projects.Jobs.Resumable.Request.CreateHeaders(xUploadContentType: xUploadContentType, xUploadContentLength: xUploadContentLength),
+            GoogleBigqueryContracts.API.Projects.Jobs.Resumable.Request.Create(
+                configuration: configuration,
+                etag: etag,
+                id: id,
+                jobCreationReason: jobCreationReason,
+                jobReference: jobReference,
+                kind: kind,
+                principalSubject: principalSubject,
+                selfLink: selfLink,
+                statistics: statistics,
+                status: status,
+                userEmail: userEmail
+            )
+        )
     }
 
     public func createReply(
-        _ headers: GoogleBigqueryContracts.API.Projects.Jobs.Resumable.Request.CreateHeaders,
-        _ request: GoogleBigqueryContracts.API.Projects.Jobs.Resumable.Request.Create
+        configuration: Google.Bigquery.JobConfiguration? = nil,
+        etag: String? = nil,
+        id: String? = nil,
+        jobCreationReason: Google.Bigquery.JobCreationReason? = nil,
+        jobReference: Google.Bigquery.JobReference? = nil,
+        kind: String? = nil,
+        principalSubject: String? = nil,
+        selfLink: String? = nil,
+        statistics: Google.Bigquery.JobStatistics? = nil,
+        status: Google.Bigquery.JobStatus? = nil,
+        userEmail: String? = nil,
+        xUploadContentType: String? = nil,
+        xUploadContentLength: Int64? = nil
     ) async throws(Google.Bigquery.Failure) -> HTTP.Reply.Message<GoogleBigqueryContracts.API.Projects.Jobs.Resumable.Reply.CreateHeaders, HTTP.Reply.Nothing> {
-        try await self.contract.projects.jobs.resumable.create(projectId: self.projectId, headers, request)
+        try await self.contract.projects.jobs.resumable.create(
+            projectId: self.projectId,
+            GoogleBigqueryContracts.API.Projects.Jobs.Resumable.Request.CreateHeaders(xUploadContentType: xUploadContentType, xUploadContentLength: xUploadContentLength),
+            GoogleBigqueryContracts.API.Projects.Jobs.Resumable.Request.Create(
+                configuration: configuration,
+                etag: etag,
+                id: id,
+                jobCreationReason: jobCreationReason,
+                jobReference: jobReference,
+                kind: kind,
+                principalSubject: principalSubject,
+                selfLink: selfLink,
+                statistics: statistics,
+                status: status,
+                userEmail: userEmail
+            )
+        )
     }
 }

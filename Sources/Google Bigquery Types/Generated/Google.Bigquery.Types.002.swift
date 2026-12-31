@@ -21,6 +21,7 @@ extension Google.Bigquery {
         public var query: Google.Bigquery.JobConfigurationQuery?
         public var reservation: String?
 
+        @inline(never)
         public init(
             copy: Google.Bigquery.JobConfigurationTableCopy? = nil,
             dryRun: Bool? = nil,

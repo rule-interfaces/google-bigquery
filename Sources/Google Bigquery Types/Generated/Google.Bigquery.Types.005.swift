@@ -51,6 +51,7 @@ extension Google.Bigquery {
         @Named("transactionInfo")
         public var transactionInfo: Google.Bigquery.TransactionInfo?
 
+        @inline(never)
         public init(
             completionRatio: Double? = nil,
             copy: Google.Bigquery.JobStatistics5? = nil,

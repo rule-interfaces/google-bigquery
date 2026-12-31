@@ -1,3 +1,4 @@
+public import Coder
 public import Google_Bigquery_Types
 
 extension Google.Bigquery.Path.Project {
@@ -20,9 +21,79 @@ extension Google.Bigquery.Path.Project.Datasets {
     }
 
     public func create(
-        _ query: GoogleBigqueryContracts.API.Projects.Datasets.Request.CreateQuery,
-        _ request: GoogleBigqueryContracts.API.Projects.Datasets.Request.Create
+        accessPolicyVersion: Int32? = nil,
+        access: [GoogleBigqueryContracts.API.Projects.Datasets.Request.Create.Access]? = nil,
+        catalogSource: String? = nil,
+        creationTime: Coder::Coder.Text<Int64>? = nil,
+        datasetReference: Google.Bigquery.DatasetReference? = nil,
+        defaultCollation: String? = nil,
+        defaultEncryptionConfiguration: Google.Bigquery.EncryptionConfiguration? = nil,
+        defaultPartitionExpirationMs: Coder::Coder.Text<Int64>? = nil,
+        defaultRoundingMode: GoogleBigqueryContracts.API.Projects.Datasets.Request.Create.DefaultRoundingMode? = nil,
+        defaultTableExpirationMs: Coder::Coder.Text<Int64>? = nil,
+        description: String? = nil,
+        etag: String? = nil,
+        externalCatalogDatasetOptions: Google.Bigquery.ExternalCatalogDatasetOptions? = nil,
+        externalDatasetReference: Google.Bigquery.ExternalDatasetReference? = nil,
+        failoverReservationId: String? = nil,
+        friendlyName: String? = nil,
+        id: String? = nil,
+        isCaseInsensitive: Bool? = nil,
+        kind: String? = nil,
+        labels: [String: String]? = nil,
+        lastModifiedTime: Coder::Coder.Text<Int64>? = nil,
+        linkedDatasetMetadata: Google.Bigquery.LinkedDatasetMetadata? = nil,
+        linkedDatasetSource: Google.Bigquery.LinkedDatasetSource? = nil,
+        location: String? = nil,
+        maxTimeTravelHours: Coder::Coder.Text<Int64>? = nil,
+        replicas: [Google.Bigquery.Replica]? = nil,
+        resourceTags: [String: String]? = nil,
+        restrictions: Google.Bigquery.RestrictionConfig? = nil,
+        satisfiesPzi: Bool? = nil,
+        satisfiesPzs: Bool? = nil,
+        selfLink: String? = nil,
+        storageBillingModel: GoogleBigqueryContracts.API.Projects.Datasets.Request.Create.StorageBillingModel? = nil,
+        tags: [GoogleBigqueryContracts.API.Projects.Datasets.Request.Create.Tags]? = nil,
+        type: String? = nil
     ) async throws(Google.Bigquery.Failure) -> Google.Bigquery.Dataset {
-        try await self.contract.projects.datasets.create(projectId: self.projectId, query, request)
+        try await self.contract.projects.datasets.create(
+            projectId: self.projectId,
+            GoogleBigqueryContracts.API.Projects.Datasets.Request.CreateQuery(accessPolicyVersion: accessPolicyVersion),
+            GoogleBigqueryContracts.API.Projects.Datasets.Request.Create(
+                access: access,
+                catalogSource: catalogSource,
+                creationTime: creationTime,
+                datasetReference: datasetReference,
+                defaultCollation: defaultCollation,
+                defaultEncryptionConfiguration: defaultEncryptionConfiguration,
+                defaultPartitionExpirationMs: defaultPartitionExpirationMs,
+                defaultRoundingMode: defaultRoundingMode,
+                defaultTableExpirationMs: defaultTableExpirationMs,
+                description: description,
+                etag: etag,
+                externalCatalogDatasetOptions: externalCatalogDatasetOptions,
+                externalDatasetReference: externalDatasetReference,
+                failoverReservationId: failoverReservationId,
+                friendlyName: friendlyName,
+                id: id,
+                isCaseInsensitive: isCaseInsensitive,
+                kind: kind,
+                labels: labels,
+                lastModifiedTime: lastModifiedTime,
+                linkedDatasetMetadata: linkedDatasetMetadata,
+                linkedDatasetSource: linkedDatasetSource,
+                location: location,
+                maxTimeTravelHours: maxTimeTravelHours,
+                replicas: replicas,
+                resourceTags: resourceTags,
+                restrictions: restrictions,
+                satisfiesPzi: satisfiesPzi,
+                satisfiesPzs: satisfiesPzs,
+                selfLink: selfLink,
+                storageBillingModel: storageBillingModel,
+                tags: tags,
+                type: type
+            )
+        )
     }
 }

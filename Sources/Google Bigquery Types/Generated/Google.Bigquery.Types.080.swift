@@ -91,6 +91,7 @@ extension Google.Bigquery {
         @Named("writeDisposition")
         public var writeDisposition: String?
 
+        @inline(never)
         public init(
             allowJaggedRows: Bool? = nil,
             allowQuotedNewlines: Bool? = nil,

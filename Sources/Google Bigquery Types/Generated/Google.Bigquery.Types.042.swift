@@ -57,6 +57,7 @@ extension Google.Bigquery {
         @Named("timestampTargetPrecision")
         public var timestampTargetPrecision: [Int32]?
 
+        @inline(never)
         public init(
             autodetect: Bool? = nil,
             avroOptions: Google.Bigquery.AvroOptions? = nil,

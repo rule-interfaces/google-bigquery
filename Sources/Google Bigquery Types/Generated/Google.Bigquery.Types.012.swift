@@ -25,6 +25,7 @@ extension Google.Bigquery {
         @Named("trialId")
         public var trialId: Coder::Coder.Text<Int64>?
 
+        @inline(never)
         public init(
             endTimeMs: Coder::Coder.Text<Int64>? = nil,
             errorMessage: String? = nil,

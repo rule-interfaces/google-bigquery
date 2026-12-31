@@ -165,6 +165,7 @@ extension GoogleBigqueryContracts.API.Projects.Jobs.Request {
         public var status: Google.Bigquery.JobStatus?
         public var userEmail: String?
 
+        @inline(never)
         public init(
             configuration: Google.Bigquery.JobConfiguration? = nil,
             etag: String? = nil,

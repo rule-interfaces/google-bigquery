@@ -109,6 +109,7 @@ extension Google.Bigquery {
         @Named("vectorSearchStatistics")
         public var vectorSearchStatistics: Google.Bigquery.VectorSearchStatistics?
 
+        @inline(never)
         public init(
             biEngineStatistics: Google.Bigquery.BiEngineStatistics? = nil,
             billingTier: Int32? = nil,

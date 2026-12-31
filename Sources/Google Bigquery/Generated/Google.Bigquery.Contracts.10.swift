@@ -232,6 +232,7 @@ extension GoogleBigqueryContracts.API.Projects.Datasets.Request {
         public var tags: [GoogleBigqueryContracts.API.Projects.Datasets.Request.Replace.Tags]?
         public var type: String?
 
+        @inline(never)
         public init(
             access: [GoogleBigqueryContracts.API.Projects.Datasets.Request.Replace.Access]? = nil,
             catalogSource: String? = nil,
@@ -378,6 +379,7 @@ extension GoogleBigqueryContracts.API.Projects.Datasets.Request {
         public var tags: [GoogleBigqueryContracts.API.Projects.Datasets.Request.Update.Tags]?
         public var type: String?
 
+        @inline(never)
         public init(
             access: [GoogleBigqueryContracts.API.Projects.Datasets.Request.Update.Access]? = nil,
             catalogSource: String? = nil,
@@ -552,6 +554,7 @@ extension GoogleBigqueryContracts.API.Projects.Datasets.Request {
         public var tags: [GoogleBigqueryContracts.API.Projects.Datasets.Request.Create.Tags]?
         public var type: String?
 
+        @inline(never)
         public init(
             access: [GoogleBigqueryContracts.API.Projects.Datasets.Request.Create.Access]? = nil,
             catalogSource: String? = nil,

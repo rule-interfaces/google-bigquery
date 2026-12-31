@@ -45,6 +45,7 @@ extension Google.Bigquery {
         @Named("strictMode")
         public var strictMode: Bool?
 
+        @inline(never)
         public init(
             arguments: [Google.Bigquery.Argument]? = nil,
             buildStatus: Google.Bigquery.RoutineBuildStatus? = nil,

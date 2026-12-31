@@ -62,6 +62,7 @@ extension Google.Bigquery {
         public var tags: [Google.Bigquery.Dataset.Tags]?
         public var type: String?
 
+        @inline(never)
         public init(
             access: [Google.Bigquery.Dataset.Access]? = nil,
             catalogSource: String? = nil,

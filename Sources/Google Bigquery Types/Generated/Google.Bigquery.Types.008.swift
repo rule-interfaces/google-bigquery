@@ -38,6 +38,7 @@ extension Google.Bigquery.JobList {
         public var status: Google.Bigquery.JobStatus?
         public var userEmail: String?
 
+        @inline(never)
         public init(
             configuration: Google.Bigquery.JobConfiguration? = nil,
             errorResult: Google.Bigquery.ErrorProto? = nil,

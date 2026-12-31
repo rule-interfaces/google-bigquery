@@ -234,6 +234,7 @@ extension GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request {
         @Named("strictMode")
         public var strictMode: Bool?
 
+        @inline(never)
         public init(
             arguments: [Google.Bigquery.Argument]? = nil,
             buildStatus: Google.Bigquery.RoutineBuildStatus? = nil,
@@ -355,6 +356,7 @@ extension GoogleBigqueryContracts.API.Projects.Datasets.Routines.Request {
         @Named("strictMode")
         public var strictMode: Bool?
 
+        @inline(never)
         public init(
             arguments: [Google.Bigquery.Argument]? = nil,
             buildStatus: Google.Bigquery.RoutineBuildStatus? = nil,

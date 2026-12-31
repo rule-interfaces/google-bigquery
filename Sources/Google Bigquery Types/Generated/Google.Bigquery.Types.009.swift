@@ -45,6 +45,7 @@ extension Google.Bigquery {
         @Named("transformColumns")
         public var transformColumns: [Google.Bigquery.TransformColumn]?
 
+        @inline(never)
         public init(
             bestTrialId: Coder::Coder.Text<Int64>? = nil,
             creationTime: Coder::Coder.Text<Int64>? = nil,

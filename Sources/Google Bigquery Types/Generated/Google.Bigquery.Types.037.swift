@@ -100,6 +100,7 @@ extension Google.Bigquery {
         public var type: String?
         public var view: Google.Bigquery.ViewDefinition?
 
+        @inline(never)
         public init(
             biglakeConfiguration: Google.Bigquery.BigLakeConfiguration? = nil,
             cloneDefinition: Google.Bigquery.CloneDefinition? = nil,

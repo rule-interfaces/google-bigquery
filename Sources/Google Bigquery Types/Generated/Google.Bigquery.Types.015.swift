@@ -28,6 +28,7 @@ extension Google.Bigquery {
         @Named("vertexAiModelVersion")
         public var vertexAiModelVersion: String?
 
+        @inline(never)
         public init(
             classLevelGlobalExplanations: [Google.Bigquery.GlobalExplanation]? = nil,
             dataSplitResult: Google.Bigquery.DataSplitResult? = nil,

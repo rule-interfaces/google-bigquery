@@ -207,6 +207,7 @@ extension Google.Bigquery {
         @Named("xgboostVersion")
         public var xgboostVersion: String?
 
+        @inline(never)
         public init(
             activationFn: String? = nil,
             adjustStepChanges: Bool? = nil,
