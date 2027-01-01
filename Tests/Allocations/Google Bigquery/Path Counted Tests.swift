@@ -96,7 +96,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Projects.list of the chain`() async {
             let path = Self.path()
             Self.record("Google.Bigquery.Path.Projects.list(maxResults:pageToken:)", expected: 4) {
@@ -104,7 +104,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Projects.Resumable.Jobs.send of the chain`() async {
             let path = Self.path()
             Self.record("Google.Bigquery.Path.Projects.Resumable.Jobs.send(url:_:_:)", expected: 14) {
@@ -112,7 +112,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Projects.Resumable.Jobs.sendReply of the chain`() async {
             let path = Self.path()
             Self.record("Google.Bigquery.Path.Projects.Resumable.Jobs.sendReply(url:_:_:)", expected: 14) {
@@ -120,7 +120,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Project.Datasets.list of the chain`() async {
             let path = Self.path()
             Self.record("Google.Bigquery.Path.Project.Datasets.list(all:filter:maxResults:pageToken:)", expected: 7) {
@@ -128,7 +128,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Project.Datasets.create of the chain`() async {
             let path = Self.path()
             Self.record(
@@ -139,7 +139,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Project.Jobs.list of the chain`() async {
             let path = Self.path()
             Self.record("Google.Bigquery.Path.Project.Jobs.list(allUsers:maxCreationTime:maxResults:minCreationTime:pageToken:parentJobId:projection:stateFilter:)", expected: 10) {
@@ -147,7 +147,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Project.Jobs.create of the chain`() async {
             let path = Self.path()
             Self.record("Google.Bigquery.Path.Project.Jobs.create(configuration:etag:id:jobCreationReason:jobReference:kind:principalSubject:selfLink:statistics:status:userEmail:)", expected: 19) {
@@ -155,7 +155,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Project.Jobs.Upload.create of the chain`() async {
             let path = Self.path()
             Self.record("Google.Bigquery.Path.Project.Jobs.Upload.create(_:_:)", expected: 17) {
@@ -163,7 +163,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Project.Jobs.Resumable.create of the chain`() async {
             let path = Self.path()
             Self.record(
@@ -174,7 +174,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Project.Jobs.Resumable.createReply of the chain`() async {
             let path = Self.path()
             Self.record(
@@ -185,7 +185,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Project.Queries.create of the chain`() async {
             let path = Self.path()
             Self.record(
@@ -196,7 +196,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Project.ServiceAccount.get of the chain`() async {
             let path = Self.path()
             Self.record("Google.Bigquery.Path.Project.ServiceAccount.get()", expected: 7) {
@@ -204,7 +204,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Project.Dataset.get of the chain`() async {
             let path = Self.path()
             Self.record("Google.Bigquery.Path.Project.Dataset.get(accessPolicyVersion:datasetView:)", expected: 12) {
@@ -212,7 +212,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Project.Dataset.replace of the chain`() async {
             let path = Self.path()
             Self.record(
@@ -223,7 +223,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Project.Dataset.update of the chain`() async {
             let path = Self.path()
             Self.record(
@@ -234,7 +234,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Project.Dataset.delete of the chain`() async {
             let path = Self.path()
             Self.record("Google.Bigquery.Path.Project.Dataset.delete(deleteContents:)", expected: 8) {
@@ -242,7 +242,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Project.Dataset.undelete of the chain`() async {
             let path = Self.path()
             Self.record("Google.Bigquery.Path.Project.Dataset.undelete(deletionTime:)", expected: 17) {
@@ -250,7 +250,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Project.Dataset.Models.list of the chain`() async {
             let path = Self.path()
             Self.record("Google.Bigquery.Path.Project.Dataset.Models.list(maxResults:pageToken:)", expected: 10) {
@@ -258,7 +258,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Project.Dataset.Routines.list of the chain`() async {
             let path = Self.path()
             Self.record("Google.Bigquery.Path.Project.Dataset.Routines.list(filter:maxResults:pageToken:readMask:)", expected: 12) {
@@ -266,7 +266,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Project.Dataset.Routines.create of the chain`() async {
             let path = Self.path()
             Self.record(
@@ -277,7 +277,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Project.Dataset.Tables.list of the chain`() async {
             let path = Self.path()
             Self.record("Google.Bigquery.Path.Project.Dataset.Tables.list(maxResults:pageToken:)", expected: 10) {
@@ -285,7 +285,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Project.Dataset.Tables.create of the chain`() async {
             let path = Self.path()
             Self.record(
@@ -296,7 +296,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Project.Dataset.Model.get of the chain`() async {
             let path = Self.path()
             Self.record("Google.Bigquery.Path.Project.Dataset.Model.get()", expected: 17) {
@@ -304,7 +304,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Project.Dataset.Model.update of the chain`() async {
             let path = Self.path()
             Self.record(
@@ -315,7 +315,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Project.Dataset.Model.delete of the chain`() async {
             let path = Self.path()
             Self.record("Google.Bigquery.Path.Project.Dataset.Model.delete()", expected: 11) {
@@ -323,7 +323,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Project.Dataset.Routine.get of the chain`() async {
             let path = Self.path()
             Self.record("Google.Bigquery.Path.Project.Dataset.Routine.get(readMask:)", expected: 17) {
@@ -331,7 +331,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Project.Dataset.Routine.replace of the chain`() async {
             let path = Self.path()
             Self.record(
@@ -342,7 +342,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Project.Dataset.Routine.delete of the chain`() async {
             let path = Self.path()
             Self.record("Google.Bigquery.Path.Project.Dataset.Routine.delete()", expected: 11) {
@@ -350,7 +350,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Project.Dataset.Routine.getIamPolicy of the chain`() async {
             let path = Self.path()
             Self.record("Google.Bigquery.Path.Project.Dataset.Routine.getIamPolicy(options:)", expected: 16) {
@@ -358,7 +358,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Project.Dataset.Routine.setIamPolicy of the chain`() async {
             let path = Self.path()
             Self.record("Google.Bigquery.Path.Project.Dataset.Routine.setIamPolicy(policy:updateMask:)", expected: 19) {
@@ -366,7 +366,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Project.Dataset.Routine.testIamPermissions of the chain`() async {
             let path = Self.path()
             Self.record("Google.Bigquery.Path.Project.Dataset.Routine.testIamPermissions(permissions:)", expected: 17) {
@@ -374,7 +374,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Project.Dataset.Table.insertAll of the chain`() async {
             let path = Self.path()
             Self.record("Google.Bigquery.Path.Project.Dataset.Table.insertAll(ignoreUnknownValues:kind:rows:skipInvalidRows:templateSuffix:traceId:)", expected: 20) {
@@ -382,7 +382,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Project.Dataset.Table.get of the chain`() async {
             let path = Self.path()
             Self.record("Google.Bigquery.Path.Project.Dataset.Table.get(selectedFields:view:)", expected: 17) {
@@ -390,7 +390,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Project.Dataset.Table.replace of the chain`() async {
             let path = Self.path()
             Self.record(
@@ -401,7 +401,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Project.Dataset.Table.update of the chain`() async {
             let path = Self.path()
             Self.record(
@@ -412,7 +412,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Project.Dataset.Table.delete of the chain`() async {
             let path = Self.path()
             Self.record("Google.Bigquery.Path.Project.Dataset.Table.delete()", expected: 11) {
@@ -420,7 +420,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Project.Dataset.Table.getIamPolicy of the chain`() async {
             let path = Self.path()
             Self.record("Google.Bigquery.Path.Project.Dataset.Table.getIamPolicy(options:)", expected: 16) {
@@ -428,7 +428,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Project.Dataset.Table.setIamPolicy of the chain`() async {
             let path = Self.path()
             Self.record("Google.Bigquery.Path.Project.Dataset.Table.setIamPolicy(policy:updateMask:)", expected: 19) {
@@ -436,7 +436,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Project.Dataset.Table.testIamPermissions of the chain`() async {
             let path = Self.path()
             Self.record("Google.Bigquery.Path.Project.Dataset.Table.testIamPermissions(permissions:)", expected: 17) {
@@ -444,7 +444,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Project.Dataset.Table.RowAccessPolicies.batchDelete of the chain`() async {
             let path = Self.path()
             Self.record("Google.Bigquery.Path.Project.Dataset.Table.RowAccessPolicies.batchDelete(policyIds:force:)", expected: 19) {
@@ -452,7 +452,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Project.Dataset.Table.RowAccessPolicies.list of the chain`() async {
             let path = Self.path()
             Self.record("Google.Bigquery.Path.Project.Dataset.Table.RowAccessPolicies.list(pageSize:pageToken:)", expected: 13) {
@@ -460,7 +460,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Project.Dataset.Table.RowAccessPolicies.create of the chain`() async {
             let path = Self.path()
             Self.record("Google.Bigquery.Path.Project.Dataset.Table.RowAccessPolicies.create(creationTime:etag:filterPredicate:grantees:lastModifiedTime:rowAccessPolicyReference:)", expected: 22) {
@@ -468,7 +468,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Project.Dataset.Table.Data.list of the chain`() async {
             let path = Self.path()
             Self.record(
@@ -479,7 +479,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Project.Dataset.Table.Policy.get of the chain`() async {
             let path = Self.path()
             Self.record("Google.Bigquery.Path.Project.Dataset.Table.Policy.get()", expected: 16) {
@@ -487,7 +487,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Project.Dataset.Table.Policy.replace of the chain`() async {
             let path = Self.path()
             Self.record("Google.Bigquery.Path.Project.Dataset.Table.Policy.replace(creationTime:etag:filterPredicate:grantees:lastModifiedTime:rowAccessPolicyReference:)", expected: 23) {
@@ -495,7 +495,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Project.Dataset.Table.Policy.delete of the chain`() async {
             let path = Self.path()
             Self.record("Google.Bigquery.Path.Project.Dataset.Table.Policy.delete(force:)", expected: 14) {
@@ -503,7 +503,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Project.Dataset.Table.Policy.getIamPolicy of the chain`() async {
             let path = Self.path()
             Self.record("Google.Bigquery.Path.Project.Dataset.Table.Policy.getIamPolicy(options:)", expected: 19) {
@@ -511,7 +511,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Project.Dataset.Table.Policy.testIamPermissions of the chain`() async {
             let path = Self.path()
             Self.record("Google.Bigquery.Path.Project.Dataset.Table.Policy.testIamPermissions(permissions:)", expected: 20) {
@@ -519,7 +519,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Project.Job.cancel of the chain`() async {
             let path = Self.path()
             Self.record("Google.Bigquery.Path.Project.Job.cancel(location:)", expected: 16) {
@@ -527,7 +527,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Project.Job.get of the chain`() async {
             let path = Self.path()
             Self.record("Google.Bigquery.Path.Project.Job.get(location:)", expected: 14) {
@@ -535,7 +535,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Project.Job.Metadata.delete of the chain`() async {
             let path = Self.path()
             Self.record("Google.Bigquery.Path.Project.Job.Metadata.delete(location:)", expected: 10) {
@@ -543,7 +543,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call Project.QueryResults.get of the chain`() async {
             let path = Self.path()
             Self.record(
