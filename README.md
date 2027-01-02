@@ -43,6 +43,10 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 
 `.product(name: "Tagged", package: "swift-tagged", moduleAliases: ["Tagged": "PointFreeTagged"])`
 
+## Start
+
+`swift run --traits Generator "Google Bigquery Generator" generate` writes the files again, and `coverage` in its place lists what is missing.
+
 ## Products
 
 - `Google Bigquery` (library)
@@ -171,5 +175,3 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 This package is independent of Google: it is not made, checked or endorsed by the company.
 
 The files in the `Generated` folders are written by [rule-codes/openapi](https://github.com/rule-codes/openapi) from `Tests/Fixtures/openapi.json`, which [rule-codes/google-discovery](https://github.com/rule-codes/google-discovery) makes from Google's own description of the API. That description, `Tests/Fixtures/discovery.json`, is [`discoveries/bigquery.v2.json`](https://github.com/googleapis/discovery-artifact-manager/blob/master/discoveries/bigquery.v2.json) of googleapis/discovery-artifact-manager, unchanged. It keeps its own licence, Apache 2.0 (`Tests/Fixtures/LICENSE`); the AGPL and the commercial licence cover only what we add.
-
-`swift run --traits Generator "Google Bigquery Generator" generate` writes the files again, and `coverage` in its place lists what is missing.
