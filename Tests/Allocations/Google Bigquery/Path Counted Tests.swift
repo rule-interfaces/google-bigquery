@@ -11,7 +11,7 @@
 
     extension Allocations {
         static func path() -> Google.Bigquery.Path {
-            let content = "{}".utf8.map(Byte.init(bitPattern:))
+            let content = [Byte](utf8: "{}")
             let api = Google.Bigquery.API(sending: { (_: HTTP.Router.Request) async throws(Never) -> HTTP.Router.Response in
                 HTTP.Router.Response(status: .ok, headers: [], content: content)
             })

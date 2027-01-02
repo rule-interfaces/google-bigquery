@@ -22,7 +22,7 @@
         ) throws -> HTTP.Client {
             let network = HTTP.Client.answered { request in
                 asked(request)
-                return HTTP.Router.Response(status: .ok, headers: [], content: body.utf8.map(Byte.init(bitPattern:)))
+                return HTTP.Router.Response(status: .ok, headers: [], content: [Byte](utf8: body))
             }
             let access = try IETF.RFC.`6750`.Bearer(token: "invented")
             guard let origin else { return try Google.Bigquery.client(access: access, over: network) }
@@ -53,7 +53,7 @@
             #expect(request.headers[.authorization].map(\.text) == ["Bearer invented"])
             #expect(request.headers[.contentType].map(\.text) == ["application/json"])
             #expect(
-                String(decoding: (request.content ?? []).map(\.bitPattern), as: UTF8.self)
+                String(decoding: request.content ?? [], as: UTF8.self)
                     == #"{"query":"SELECT 1","useLegacySql":false}"#
             )
         }
@@ -71,7 +71,7 @@
                 if count == 1 {
                     return HTTP.Router.Response(status: .ok, headers: [.init(name: .location, value: .init(unchecked: session))], content: [])
                 }
-                return HTTP.Router.Response(status: .ok, headers: [], content: #"{"id":"p:US.job_1"}"#.utf8.map(Byte.init(bitPattern:)))
+                return HTTP.Router.Response(status: .ok, headers: [], content: [Byte](utf8: #"{"id":"p:US.job_1"}"#))
             }
             let client = try Google.Bigquery.client(access: IETF.RFC.`6750`.Bearer(token: "invented"), over: network)
             let bigquery = Google.Bigquery.Path(Google.Bigquery.API(over: client))
@@ -100,7 +100,7 @@
                 requests.first?.target.reference == "https://bigquery.googleapis.com/resumable/upload/bigquery/v2/projects/p/jobs?uploadType=resumable"
             )
             #expect(requests.first?.headers[.authorization].map(\.text) == ["Bearer invented"])
-            let settings = String(decoding: (requests.first?.content ?? []).map(\.bitPattern), as: UTF8.self)
+            let settings = String(decoding: requests.first?.content ?? [], as: UTF8.self)
             #expect(settings.contains(#""destinationTable":{"datasetId":"d","projectId":"p","tableId":"t"}"#))
             #expect(requests.last?.target.reference == session)
             #expect(requests.last?.headers[.contentType].map(\.text) == ["application/octet-stream"])
@@ -132,7 +132,7 @@
             #expect(request.target.reference == "https://bigquery.googleapis.com/upload/bigquery/v2/projects/p/jobs?uploadType=multipart")
             #expect(request.headers[.contentType].map(\.text) == ["multipart/related; boundary=related-boundary"])
             #expect(
-                String(decoding: (request.content ?? []).map(\.bitPattern), as: UTF8.self)
+                String(decoding: request.content ?? [], as: UTF8.self)
                     == "--related-boundary\r\nContent-Type: application/json\r\n\r\n"
                     + #"{"configuration":{"load":{"destinationTable":{"datasetId":"d","projectId":"p","tableId":"t"},"sourceFormat":"CSV"}}}"#
                     + "\r\n--related-boundary\r\nContent-Type: application/octet-stream\r\n\r\na,1\nb,2\n\r\n--related-boundary--\r\n"
