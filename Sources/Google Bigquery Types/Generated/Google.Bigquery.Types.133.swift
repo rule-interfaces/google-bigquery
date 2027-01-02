@@ -1,5 +1,7 @@
 public import Coder
 import Coder_Macros
+public import Google_Protocol_Buffers
+import Google_Protocol_Buffers_JSON
 public import JSON
 public import JSON_Macros
 
@@ -17,7 +19,7 @@ extension Google.Bigquery {
         @Named("pendingUnits")
         public var pendingUnits: Coder::Coder.Text<Int64>?
         @Named("shuffleRamUsageRatio")
-        public var shuffleRamUsageRatio: Double?
+        public var shuffleRamUsageRatio: Google.ProtocolBuffers.Floating?
         @Named("totalSlotMs")
         public var totalSlotMs: Coder::Coder.Text<Int64>?
 
@@ -27,7 +29,7 @@ extension Google.Bigquery {
             elapsedMs: Coder::Coder.Text<Int64>? = nil,
             estimatedRunnableUnits: Coder::Coder.Text<Int64>? = nil,
             pendingUnits: Coder::Coder.Text<Int64>? = nil,
-            shuffleRamUsageRatio: Double? = nil,
+            shuffleRamUsageRatio: Google.ProtocolBuffers.Floating? = nil,
             totalSlotMs: Coder::Coder.Text<Int64>? = nil
         ) {
             self.activeUnits = activeUnits

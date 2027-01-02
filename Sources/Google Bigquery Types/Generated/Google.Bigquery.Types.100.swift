@@ -1,5 +1,7 @@
 public import Coder
 import Coder_Macros
+public import Google_Protocol_Buffers
+import Google_Protocol_Buffers_JSON
 public import JSON
 public import JSON_Macros
 
@@ -13,24 +15,24 @@ extension Google.Bigquery {
         @Named("durationMs")
         public var durationMs: Coder::Coder.Text<Int64>?
         @Named("evalLoss")
-        public var evalLoss: Double?
+        public var evalLoss: Google.ProtocolBuffers.Floating?
         public var index: Int32?
         @Named("learnRate")
-        public var learnRate: Double?
+        public var learnRate: Google.ProtocolBuffers.Floating?
         @Named("principalComponentInfos")
         public var principalComponentInfos: [Google.Bigquery.PrincipalComponentInfo]?
         @Named("trainingLoss")
-        public var trainingLoss: Double?
+        public var trainingLoss: Google.ProtocolBuffers.Floating?
 
         public init(
             arimaResult: Google.Bigquery.ArimaResult? = nil,
             clusterInfos: [Google.Bigquery.ClusterInfo]? = nil,
             durationMs: Coder::Coder.Text<Int64>? = nil,
-            evalLoss: Double? = nil,
+            evalLoss: Google.ProtocolBuffers.Floating? = nil,
             index: Int32? = nil,
-            learnRate: Double? = nil,
+            learnRate: Google.ProtocolBuffers.Floating? = nil,
             principalComponentInfos: [Google.Bigquery.PrincipalComponentInfo]? = nil,
-            trainingLoss: Double? = nil
+            trainingLoss: Google.ProtocolBuffers.Floating? = nil
         ) {
             self.arimaResult = arimaResult
             self.clusterInfos = clusterInfos

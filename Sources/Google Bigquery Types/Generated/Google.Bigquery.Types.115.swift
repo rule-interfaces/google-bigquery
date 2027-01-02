@@ -1,5 +1,7 @@
 public import Coder
 import Coder_Macros
+public import Google_Protocol_Buffers
+import Google_Protocol_Buffers_JSON
 public import IETF_RFC_3339
 public import JSON
 import JSON_IETF_RFC_3339
@@ -36,31 +38,31 @@ extension Google.Bigquery.BqmlTrainingRun {
         @Named("earlyStop")
         public var earlyStop: Bool?
         @Named("l1Reg")
-        public var l1Reg: Double?
+        public var l1Reg: Google.ProtocolBuffers.Floating?
         @Named("l2Reg")
-        public var l2Reg: Double?
+        public var l2Reg: Google.ProtocolBuffers.Floating?
         @Named("learnRate")
-        public var learnRate: Double?
+        public var learnRate: Google.ProtocolBuffers.Floating?
         @Named("learnRateStrategy")
         public var learnRateStrategy: String?
         @Named("lineSearchInitLearnRate")
-        public var lineSearchInitLearnRate: Double?
+        public var lineSearchInitLearnRate: Google.ProtocolBuffers.Floating?
         @Named("maxIteration")
         public var maxIteration: Coder::Coder.Text<Int64>?
         @Named("minRelProgress")
-        public var minRelProgress: Double?
+        public var minRelProgress: Google.ProtocolBuffers.Floating?
         @Named("warmStart")
         public var warmStart: Bool?
 
         public init(
             earlyStop: Bool? = nil,
-            l1Reg: Double? = nil,
-            l2Reg: Double? = nil,
-            learnRate: Double? = nil,
+            l1Reg: Google.ProtocolBuffers.Floating? = nil,
+            l2Reg: Google.ProtocolBuffers.Floating? = nil,
+            learnRate: Google.ProtocolBuffers.Floating? = nil,
             learnRateStrategy: String? = nil,
-            lineSearchInitLearnRate: Double? = nil,
+            lineSearchInitLearnRate: Google.ProtocolBuffers.Floating? = nil,
             maxIteration: Coder::Coder.Text<Int64>? = nil,
-            minRelProgress: Double? = nil,
+            minRelProgress: Google.ProtocolBuffers.Floating? = nil,
             warmStart: Bool? = nil
         ) {
             self.earlyStop = earlyStop

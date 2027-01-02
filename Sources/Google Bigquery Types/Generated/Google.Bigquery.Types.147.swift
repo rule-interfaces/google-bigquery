@@ -1,5 +1,7 @@
 public import Coder
 import Coder_Macros
+public import Google_Protocol_Buffers
+import Google_Protocol_Buffers_JSON
 public import JSON
 public import JSON_Macros
 
@@ -15,9 +17,9 @@ extension Google.Bigquery {
         @Named("computeMsMax")
         public var computeMsMax: Coder::Coder.Text<Int64>?
         @Named("computeRatioAvg")
-        public var computeRatioAvg: Double?
+        public var computeRatioAvg: Google.ProtocolBuffers.Floating?
         @Named("computeRatioMax")
-        public var computeRatioMax: Double?
+        public var computeRatioMax: Google.ProtocolBuffers.Floating?
         @Named("endMs")
         public var endMs: Coder::Coder.Text<Int64>?
         public var id: Coder::Coder.Text<Int64>?
@@ -31,9 +33,9 @@ extension Google.Bigquery {
         @Named("readMsMax")
         public var readMsMax: Coder::Coder.Text<Int64>?
         @Named("readRatioAvg")
-        public var readRatioAvg: Double?
+        public var readRatioAvg: Google.ProtocolBuffers.Floating?
         @Named("readRatioMax")
-        public var readRatioMax: Double?
+        public var readRatioMax: Google.ProtocolBuffers.Floating?
         @Named("recordsRead")
         public var recordsRead: Coder::Coder.Text<Int64>?
         @Named("recordsWritten")
@@ -53,25 +55,25 @@ extension Google.Bigquery {
         @Named("waitMsMax")
         public var waitMsMax: Coder::Coder.Text<Int64>?
         @Named("waitRatioAvg")
-        public var waitRatioAvg: Double?
+        public var waitRatioAvg: Google.ProtocolBuffers.Floating?
         @Named("waitRatioMax")
-        public var waitRatioMax: Double?
+        public var waitRatioMax: Google.ProtocolBuffers.Floating?
         @Named("writeMsAvg")
         public var writeMsAvg: Coder::Coder.Text<Int64>?
         @Named("writeMsMax")
         public var writeMsMax: Coder::Coder.Text<Int64>?
         @Named("writeRatioAvg")
-        public var writeRatioAvg: Double?
+        public var writeRatioAvg: Google.ProtocolBuffers.Floating?
         @Named("writeRatioMax")
-        public var writeRatioMax: Double?
+        public var writeRatioMax: Google.ProtocolBuffers.Floating?
 
         public init(
             completedParallelInputs: Coder::Coder.Text<Int64>? = nil,
             computeMode: Google.Bigquery.ExplainQueryStage.ComputeMode? = nil,
             computeMsAvg: Coder::Coder.Text<Int64>? = nil,
             computeMsMax: Coder::Coder.Text<Int64>? = nil,
-            computeRatioAvg: Double? = nil,
-            computeRatioMax: Double? = nil,
+            computeRatioAvg: Google.ProtocolBuffers.Floating? = nil,
+            computeRatioMax: Google.ProtocolBuffers.Floating? = nil,
             endMs: Coder::Coder.Text<Int64>? = nil,
             id: Coder::Coder.Text<Int64>? = nil,
             inputStages: [Coder::Coder.Text<Int64>]? = nil,
@@ -79,8 +81,8 @@ extension Google.Bigquery {
             parallelInputs: Coder::Coder.Text<Int64>? = nil,
             readMsAvg: Coder::Coder.Text<Int64>? = nil,
             readMsMax: Coder::Coder.Text<Int64>? = nil,
-            readRatioAvg: Double? = nil,
-            readRatioMax: Double? = nil,
+            readRatioAvg: Google.ProtocolBuffers.Floating? = nil,
+            readRatioMax: Google.ProtocolBuffers.Floating? = nil,
             recordsRead: Coder::Coder.Text<Int64>? = nil,
             recordsWritten: Coder::Coder.Text<Int64>? = nil,
             shuffleOutputBytes: Coder::Coder.Text<Int64>? = nil,
@@ -91,12 +93,12 @@ extension Google.Bigquery {
             steps: [Google.Bigquery.ExplainQueryStep]? = nil,
             waitMsAvg: Coder::Coder.Text<Int64>? = nil,
             waitMsMax: Coder::Coder.Text<Int64>? = nil,
-            waitRatioAvg: Double? = nil,
-            waitRatioMax: Double? = nil,
+            waitRatioAvg: Google.ProtocolBuffers.Floating? = nil,
+            waitRatioMax: Google.ProtocolBuffers.Floating? = nil,
             writeMsAvg: Coder::Coder.Text<Int64>? = nil,
             writeMsMax: Coder::Coder.Text<Int64>? = nil,
-            writeRatioAvg: Double? = nil,
-            writeRatioMax: Double? = nil
+            writeRatioAvg: Google.ProtocolBuffers.Floating? = nil,
+            writeRatioMax: Google.ProtocolBuffers.Floating? = nil
         ) {
             self.completedParallelInputs = completedParallelInputs
             self.computeMode = computeMode

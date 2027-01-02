@@ -1,5 +1,7 @@
 public import Coder
 import Coder_Macros
+public import Google_Protocol_Buffers
+import Google_Protocol_Buffers_JSON
 public import JSON
 public import JSON_Macros
 
@@ -11,7 +13,7 @@ extension Google.Bigquery {
         @Named("errorMessage")
         public var errorMessage: String?
         @Named("evalLoss")
-        public var evalLoss: Double?
+        public var evalLoss: Google.ProtocolBuffers.Floating?
         @Named("evaluationMetrics")
         public var evaluationMetrics: Google.Bigquery.EvaluationMetrics?
         @Named("hparamTuningEvaluationMetrics")
@@ -21,7 +23,7 @@ extension Google.Bigquery {
         public var startTimeMs: Coder::Coder.Text<Int64>?
         public var status: Google.Bigquery.HparamTuningTrial.Status?
         @Named("trainingLoss")
-        public var trainingLoss: Double?
+        public var trainingLoss: Google.ProtocolBuffers.Floating?
         @Named("trialId")
         public var trialId: Coder::Coder.Text<Int64>?
 
@@ -29,13 +31,13 @@ extension Google.Bigquery {
         public init(
             endTimeMs: Coder::Coder.Text<Int64>? = nil,
             errorMessage: String? = nil,
-            evalLoss: Double? = nil,
+            evalLoss: Google.ProtocolBuffers.Floating? = nil,
             evaluationMetrics: Google.Bigquery.EvaluationMetrics? = nil,
             hparamTuningEvaluationMetrics: Google.Bigquery.EvaluationMetrics? = nil,
             hparams: Google.Bigquery.TrainingOptions? = nil,
             startTimeMs: Coder::Coder.Text<Int64>? = nil,
             status: Google.Bigquery.HparamTuningTrial.Status? = nil,
-            trainingLoss: Double? = nil,
+            trainingLoss: Google.ProtocolBuffers.Floating? = nil,
             trialId: Coder::Coder.Text<Int64>? = nil
         ) {
             self.endTimeMs = endTimeMs

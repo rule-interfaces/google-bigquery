@@ -11,9 +11,9 @@ extension Google.Bigquery {
         @Named("avgPreviousStalenessMs")
         public var avgPreviousStalenessMs: Coder::Coder.Text<Google.ProtocolBuffers.Duration>?
         @Named("stalenessPercentageIncrease")
-        public var stalenessPercentageIncrease: Double?
+        public var stalenessPercentageIncrease: Google.ProtocolBuffers.Floating?
 
-        public init(avgPreviousStalenessMs: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil, stalenessPercentageIncrease: Double? = nil) {
+        public init(avgPreviousStalenessMs: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil, stalenessPercentageIncrease: Google.ProtocolBuffers.Floating? = nil) {
             self.avgPreviousStalenessMs = avgPreviousStalenessMs
             self.stalenessPercentageIncrease = stalenessPercentageIncrease
         }

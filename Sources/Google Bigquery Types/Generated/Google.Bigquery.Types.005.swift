@@ -1,5 +1,7 @@
 public import Coder
 import Coder_Macros
+public import Google_Protocol_Buffers
+import Google_Protocol_Buffers_JSON
 public import JSON
 public import JSON_Macros
 
@@ -7,7 +9,7 @@ extension Google.Bigquery {
     @Coded(keys: .snake, nulls: .omitted)
     public struct JobStatistics: Hashable, Sendable, JSON.Coded {
         @Named("completionRatio")
-        public var completionRatio: Double?
+        public var completionRatio: Google.ProtocolBuffers.Floating?
         public var copy: Google.Bigquery.JobStatistics5?
         @Named("creationTime")
         public var creationTime: Coder::Coder.Text<Int64>?
@@ -53,7 +55,7 @@ extension Google.Bigquery {
 
         @inline(never)
         public init(
-            completionRatio: Double? = nil,
+            completionRatio: Google.ProtocolBuffers.Floating? = nil,
             copy: Google.Bigquery.JobStatistics5? = nil,
             creationTime: Coder::Coder.Text<Int64>? = nil,
             dataMaskingStatistics: Google.Bigquery.DataMaskingStatistics? = nil,

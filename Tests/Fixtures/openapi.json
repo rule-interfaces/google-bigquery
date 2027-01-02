@@ -4087,37 +4087,37 @@
         "properties": {
           "accuracy": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Accuracy is the fraction of predictions given the correct label. For multiclass this is a micro-averaged metric."
           },
           "f1Score": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "The F1 score is an average of recall and precision. For multiclass this is a macro-averaged metric."
           },
           "logLoss": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Logarithmic Loss. For multiclass this is a macro-averaged metric."
           },
           "precision": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Precision is the fraction of actual positive predictions that had positive actual labels. For multiclass this is a macro-averaged metric treating each class as a binary classifier."
           },
           "recall": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Recall is the fraction of actual positive labels that were given a positive prediction. For multiclass this is a macro-averaged metric."
           },
           "rocAuc": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Area Under a ROC Curve. For multiclass this is a macro-averaged metric."
           },
           "threshold": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Threshold at which the metrics are computed. For binary classification models this is the positive class threshold. For multi-class classification models this is the confidence threshold."
           }
         },
@@ -4191,20 +4191,20 @@
             "type": "array",
             "items": {
               "type": "number",
-              "format": "double"
+              "format": "google-double"
             },
             "description": "Auto-regressive coefficients, an array of double."
           },
           "interceptCoefficient": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Intercept coefficient, just a double not an array."
           },
           "movingAverageCoefficients": {
             "type": "array",
             "items": {
               "type": "number",
-              "format": "double"
+              "format": "google-double"
             },
             "description": "Moving-average coefficients, an array of double."
           }
@@ -4216,17 +4216,17 @@
         "properties": {
           "aic": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "AIC."
           },
           "logLikelihood": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Log-likelihood."
           },
           "variance": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Variance."
           }
         },
@@ -4839,12 +4839,12 @@
         "properties": {
           "accuracy": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "The fraction of predictions given the correct label."
           },
           "f1Score": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "The equally weighted average of recall and precision."
           },
           "falseNegatives": {
@@ -4859,17 +4859,17 @@
           },
           "positiveClassThreshold": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Threshold value used when computing each of the following metric."
           },
           "precision": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "The fraction of actual positive predictions that had positive actual labels."
           },
           "recall": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "The fraction of actual positive labels that were given a positive prediction."
           },
           "trueNegatives": {
@@ -4916,7 +4916,7 @@
           },
           "evalLoss": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Deprecated."
           },
           "index": {
@@ -4926,12 +4926,12 @@
           },
           "learnRate": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Deprecated."
           },
           "trainingLoss": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Deprecated."
           }
         }
@@ -4963,22 +4963,22 @@
               },
               "l1Reg": {
                 "type": "number",
-                "format": "double"
+                "format": "google-double"
               },
               "l2Reg": {
                 "type": "number",
-                "format": "double"
+                "format": "google-double"
               },
               "learnRate": {
                 "type": "number",
-                "format": "double"
+                "format": "google-double"
               },
               "learnRateStrategy": {
                 "type": "string"
               },
               "lineSearchInitLearnRate": {
                 "type": "number",
-                "format": "double"
+                "format": "google-double"
               },
               "maxIteration": {
                 "type": "string",
@@ -4986,7 +4986,7 @@
               },
               "minRelProgress": {
                 "type": "number",
-                "format": "double"
+                "format": "google-double"
               },
               "warmStart": {
                 "type": "boolean"
@@ -5072,7 +5072,7 @@
           },
           "clusterRadius": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Cluster radius, the average distance from centroid to each point assigned to the cluster."
           },
           "clusterSize": {
@@ -5108,12 +5108,12 @@
           },
           "daviesBouldinIndex": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Davies-Bouldin index."
           },
           "meanSquaredDistance": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Mean of squared distances between each sample to its cluster centroid."
           }
         },
@@ -5124,7 +5124,7 @@
         "properties": {
           "confidenceThreshold": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Confidence threshold used when computing the entries of the confusion matrix."
           },
           "rows": {
@@ -5658,34 +5658,34 @@
         "properties": {
           "deltaBudget": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Optional. The total delta budget for all queries against the privacy-protected view. Each subscriber query against this view charges the amount of delta that is pre-defined by the contributor through the privacy policy delta_per_query field. If there is sufficient budget, then the subscriber query attempts to complete. It might still fail due to other reasons, in which case the charge is refunded. If there is insufficient budget the query is rejected. There might be multiple charge attempts if a single query references multiple views. In this case there must be sufficient budget for all charges or the query is rejected and charges are refunded in best effort. The budget does not have a refresh policy and can only be updated via ALTER VIEW or circumvented by creating a new view that can be queried with a fresh budget."
           },
           "deltaBudgetRemaining": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Output only. The delta budget remaining. If budget is exhausted, no more queries are allowed. Note that the budget for queries that are in progress is deducted before the query executes. If the query fails or is cancelled then the budget is refunded. In this case the amount of budget remaining can increase.",
             "readOnly": true
           },
           "deltaPerQuery": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Optional. The delta value that is used per query. Delta represents the probability that any row will fail to be epsilon differentially private. Indicates the risk associated with exposing aggregate rows in the result of a query."
           },
           "epsilonBudget": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Optional. The total epsilon budget for all queries against the privacy-protected view. Each subscriber query against this view charges the amount of epsilon they request in their query. If there is sufficient budget, then the subscriber query attempts to complete. It might still fail due to other reasons, in which case the charge is refunded. If there is insufficient budget the query is rejected. There might be multiple charge attempts if a single query references multiple views. In this case there must be sufficient budget for all charges or the query is rejected and charges are refunded in best effort. The budget does not have a refresh policy and can only be updated via ALTER VIEW or circumvented by creating a new view that can be queried with a fresh budget."
           },
           "epsilonBudgetRemaining": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Output only. The epsilon budget remaining. If budget is exhausted, no more queries are allowed. Note that the budget for queries that are in progress is deducted before the query executes. If the query fails or is cancelled then the budget is refunded. In this case the amount of budget remaining can increase.",
             "readOnly": true
           },
           "maxEpsilonPerQuery": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Optional. The maximum epsilon value that a query can consume. If the subscriber specifies epsilon as a parameter in a SELECT query, it must be less than or equal to this value. The epsilon parameter controls the amount of noise that is added to the groups — a higher epsilon means less noise."
           },
           "maxGroupsContributed": {
@@ -5705,7 +5705,7 @@
         "properties": {
           "totalExplainedVarianceRatio": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Total percentage of variance explained by the selected principal components."
           }
         },
@@ -5763,7 +5763,7 @@
             "type": "array",
             "items": {
               "type": "number",
-              "format": "double"
+              "format": "google-double"
             },
             "description": "Candidates for the double parameter in increasing order."
           }
@@ -5789,12 +5789,12 @@
         "properties": {
           "max": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Max value of the double parameter."
           },
           "min": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Min value of the double parameter."
           }
         },
@@ -5956,12 +5956,12 @@
           },
           "computeRatioAvg": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Relative amount of time the average shard spent on CPU-bound tasks."
           },
           "computeRatioMax": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Relative amount of time the slowest shard spent on CPU-bound tasks."
           },
           "endMs": {
@@ -6003,12 +6003,12 @@
           },
           "readRatioAvg": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Relative amount of time the average shard spent reading input."
           },
           "readRatioMax": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Relative amount of time the slowest shard spent reading input."
           },
           "recordsRead": {
@@ -6064,12 +6064,12 @@
           },
           "waitRatioAvg": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Relative amount of time the average shard spent waiting to be scheduled."
           },
           "waitRatioMax": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Relative amount of time the slowest shard spent waiting to be scheduled."
           },
           "writeMsAvg": {
@@ -6084,12 +6084,12 @@
           },
           "writeRatioAvg": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Relative amount of time the average shard spent on writing output."
           },
           "writeRatioMax": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Relative amount of time the slowest shard spent on writing output."
           }
         },
@@ -6117,7 +6117,7 @@
         "properties": {
           "attribution": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Attribution of feature."
           },
           "featureName": {
@@ -6370,7 +6370,7 @@
         "properties": {
           "containerCpu": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Optional. Amount of CPU provisioned for a Python UDF container instance. For more information, see [Configure container limits for Python UDFs](https://cloud.google.com/bigquery/docs/user-defined-functions-python#configure-container-limits)"
           },
           "containerMemory": {
@@ -6466,7 +6466,7 @@
           },
           "numericalValue": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "The numerical feature value. This is the centroid value for this feature."
           }
         },
@@ -6948,7 +6948,7 @@
           },
           "evalLoss": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Loss computed on the eval data at the end of trial."
           },
           "evaluationMetrics": {
@@ -6983,7 +6983,7 @@
           },
           "trainingLoss": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Loss computed on the training data at the end of trial."
           },
           "trialId": {
@@ -7120,7 +7120,7 @@
         "properties": {
           "recordsReadDiffPercentage": {
             "type": "number",
-            "format": "float",
+            "format": "google-double",
             "description": "Output only. Records read difference percentage compared to a previous run.",
             "readOnly": true
           }
@@ -7240,7 +7240,7 @@
           },
           "evalLoss": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Loss computed on the eval data at the end of iteration."
           },
           "index": {
@@ -7250,7 +7250,7 @@
           },
           "learnRate": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Learn rate used for this iteration."
           },
           "principalComponentInfos": {
@@ -7262,7 +7262,7 @@
           },
           "trainingLoss": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Loss computed on the training data at the end of iteration."
           }
         },
@@ -8003,7 +8003,7 @@
         "properties": {
           "completionRatio": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Output only. [TrustedTester] Job progress (0.0 -> 1.0) for LOAD and EXTRACT jobs.",
             "readOnly": true
           },
@@ -8889,7 +8889,7 @@
           },
           "stalenessPercentageIncrease": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Output only. The percent increase in staleness between the current job and the average staleness of previous jobs with the same query hash.",
             "readOnly": true
           }
@@ -9392,17 +9392,17 @@
         "properties": {
           "cumulativeExplainedVarianceRatio": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "The explained_variance is pre-ordered in the descending order to compute the cumulative explained variance ratio."
           },
           "explainedVariance": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Explained variance by this principal component, which is simply the eigenvalue."
           },
           "explainedVarianceRatio": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Explained_variance over the total explained variance."
           },
           "principalComponentId": {
@@ -9983,7 +9983,7 @@
           },
           "shuffleRamUsageRatio": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Total shuffle usage ratio in shuffle RAM per reservation of this query. This will be provided for reservation customers only."
           },
           "totalSlotMs": {
@@ -10043,22 +10043,22 @@
         "properties": {
           "averageRank": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Determines the goodness of a ranking by computing the percentile rank from the predicted confidence and dividing it by the original rank."
           },
           "meanAveragePrecision": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Calculates a precision per user for all the items by ranking them and then averages all the precisions across all the users."
           },
           "meanSquaredError": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Similar to the mean squared error computed in regression and explicit recommendation models except instead of computing the rating directly, the output from evaluate is computed against a preference which is 1 or 0 depending on if the rating exists or not."
           },
           "normalizedDiscountedCumulativeGain": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "A metric to determine the goodness of a ranking calculated from the predicted confidence by comparing it to an ideal rank measured by the original ratings."
           }
         },
@@ -10069,27 +10069,27 @@
         "properties": {
           "meanAbsoluteError": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Mean absolute error."
           },
           "meanSquaredError": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Mean squared error."
           },
           "meanSquaredLogError": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Mean squared log error."
           },
           "medianAbsoluteError": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Median absolute error."
           },
           "rSquared": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "R^2 score. This corresponds to r2_score in ML.EVALUATE."
           }
         },
@@ -12117,7 +12117,7 @@
           },
           "budgetHours": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Budget in hours for AutoML training."
           },
           "calculatePValues": {
@@ -12152,17 +12152,17 @@
           },
           "colsampleBylevel": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Subsample ratio of columns for each level for boosted tree models."
           },
           "colsampleBynode": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Subsample ratio of columns for each node(split) for boosted tree models."
           },
           "colsampleBytree": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Subsample ratio of columns when constructing each tree for boosted tree models."
           },
           "contributionMetric": {
@@ -12199,7 +12199,7 @@
           },
           "dataSplitEvalFraction": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "The fraction of evaluation data over the whole input data. The rest of data will be used as training data. The format should be double. Accurate to two decimal places. Default value is 0.2."
           },
           "dataSplitMethod": {
@@ -12236,7 +12236,7 @@
           },
           "dropout": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Dropout probability for dnn models."
           },
           "earlyStop": {
@@ -12267,12 +12267,12 @@
           },
           "forecastLimitLowerBound": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "The forecast limit lower bound that was used during ARIMA model training with limits. To see more details of the algorithm: https://otexts.com/fpp2/limits.html"
           },
           "forecastLimitUpperBound": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "The forecast limit upper bound that was used during ARIMA model training with limits."
           },
           "hiddenUnits": {
@@ -12477,7 +12477,7 @@
           },
           "initialLearnRate": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Specifies the initial learning rate for the line search learn rate strategy."
           },
           "inputLabelColumns": {
@@ -12520,30 +12520,30 @@
           },
           "l1RegActivation": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "L1 regularization coefficient to activations."
           },
           "l1Regularization": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "L1 regularization coefficient."
           },
           "l2Regularization": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "L2 regularization coefficient."
           },
           "labelClassWeights": {
             "type": "object",
             "additionalProperties": {
               "type": "number",
-              "format": "double"
+              "format": "google-double"
             },
             "description": "Weights associated with each label class, for rebalancing the training data. Only applicable for classification models."
           },
           "learnRate": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Learning rate in training. Used only for iterative training algorithms."
           },
           "learnRateStrategy": {
@@ -12595,12 +12595,12 @@
           },
           "minAprioriSupport": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "The apriori support minimum. Applies to contribution analysis models."
           },
           "minRelativeProgress": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "When early_stop is true, stops training when accuracy improvement is less than 'min_relative_progress'. Used only for iterative training algorithms."
           },
           "minReplicaCount": {
@@ -12610,7 +12610,7 @@
           },
           "minSplitLoss": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Minimum split loss for boosted tree models."
           },
           "minTimeSeriesLength": {
@@ -12683,7 +12683,7 @@
           },
           "pcaExplainedVarianceRatio": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "The minimum ratio of cumulative explained variance that needs to be given by the PCA model."
           },
           "pcaSolver": {
@@ -12732,7 +12732,7 @@
           },
           "subsample": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Subsample fraction of the training data to grow tree to prevent overfitting for boosted tree models."
           },
           "tfVersion": {
@@ -12756,7 +12756,7 @@
           },
           "timeSeriesLengthFraction": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "The fraction of the interpolated length of the time series that's used to model the time series trend component. All of the time points of the time series are used to model the non-trend component. This training option accelerates modeling training without sacrificing much forecasting accuracy. You can use this option with `minTimeSeriesLength` but not with `maxTimeSeriesLength`."
           },
           "timeSeriesTimestampColumn": {
@@ -12792,7 +12792,7 @@
           },
           "walsAlpha": {
             "type": "number",
-            "format": "double",
+            "format": "google-double",
             "description": "Hyperparameter for matrix factoration when implicit feedback type is specified."
           },
           "warmStart": {

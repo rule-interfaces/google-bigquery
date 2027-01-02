@@ -27,7 +27,7 @@ extension Google.Bigquery {
         @Named("boosterType")
         public var boosterType: Google.Bigquery.TrainingOptions.BoosterType?
         @Named("budgetHours")
-        public var budgetHours: Double?
+        public var budgetHours: Google.ProtocolBuffers.Floating?
         @Named("calculatePValues")
         public var calculatePValues: Bool?
         @Named("categoryEncodingMethod")
@@ -37,11 +37,11 @@ extension Google.Bigquery {
         @Named("colorSpace")
         public var colorSpace: Google.Bigquery.TrainingOptions.ColorSpace?
         @Named("colsampleBylevel")
-        public var colsampleBylevel: Double?
+        public var colsampleBylevel: Google.ProtocolBuffers.Floating?
         @Named("colsampleBynode")
-        public var colsampleBynode: Double?
+        public var colsampleBynode: Google.ProtocolBuffers.Floating?
         @Named("colsampleBytree")
-        public var colsampleBytree: Double?
+        public var colsampleBytree: Google.ProtocolBuffers.Floating?
         @Named("contributionMetric")
         public var contributionMetric: String?
         @Named("dartNormalizeType")
@@ -51,7 +51,7 @@ extension Google.Bigquery {
         @Named("dataSplitColumn")
         public var dataSplitColumn: String?
         @Named("dataSplitEvalFraction")
-        public var dataSplitEvalFraction: Double?
+        public var dataSplitEvalFraction: Google.ProtocolBuffers.Floating?
         @Named("dataSplitMethod")
         public var dataSplitMethod: Google.Bigquery.TrainingOptions.DataSplitMethod?
         @Named("decomposeTimeSeries")
@@ -60,7 +60,7 @@ extension Google.Bigquery {
         public var dimensionIdColumns: [String]?
         @Named("distanceType")
         public var distanceType: Google.Bigquery.TrainingOptions.DistanceType?
-        public var dropout: Double?
+        public var dropout: Google.ProtocolBuffers.Floating?
         @Named("earlyStop")
         public var earlyStop: Bool?
         @Named("enableGlobalExplain")
@@ -72,9 +72,9 @@ extension Google.Bigquery {
         @Named("fitIntercept")
         public var fitIntercept: Bool?
         @Named("forecastLimitLowerBound")
-        public var forecastLimitLowerBound: Double?
+        public var forecastLimitLowerBound: Google.ProtocolBuffers.Floating?
         @Named("forecastLimitUpperBound")
-        public var forecastLimitUpperBound: Double?
+        public var forecastLimitUpperBound: Google.ProtocolBuffers.Floating?
         @Named("hiddenUnits")
         public var hiddenUnits: [Coder::Coder.Text<Int64>]?
         @Named("holidayRegion")
@@ -89,7 +89,7 @@ extension Google.Bigquery {
         @Named("includeDrift")
         public var includeDrift: Bool?
         @Named("initialLearnRate")
-        public var initialLearnRate: Double?
+        public var initialLearnRate: Google.ProtocolBuffers.Floating?
         @Named("inputLabelColumns")
         public var inputLabelColumns: [String]?
         @Named("instanceWeightColumn")
@@ -105,15 +105,15 @@ extension Google.Bigquery {
         @Named("kmeansInitializationMethod")
         public var kmeansInitializationMethod: Google.Bigquery.TrainingOptions.KmeansInitializationMethod?
         @Named("l1RegActivation")
-        public var l1RegActivation: Double?
+        public var l1RegActivation: Google.ProtocolBuffers.Floating?
         @Named("l1Regularization")
-        public var l1Regularization: Double?
+        public var l1Regularization: Google.ProtocolBuffers.Floating?
         @Named("l2Regularization")
-        public var l2Regularization: Double?
+        public var l2Regularization: Google.ProtocolBuffers.Floating?
         @Named("labelClassWeights")
-        public var labelClassWeights: [String: Double]?
+        public var labelClassWeights: [String: Google.ProtocolBuffers.Floating]?
         @Named("learnRate")
-        public var learnRate: Double?
+        public var learnRate: Google.ProtocolBuffers.Floating?
         @Named("learnRateStrategy")
         public var learnRateStrategy: Google.Bigquery.TrainingOptions.LearnRateStrategy?
         @Named("lossType")
@@ -131,13 +131,13 @@ extension Google.Bigquery {
         @Named("maxTreeDepth")
         public var maxTreeDepth: Coder::Coder.Text<Int64>?
         @Named("minAprioriSupport")
-        public var minAprioriSupport: Double?
+        public var minAprioriSupport: Google.ProtocolBuffers.Floating?
         @Named("minRelativeProgress")
-        public var minRelativeProgress: Double?
+        public var minRelativeProgress: Google.ProtocolBuffers.Floating?
         @Named("minReplicaCount")
         public var minReplicaCount: Coder::Coder.Text<Int64>?
         @Named("minSplitLoss")
-        public var minSplitLoss: Double?
+        public var minSplitLoss: Google.ProtocolBuffers.Floating?
         @Named("minTimeSeriesLength")
         public var minTimeSeriesLength: Coder::Coder.Text<Int64>?
         @Named("minTreeChildWeight")
@@ -164,7 +164,7 @@ extension Google.Bigquery {
         public var optimizationStrategy: Google.Bigquery.TrainingOptions.OptimizationStrategy?
         public var optimizer: String?
         @Named("pcaExplainedVarianceRatio")
-        public var pcaExplainedVarianceRatio: Double?
+        public var pcaExplainedVarianceRatio: Google.ProtocolBuffers.Floating?
         @Named("pcaSolver")
         public var pcaSolver: Google.Bigquery.TrainingOptions.PcaSolver?
         @Named("reservationAffinityKey")
@@ -179,7 +179,7 @@ extension Google.Bigquery {
         public var scaleFeatures: Bool?
         @Named("standardizeFeatures")
         public var standardizeFeatures: Bool?
-        public var subsample: Double?
+        public var subsample: Google.ProtocolBuffers.Floating?
         @Named("tfVersion")
         public var tfVersion: String?
         @Named("timeSeriesDataColumn")
@@ -189,7 +189,7 @@ extension Google.Bigquery {
         @Named("timeSeriesIdColumns")
         public var timeSeriesIdColumns: [String]?
         @Named("timeSeriesLengthFraction")
-        public var timeSeriesLengthFraction: Double?
+        public var timeSeriesLengthFraction: Google.ProtocolBuffers.Floating?
         @Named("timeSeriesTimestampColumn")
         public var timeSeriesTimestampColumn: String?
         @Named("treeMethod")
@@ -201,7 +201,7 @@ extension Google.Bigquery {
         @Named("vertexAiModelVersionAliases")
         public var vertexAiModelVersionAliases: [String]?
         @Named("walsAlpha")
-        public var walsAlpha: Double?
+        public var walsAlpha: Google.ProtocolBuffers.Floating?
         @Named("warmStart")
         public var warmStart: Bool?
         @Named("xgboostVersion")
@@ -218,31 +218,31 @@ extension Google.Bigquery {
             autoClassWeights: Bool? = nil,
             batchSize: Coder::Coder.Text<Int64>? = nil,
             boosterType: Google.Bigquery.TrainingOptions.BoosterType? = nil,
-            budgetHours: Double? = nil,
+            budgetHours: Google.ProtocolBuffers.Floating? = nil,
             calculatePValues: Bool? = nil,
             categoryEncodingMethod: Google.Bigquery.TrainingOptions.CategoryEncodingMethod? = nil,
             cleanSpikesAndDips: Bool? = nil,
             colorSpace: Google.Bigquery.TrainingOptions.ColorSpace? = nil,
-            colsampleBylevel: Double? = nil,
-            colsampleBynode: Double? = nil,
-            colsampleBytree: Double? = nil,
+            colsampleBylevel: Google.ProtocolBuffers.Floating? = nil,
+            colsampleBynode: Google.ProtocolBuffers.Floating? = nil,
+            colsampleBytree: Google.ProtocolBuffers.Floating? = nil,
             contributionMetric: String? = nil,
             dartNormalizeType: Google.Bigquery.TrainingOptions.DartNormalizeType? = nil,
             dataFrequency: Google.Bigquery.TrainingOptions.DataFrequency? = nil,
             dataSplitColumn: String? = nil,
-            dataSplitEvalFraction: Double? = nil,
+            dataSplitEvalFraction: Google.ProtocolBuffers.Floating? = nil,
             dataSplitMethod: Google.Bigquery.TrainingOptions.DataSplitMethod? = nil,
             decomposeTimeSeries: Bool? = nil,
             dimensionIdColumns: [String]? = nil,
             distanceType: Google.Bigquery.TrainingOptions.DistanceType? = nil,
-            dropout: Double? = nil,
+            dropout: Google.ProtocolBuffers.Floating? = nil,
             earlyStop: Bool? = nil,
             enableGlobalExplain: Bool? = nil,
             endpointIdleTtl: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil,
             feedbackType: Google.Bigquery.TrainingOptions.FeedbackType? = nil,
             fitIntercept: Bool? = nil,
-            forecastLimitLowerBound: Double? = nil,
-            forecastLimitUpperBound: Double? = nil,
+            forecastLimitLowerBound: Google.ProtocolBuffers.Floating? = nil,
+            forecastLimitUpperBound: Google.ProtocolBuffers.Floating? = nil,
             hiddenUnits: [Coder::Coder.Text<Int64>]? = nil,
             holidayRegion: Google.Bigquery.TrainingOptions.HolidayRegion? = nil,
             holidayRegions: [Google.Bigquery.TrainingOptions.HolidayRegions]? = nil,
@@ -250,7 +250,7 @@ extension Google.Bigquery {
             hparamTuningObjectives: [Google.Bigquery.TrainingOptions.HparamTuningObjectives]? = nil,
             huggingFaceModelId: String? = nil,
             includeDrift: Bool? = nil,
-            initialLearnRate: Double? = nil,
+            initialLearnRate: Google.ProtocolBuffers.Floating? = nil,
             inputLabelColumns: [String]? = nil,
             instanceWeightColumn: String? = nil,
             integratedGradientsNumSteps: Coder::Coder.Text<Int64>? = nil,
@@ -258,11 +258,11 @@ extension Google.Bigquery {
             itemColumn: String? = nil,
             kmeansInitializationColumn: String? = nil,
             kmeansInitializationMethod: Google.Bigquery.TrainingOptions.KmeansInitializationMethod? = nil,
-            l1RegActivation: Double? = nil,
-            l1Regularization: Double? = nil,
-            l2Regularization: Double? = nil,
-            labelClassWeights: [String: Double]? = nil,
-            learnRate: Double? = nil,
+            l1RegActivation: Google.ProtocolBuffers.Floating? = nil,
+            l1Regularization: Google.ProtocolBuffers.Floating? = nil,
+            l2Regularization: Google.ProtocolBuffers.Floating? = nil,
+            labelClassWeights: [String: Google.ProtocolBuffers.Floating]? = nil,
+            learnRate: Google.ProtocolBuffers.Floating? = nil,
             learnRateStrategy: Google.Bigquery.TrainingOptions.LearnRateStrategy? = nil,
             lossType: Google.Bigquery.TrainingOptions.LossType? = nil,
             machineType: String? = nil,
@@ -271,10 +271,10 @@ extension Google.Bigquery {
             maxReplicaCount: Coder::Coder.Text<Int64>? = nil,
             maxTimeSeriesLength: Coder::Coder.Text<Int64>? = nil,
             maxTreeDepth: Coder::Coder.Text<Int64>? = nil,
-            minAprioriSupport: Double? = nil,
-            minRelativeProgress: Double? = nil,
+            minAprioriSupport: Google.ProtocolBuffers.Floating? = nil,
+            minRelativeProgress: Google.ProtocolBuffers.Floating? = nil,
             minReplicaCount: Coder::Coder.Text<Int64>? = nil,
-            minSplitLoss: Double? = nil,
+            minSplitLoss: Google.ProtocolBuffers.Floating? = nil,
             minTimeSeriesLength: Coder::Coder.Text<Int64>? = nil,
             minTreeChildWeight: Coder::Coder.Text<Int64>? = nil,
             modelGardenModelName: String? = nil,
@@ -288,7 +288,7 @@ extension Google.Bigquery {
             numTrials: Coder::Coder.Text<Int64>? = nil,
             optimizationStrategy: Google.Bigquery.TrainingOptions.OptimizationStrategy? = nil,
             optimizer: String? = nil,
-            pcaExplainedVarianceRatio: Double? = nil,
+            pcaExplainedVarianceRatio: Google.ProtocolBuffers.Floating? = nil,
             pcaSolver: Google.Bigquery.TrainingOptions.PcaSolver? = nil,
             reservationAffinityKey: String? = nil,
             reservationAffinityType: Google.Bigquery.TrainingOptions.ReservationAffinityType? = nil,
@@ -296,18 +296,18 @@ extension Google.Bigquery {
             sampledShapleyNumPaths: Coder::Coder.Text<Int64>? = nil,
             scaleFeatures: Bool? = nil,
             standardizeFeatures: Bool? = nil,
-            subsample: Double? = nil,
+            subsample: Google.ProtocolBuffers.Floating? = nil,
             tfVersion: String? = nil,
             timeSeriesDataColumn: String? = nil,
             timeSeriesIdColumn: String? = nil,
             timeSeriesIdColumns: [String]? = nil,
-            timeSeriesLengthFraction: Double? = nil,
+            timeSeriesLengthFraction: Google.ProtocolBuffers.Floating? = nil,
             timeSeriesTimestampColumn: String? = nil,
             treeMethod: Google.Bigquery.TrainingOptions.TreeMethod? = nil,
             trendSmoothingWindowSize: Coder::Coder.Text<Int64>? = nil,
             userColumn: String? = nil,
             vertexAiModelVersionAliases: [String]? = nil,
-            walsAlpha: Double? = nil,
+            walsAlpha: Google.ProtocolBuffers.Floating? = nil,
             warmStart: Bool? = nil,
             xgboostVersion: String? = nil
         ) {
